@@ -233,3 +233,7 @@ restart aplikacji.
 W edytorze: **Eksportuj do pliku…** zapisuje smoczka jako `.json`, a **Importuj z pliku…**
 wczytuje go i dodaje do presetów. Importowane wartości są przycinane do bezpiecznych
 zakresów, a brakujące pola dostają wartości domyślne.
+
+## Licencja
+
+MIT – możesz używać, zmieniać i rozpowszechniać ten kod, jeśli zostawisz informację o autorze. Pełna treść jest w pliku [LICENSE](LICENSE).
