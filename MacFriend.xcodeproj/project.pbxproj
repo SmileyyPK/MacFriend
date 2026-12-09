@@ -1,0 +1,472 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1800095BBEF4AF5A11C34C52 /* IdleMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4D5727C4094DE009C327D18 /* IdleMonitor.swift */; };
+		1C11C9417AAF6499A4E17D00 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F114F06086FABACA75699EF /* EditorView.swift */; };
+		1DC31C23447EBF8DD922A8A3 /* Tail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AAD06074BA9FBA76220F227 /* Tail.swift */; };
+		2FBA662E23565D24A3A4F30F /* Eyes.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD358020AC254BBD692225C /* Eyes.swift */; };
+		3FC9104B08067A9326CAD67B /* Accessories.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E4997386FE66DD9B3341C13 /* Accessories.swift */; };
+		40841F0D29A4B55A7A2C0228 /* Horns.swift in Sources */ = {isa = PBXBuildFile; fileRef = F327BBFB8703D4EFA9A42626 /* Horns.swift */; };
+		4135545CC46EC19B600B0F5B /* Season.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF26972831004DF890CD33DD /* Season.swift */; };
+		5B4E12B023C17760E9A17CD7 /* Body.swift in Sources */ = {isa = PBXBuildFile; fileRef = 305876128A7B52821E80005E /* Body.swift */; };
+		5BBB3604E6A31203CFA33162 /* DragonPuppet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 511957968DBEE0D7989715BB /* DragonPuppet.swift */; };
+		61E24F322684C0C31481B88D /* Head.swift in Sources */ = {isa = PBXBuildFile; fileRef = E701A1678D02D0BA37A6CD1C /* Head.swift */; };
+		6ADA395EB35F78B1E567C1E8 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22435423DB33A7E169E8F6CD /* Persistence.swift */; };
+		72A50A4CFE1AAA7BF2DC380F /* DragonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2154D030F2EAB75EB847ACC /* DragonView.swift */; };
+		77B1172023E72D5CA06AA34D /* PetRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BCAD6725B5636FA2F2D02C1 /* PetRootView.swift */; };
+		7C8353C06F6C56DC669C67A1 /* IskraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3036BFE9EBA2DC798D1C2505 /* IskraApp.swift */; };
+		9A609246C84CA5FA50CA034C /* PetPhysics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78D6941DA5E3B11D4869E3FB /* PetPhysics.swift */; };
+		9B46EE06CC7D40056AEB087D /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7482CB70A853CA9CE6937DA2 /* AppModel.swift */; };
+		9C7B3DF6CCDA3A3B72BEEC64 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 623794DD158EADCAA235A9EE /* SettingsStore.swift */; };
+		9E6F1D6BDA91CF3DBE55F174 /* Zzz.swift in Sources */ = {isa = PBXBuildFile; fileRef = F686F810C2531A51B157D2E0 /* Zzz.swift */; };
+		A18A96938D2C1D3E8B2EC9C0 /* Particles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CA496227085D5B356F601B9 /* Particles.swift */; };
+		ABDFEED64DB598CEAF1C31DC /* SpeechBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1FEC924D84732C0D699A9D /* SpeechBubble.swift */; };
+		ADBEF4F2E452E33F347FA70F /* DragonGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9444D9E595EA036A9DBA8F6 /* DragonGeometry.swift */; };
+		B100413F770EBE21DA5BD5BF /* WindowScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B2007E27C4BC6AA04DE951 /* WindowScanner.swift */; };
+		B231E1D890D2F8540B783010 /* DragonAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A87A9DC6777FBAA5D1427A7 /* DragonAppearance.swift */; };
+		B2B247AA4856535DE8C4B59E /* Wings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6DDE217D358418AFDDF499C /* Wings.swift */; };
+		B300B35E32392E66E3D1EC80 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D341CA6739904DB3CA08F1DB /* SettingsView.swift */; };
+		DB332A9F73196D93512E0D6C /* AppearanceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09C964A6B5FC620EF2D50B34 /* AppearanceStore.swift */; };
+		F0A7A5FCE9D10B11F0FD02AC /* PetBrain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86A30A4C2EC75D50E89ED795 /* PetBrain.swift */; };
+		FF369DC006BA46FDF18411A0 /* PetWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055BD03D1504D0B094ADD489 /* PetWindowController.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		055BD03D1504D0B094ADD489 /* PetWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetWindowController.swift; sourceTree = "<group>"; };
+		09C964A6B5FC620EF2D50B34 /* AppearanceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceStore.swift; sourceTree = "<group>"; };
+		1AAD06074BA9FBA76220F227 /* Tail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tail.swift; sourceTree = "<group>"; };
+		22435423DB33A7E169E8F6CD /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		3036BFE9EBA2DC798D1C2505 /* IskraApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IskraApp.swift; sourceTree = "<group>"; };
+		305876128A7B52821E80005E /* Body.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Body.swift; sourceTree = "<group>"; };
+		3CA496227085D5B356F601B9 /* Particles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Particles.swift; sourceTree = "<group>"; };
+		47F0D8FB396EE468FCBE4F69 /* MacFriend.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacFriend.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E4997386FE66DD9B3341C13 /* Accessories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Accessories.swift; sourceTree = "<group>"; };
+		511957968DBEE0D7989715BB /* DragonPuppet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragonPuppet.swift; sourceTree = "<group>"; };
+		5A1FEC924D84732C0D699A9D /* SpeechBubble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechBubble.swift; sourceTree = "<group>"; };
+		5BCAD6725B5636FA2F2D02C1 /* PetRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetRootView.swift; sourceTree = "<group>"; };
+		623794DD158EADCAA235A9EE /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		6A87A9DC6777FBAA5D1427A7 /* DragonAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragonAppearance.swift; sourceTree = "<group>"; };
+		7482CB70A853CA9CE6937DA2 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		78D6941DA5E3B11D4869E3FB /* PetPhysics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetPhysics.swift; sourceTree = "<group>"; };
+		86A30A4C2EC75D50E89ED795 /* PetBrain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetBrain.swift; sourceTree = "<group>"; };
+		8F114F06086FABACA75699EF /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
+		A4D5727C4094DE009C327D18 /* IdleMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdleMonitor.swift; sourceTree = "<group>"; };
+		B6DDE217D358418AFDDF499C /* Wings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wings.swift; sourceTree = "<group>"; };
+		D341CA6739904DB3CA08F1DB /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E1B2007E27C4BC6AA04DE951 /* WindowScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowScanner.swift; sourceTree = "<group>"; };
+		E701A1678D02D0BA37A6CD1C /* Head.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Head.swift; sourceTree = "<group>"; };
+		F2154D030F2EAB75EB847ACC /* DragonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragonView.swift; sourceTree = "<group>"; };
+		F327BBFB8703D4EFA9A42626 /* Horns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Horns.swift; sourceTree = "<group>"; };
+		F686F810C2531A51B157D2E0 /* Zzz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Zzz.swift; sourceTree = "<group>"; };
+		F9444D9E595EA036A9DBA8F6 /* DragonGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragonGeometry.swift; sourceTree = "<group>"; };
+		FBD358020AC254BBD692225C /* Eyes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Eyes.swift; sourceTree = "<group>"; };
+		FF26972831004DF890CD33DD /* Season.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Season.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0D8F0542FF9BF319190A31C8 /* Iskra */ = {
+			isa = PBXGroup;
+			children = (
+				7482CB70A853CA9CE6937DA2 /* AppModel.swift */,
+				3036BFE9EBA2DC798D1C2505 /* IskraApp.swift */,
+				EC9838992A374FE36EBAD67D /* Dragon */,
+				349F4B2FA302731F107348CD /* Editor */,
+				99DE96EB946F88BA90C7B2B4 /* Pet */,
+				99D235BE7F357859FD58270C /* Settings */,
+				43DB81201936714602139D5B /* Support */,
+			);
+			path = Iskra;
+			sourceTree = "<group>";
+		};
+		12AD77BAED303EF5AF68A58F /* Effects */ = {
+			isa = PBXGroup;
+			children = (
+				3CA496227085D5B356F601B9 /* Particles.swift */,
+				5A1FEC924D84732C0D699A9D /* SpeechBubble.swift */,
+				F686F810C2531A51B157D2E0 /* Zzz.swift */,
+			);
+			path = Effects;
+			sourceTree = "<group>";
+		};
+		2470DB0B3CA66BE6081D30F4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				47F0D8FB396EE468FCBE4F69 /* MacFriend.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		349F4B2FA302731F107348CD /* Editor */ = {
+			isa = PBXGroup;
+			children = (
+				8F114F06086FABACA75699EF /* EditorView.swift */,
+			);
+			path = Editor;
+			sourceTree = "<group>";
+		};
+		43DB81201936714602139D5B /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				A4D5727C4094DE009C327D18 /* IdleMonitor.swift */,
+				22435423DB33A7E169E8F6CD /* Persistence.swift */,
+				FF26972831004DF890CD33DD /* Season.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		8A21FD8BCA5616E768B2A056 /* Parts */ = {
+			isa = PBXGroup;
+			children = (
+				4E4997386FE66DD9B3341C13 /* Accessories.swift */,
+				305876128A7B52821E80005E /* Body.swift */,
+				F9444D9E595EA036A9DBA8F6 /* DragonGeometry.swift */,
+				FBD358020AC254BBD692225C /* Eyes.swift */,
+				E701A1678D02D0BA37A6CD1C /* Head.swift */,
+				F327BBFB8703D4EFA9A42626 /* Horns.swift */,
+				1AAD06074BA9FBA76220F227 /* Tail.swift */,
+				B6DDE217D358418AFDDF499C /* Wings.swift */,
+			);
+			path = Parts;
+			sourceTree = "<group>";
+		};
+		99D235BE7F357859FD58270C /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				623794DD158EADCAA235A9EE /* SettingsStore.swift */,
+				D341CA6739904DB3CA08F1DB /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		99DE96EB946F88BA90C7B2B4 /* Pet */ = {
+			isa = PBXGroup;
+			children = (
+				86A30A4C2EC75D50E89ED795 /* PetBrain.swift */,
+				78D6941DA5E3B11D4869E3FB /* PetPhysics.swift */,
+				5BCAD6725B5636FA2F2D02C1 /* PetRootView.swift */,
+				055BD03D1504D0B094ADD489 /* PetWindowController.swift */,
+				E1B2007E27C4BC6AA04DE951 /* WindowScanner.swift */,
+			);
+			path = Pet;
+			sourceTree = "<group>";
+		};
+		EC3CFF2314B8C170EB797675 = {
+			isa = PBXGroup;
+			children = (
+				0D8F0542FF9BF319190A31C8 /* Iskra */,
+				2470DB0B3CA66BE6081D30F4 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EC9838992A374FE36EBAD67D /* Dragon */ = {
+			isa = PBXGroup;
+			children = (
+				09C964A6B5FC620EF2D50B34 /* AppearanceStore.swift */,
+				6A87A9DC6777FBAA5D1427A7 /* DragonAppearance.swift */,
+				511957968DBEE0D7989715BB /* DragonPuppet.swift */,
+				F2154D030F2EAB75EB847ACC /* DragonView.swift */,
+				12AD77BAED303EF5AF68A58F /* Effects */,
+				8A21FD8BCA5616E768B2A056 /* Parts */,
+			);
+			path = Dragon;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		61EA5596FA395A617A375AEA /* MacFriend */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1EEEEDEFF567274715D20654 /* Build configuration list for PBXNativeTarget "MacFriend" */;
+			buildPhases = (
+				EF9BC123753850AE6EBD9A96 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MacFriend;
+			packageProductDependencies = (
+			);
+			productName = MacFriend;
+			productReference = 47F0D8FB396EE468FCBE4F69 /* MacFriend.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C3A9E86F5044AF995F8355B4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					61EA5596FA395A617A375AEA = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 0C92CD26077E1FAE8ABD3722 /* Build configuration list for PBXProject "MacFriend" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = EC3CFF2314B8C170EB797675;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2470DB0B3CA66BE6081D30F4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				61EA5596FA395A617A375AEA /* MacFriend */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		EF9BC123753850AE6EBD9A96 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3FC9104B08067A9326CAD67B /* Accessories.swift in Sources */,
+				9B46EE06CC7D40056AEB087D /* AppModel.swift in Sources */,
+				DB332A9F73196D93512E0D6C /* AppearanceStore.swift in Sources */,
+				5B4E12B023C17760E9A17CD7 /* Body.swift in Sources */,
+				B231E1D890D2F8540B783010 /* DragonAppearance.swift in Sources */,
+				ADBEF4F2E452E33F347FA70F /* DragonGeometry.swift in Sources */,
+				5BBB3604E6A31203CFA33162 /* DragonPuppet.swift in Sources */,
+				72A50A4CFE1AAA7BF2DC380F /* DragonView.swift in Sources */,
+				1C11C9417AAF6499A4E17D00 /* EditorView.swift in Sources */,
+				2FBA662E23565D24A3A4F30F /* Eyes.swift in Sources */,
+				61E24F322684C0C31481B88D /* Head.swift in Sources */,
+				40841F0D29A4B55A7A2C0228 /* Horns.swift in Sources */,
+				1800095BBEF4AF5A11C34C52 /* IdleMonitor.swift in Sources */,
+				7C8353C06F6C56DC669C67A1 /* IskraApp.swift in Sources */,
+				A18A96938D2C1D3E8B2EC9C0 /* Particles.swift in Sources */,
+				6ADA395EB35F78B1E567C1E8 /* Persistence.swift in Sources */,
+				F0A7A5FCE9D10B11F0FD02AC /* PetBrain.swift in Sources */,
+				9A609246C84CA5FA50CA034C /* PetPhysics.swift in Sources */,
+				77B1172023E72D5CA06AA34D /* PetRootView.swift in Sources */,
+				FF369DC006BA46FDF18411A0 /* PetWindowController.swift in Sources */,
+				4135545CC46EC19B600B0F5B /* Season.swift in Sources */,
+				9C7B3DF6CCDA3A3B72BEEC64 /* SettingsStore.swift in Sources */,
+				B300B35E32392E66E3D1EC80 /* SettingsView.swift in Sources */,
+				ABDFEED64DB598CEAF1C31DC /* SpeechBubble.swift in Sources */,
+				1DC31C23447EBF8DD922A8A3 /* Tail.swift in Sources */,
+				B100413F770EBE21DA5BD5BF /* WindowScanner.swift in Sources */,
+				B2B247AA4856535DE8C4B59E /* Wings.swift in Sources */,
+				9E6F1D6BDA91CF3DBE55F174 /* Zzz.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0112EBF2397471420371C58D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		564426C909FEE393A26AEF52 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MacFriend;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pl.macfriend.Iskra;
+				PRODUCT_NAME = MacFriend;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+		A5F1FF4F9EDE9F61AE0E7D2E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F6295E243911AA27D2865ADA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MacFriend;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pl.macfriend.Iskra;
+				PRODUCT_NAME = MacFriend;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0C92CD26077E1FAE8ABD3722 /* Build configuration list for PBXProject "MacFriend" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A5F1FF4F9EDE9F61AE0E7D2E /* Debug */,
+				0112EBF2397471420371C58D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1EEEEDEFF567274715D20654 /* Build configuration list for PBXNativeTarget "MacFriend" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F6295E243911AA27D2865ADA /* Debug */,
+				564426C909FEE393A26AEF52 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C3A9E86F5044AF995F8355B4 /* Project object */;
+}
