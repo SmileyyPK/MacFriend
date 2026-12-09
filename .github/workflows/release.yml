@@ -13,11 +13,17 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-26
+    # Maszyna Intel z Xcode 26 – wynik i tak jest uniwersalny (arm64 + x86_64).
+    runs-on: macos-15-intel
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Wersja Xcode
-        run: xcodebuild -version
+      - name: Wybór Xcode 26
+        run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          xcodebuild -version
       - name: Budowanie (Release, uniwersalna)
         run: |
           VERSION="1.0"
@@ -39,7 +45,9 @@ jobs:
 
   release:
     needs: build
-    if: startsWith(github.ref, 'refs/tags/')
+    # always(): publikujemy to, co się zbudowało, nawet gdy jeden system czeka na maszynę.
+    # Ponowienie nieudanego buildu (Re-run failed jobs) dogra brakujący plik.
+    if: always() && startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
