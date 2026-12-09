@@ -21,6 +21,7 @@
 		72A50A4CFE1AAA7BF2DC380F /* DragonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2154D030F2EAB75EB847ACC /* DragonView.swift */; };
 		77B1172023E72D5CA06AA34D /* PetRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BCAD6725B5636FA2F2D02C1 /* PetRootView.swift */; };
 		7C8353C06F6C56DC669C67A1 /* IskraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3036BFE9EBA2DC798D1C2505 /* IskraApp.swift */; };
+		83DCCFEDBA82680A6326601B /* PixelArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADC37E7E77E0A71F08457A72 /* PixelArt.swift */; };
 		9A609246C84CA5FA50CA034C /* PetPhysics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78D6941DA5E3B11D4869E3FB /* PetPhysics.swift */; };
 		9B46EE06CC7D40056AEB087D /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7482CB70A853CA9CE6937DA2 /* AppModel.swift */; };
 		9C7B3DF6CCDA3A3B72BEEC64 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 623794DD158EADCAA235A9EE /* SettingsStore.swift */; };
@@ -57,6 +58,7 @@
 		86A30A4C2EC75D50E89ED795 /* PetBrain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetBrain.swift; sourceTree = "<group>"; };
 		8F114F06086FABACA75699EF /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
 		A4D5727C4094DE009C327D18 /* IdleMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdleMonitor.swift; sourceTree = "<group>"; };
+		ADC37E7E77E0A71F08457A72 /* PixelArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelArt.swift; sourceTree = "<group>"; };
 		B6DDE217D358418AFDDF499C /* Wings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wings.swift; sourceTree = "<group>"; };
 		D341CA6739904DB3CA08F1DB /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		E1B2007E27C4BC6AA04DE951 /* WindowScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowScanner.swift; sourceTree = "<group>"; };
@@ -171,6 +173,7 @@
 				6A87A9DC6777FBAA5D1427A7 /* DragonAppearance.swift */,
 				511957968DBEE0D7989715BB /* DragonPuppet.swift */,
 				F2154D030F2EAB75EB847ACC /* DragonView.swift */,
+				ADC37E7E77E0A71F08457A72 /* PixelArt.swift */,
 				12AD77BAED303EF5AF68A58F /* Effects */,
 				8A21FD8BCA5616E768B2A056 /* Parts */,
 			);
@@ -256,6 +259,7 @@
 				9A609246C84CA5FA50CA034C /* PetPhysics.swift in Sources */,
 				77B1172023E72D5CA06AA34D /* PetRootView.swift in Sources */,
 				FF369DC006BA46FDF18411A0 /* PetWindowController.swift in Sources */,
+				83DCCFEDBA82680A6326601B /* PixelArt.swift in Sources */,
 				4135545CC46EC19B600B0F5B /* Season.swift in Sources */,
 				9C7B3DF6CCDA3A3B72BEEC64 /* SettingsStore.swift in Sources */,
 				B300B35E32392E66E3D1EC80 /* SettingsView.swift in Sources */,

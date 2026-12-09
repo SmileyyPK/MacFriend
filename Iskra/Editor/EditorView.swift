@@ -121,6 +121,13 @@ private struct PreviewPane: View {
             .labelsHidden()
 
             Toggle("Pokaż dodatki sezonowe", isOn: $showSeasonal)
+
+            VStack(spacing: 4) {
+                Text("Tak wygląda na pulpicie (pixel art):")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                PixelDragonPreview(appearance: appearance, extras: extras, height: 110)
+            }
             Spacer()
         }
         .padding(20)

@@ -1,44 +1,70 @@
 import SwiftUI
 
-/// Komiksowy dymek z ogonkiem skierowanym w dół (do głowy smoczka).
+/// Pikselowy dymek z ogonkiem-schodkami skierowanym w dół (do głowy smoczka).
 struct SpeechBubbleView: View {
     let text: String
 
     var body: some View {
         Text(text)
-            .font(.system(size: 13, weight: .semibold, design: .rounded))
+            .font(.system(size: 12, weight: .bold, design: .monospaced))
             .foregroundStyle(.black)
             .multilineTextAlignment(.center)
+            .lineSpacing(1)
             .padding(.horizontal, 10)
-            .padding(.top, 6)
-            .padding(.bottom, 6 + BubbleShape.tailHeight)
-            .background(BubbleShape().fill(.white))
-            .overlay(BubbleShape().stroke(.black, style: StrokeStyle(lineWidth: 1.6, lineJoin: .round)))
-            .shadow(color: .black.opacity(0.18), radius: 2, y: 1)
+            .padding(.top, 7)
+            .padding(.bottom, 7 + BubbleShape.tailHeight)
+            .background(BubbleShape().fill(Color(red: 1, green: 0.99, blue: 0.93)))
+            .overlay(BubbleShape().stroke(.black, style: StrokeStyle(lineWidth: 2, lineCap: .square, lineJoin: .miter)))
+            .background(BubbleShape().fill(.black.opacity(0.25)).offset(x: 3, y: 3))
             .accessibilityLabel(text)
     }
 }
 
+/// Prostokąt ze ściętymi „schodkowo” rogami i schodkowym ogonkiem — jak w grach 8-bit.
 struct BubbleShape: Shape {
-    static let tailHeight: CGFloat = 7
+    static let tailHeight: CGFloat = 8
+    /// Wielkość jednego „piksela” ramki.
+    static let step: CGFloat = 3
 
     func path(in rect: CGRect) -> Path {
-        let r: CGFloat = 10
+        let s = Self.step
+        let top = rect.minY
+        let left = rect.minX
+        let right = rect.maxX
         let bottom = rect.maxY - Self.tailHeight
-        let tailX = rect.midX - 4
+        let tailX = (rect.midX / s).rounded() * s
+
         var p = Path()
-        p.move(to: CGPoint(x: rect.minX + r, y: rect.minY))
-        p.addLine(to: CGPoint(x: rect.maxX - r, y: rect.minY))
-        p.addArc(tangent1End: CGPoint(x: rect.maxX, y: rect.minY), tangent2End: CGPoint(x: rect.maxX, y: rect.minY + r), radius: r)
-        p.addLine(to: CGPoint(x: rect.maxX, y: bottom - r))
-        p.addArc(tangent1End: CGPoint(x: rect.maxX, y: bottom), tangent2End: CGPoint(x: rect.maxX - r, y: bottom), radius: r)
-        p.addLine(to: CGPoint(x: tailX + 6, y: bottom))
-        p.addLine(to: CGPoint(x: tailX - 2, y: rect.maxY))
-        p.addLine(to: CGPoint(x: tailX - 4, y: bottom))
-        p.addLine(to: CGPoint(x: rect.minX + r, y: bottom))
-        p.addArc(tangent1End: CGPoint(x: rect.minX, y: bottom), tangent2End: CGPoint(x: rect.minX, y: bottom - r), radius: r)
-        p.addLine(to: CGPoint(x: rect.minX, y: rect.minY + r))
-        p.addArc(tangent1End: CGPoint(x: rect.minX, y: rect.minY), tangent2End: CGPoint(x: rect.minX + r, y: rect.minY), radius: r)
+        // Górna krawędź z rogami-schodkami.
+        p.move(to: CGPoint(x: left + 2 * s, y: top))
+        p.addLine(to: CGPoint(x: right - 2 * s, y: top))
+        p.addLine(to: CGPoint(x: right - 2 * s, y: top + s))
+        p.addLine(to: CGPoint(x: right - s, y: top + s))
+        p.addLine(to: CGPoint(x: right - s, y: top + 2 * s))
+        p.addLine(to: CGPoint(x: right, y: top + 2 * s))
+        // Prawa krawędź.
+        p.addLine(to: CGPoint(x: right, y: bottom - 2 * s))
+        p.addLine(to: CGPoint(x: right - s, y: bottom - 2 * s))
+        p.addLine(to: CGPoint(x: right - s, y: bottom - s))
+        p.addLine(to: CGPoint(x: right - 2 * s, y: bottom - s))
+        p.addLine(to: CGPoint(x: right - 2 * s, y: bottom))
+        // Dolna krawędź z ogonkiem-schodkami.
+        p.addLine(to: CGPoint(x: tailX + 2 * s, y: bottom))
+        p.addLine(to: CGPoint(x: tailX + 2 * s, y: bottom + s))
+        p.addLine(to: CGPoint(x: tailX + s, y: bottom + s))
+        p.addLine(to: CGPoint(x: tailX + s, y: rect.maxY))
+        p.addLine(to: CGPoint(x: tailX - s, y: rect.maxY))
+        p.addLine(to: CGPoint(x: tailX - s, y: bottom))
+        p.addLine(to: CGPoint(x: left + 2 * s, y: bottom))
+        // Lewa krawędź.
+        p.addLine(to: CGPoint(x: left + 2 * s, y: bottom - s))
+        p.addLine(to: CGPoint(x: left + s, y: bottom - s))
+        p.addLine(to: CGPoint(x: left + s, y: bottom - 2 * s))
+        p.addLine(to: CGPoint(x: left, y: bottom - 2 * s))
+        p.addLine(to: CGPoint(x: left, y: top + 2 * s))
+        p.addLine(to: CGPoint(x: left + s, y: top + 2 * s))
+        p.addLine(to: CGPoint(x: left + s, y: top + s))
+        p.addLine(to: CGPoint(x: left + 2 * s, y: top + s))
         p.closeSubpath()
         return p
     }

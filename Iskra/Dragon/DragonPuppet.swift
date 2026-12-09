@@ -1,7 +1,10 @@
 import AppKit
 import SwiftUI
 
-/// Smoczek na pulpicie jako „marionetka” z warstw Core Animation.
+/// Smoczek na pulpicie jako „marionetka” z warstw Core Animation, w stylu pixel art.
+///
+/// Części są rysowane w małej rozdzielczości i powiększane bez wygładzania (zob. `PixelArt`),
+/// a animacje przeskakują o całe „piksele” zamiast płynąć — jak w starych grach.
 ///
 /// Każda część jest rysowana tym samym kodem SwiftUI (`Canvas` + `Path`, zob. `DragonPainter`)
 /// do obrazka — tylko wtedy, gdy zmienia się wygląd albo nastrój. Animacje spoczynkowe
@@ -67,6 +70,8 @@ final class DragonPuppet {
         bounceLayer.addSublayer(breathLayer)
         for part in parts {
             part.contentsGravity = .resize
+            part.magnificationFilter = .nearest
+            part.minificationFilter = .nearest
             breathLayer.addSublayer(part)
         }
         eyesClosed.isHidden = true
@@ -222,19 +227,18 @@ final class DragonPuppet {
         CGSize(width: size * Self.widthFactor, height: size * Self.heightFactor)
     }
 
-    /// Rysuje część do obrazka (ten sam kod co w edytorze: `Canvas` + `DragonPainter`).
+    /// Rysuje część do pikselowego obrazka (ten sam `DragonPainter` co w edytorze).
     private func image(_ draw: @escaping (DragonPainter) -> Void) -> CGImage? {
-        let u = size / 100
-        let canvas = Canvas { context, _ in
-            var ctx = context
-            ctx.translateBy(x: Self.marginX * u, y: Self.marginTop * u)
-            ctx.scaleBy(x: u, y: u)
-            draw(DragonPainter(ctx: ctx))
-        }
-        .frame(width: canvasSize.width, height: canvasSize.height)
-        let renderer = ImageRenderer(content: canvas)
-        renderer.scale = scale
-        return renderer.cgImage
+        DragonPixelRenderer.part(canvasSize: canvasSize, draw)
+    }
+
+    /// Wielkość jednego „piksela” smoczka w punktach ekranu.
+    private var pixel: CGFloat { canvasSize.width / PixelArt.gridWidth }
+
+    /// Zaokrągla przesunięcie do całych pikseli smoczka.
+    private func snap(_ value: CGFloat) -> CGFloat {
+        guard pixel > 0 else { return value }
+        return (value / pixel).rounded() * pixel
     }
 
     /// Punkt projektowy (y w dół) → punkt jednostkowy warstwy (y w górę, jak w AppKit).
@@ -262,11 +266,10 @@ final class DragonPuppet {
 
     private func applyPose(_ pose: DragonPose) {
         let u = size / 100
-        let sway = pose.walking ? CGFloat(sin(pose.walkPhase)) * 3 : 0
-        let bob = pose.walking ? CGFloat(abs(sin(pose.walkPhase))) * 1.6 : 0
-        // Kolejność: kołysanie → podskok kroku → siedzenie → lustro.
-        var transform = CATransform3DMakeRotation(-sway * .pi / 180, 0, 0, 1)
-        transform = CATransform3DConcat(transform, CATransform3DMakeTranslation(0, bob * u, 0))
+        // Pixel art: bez kołysania (obrót rozmazałby piksele), tylko podskok o całe piksele.
+        let bob = pose.walking ? snap(CGFloat(abs(sin(pose.walkPhase))) * 2.4 * u) : 0
+        // Kolejność: podskok kroku → siedzenie → lustro.
+        var transform = CATransform3DMakeTranslation(0, bob, 0)
         if pose.sitting { transform = CATransform3DConcat(transform, CATransform3DMakeScale(1.03, 0.95, 1)) }
         if pose.facingLeft { transform = CATransform3DConcat(transform, CATransform3DMakeScale(-1, 1, 1)) }
         poseLayer.transform = transform
@@ -283,8 +286,8 @@ final class DragonPuppet {
             left.dy -= 1.5
             right.dy -= 1.5
         }
-        leftFoot.transform = CATransform3DMakeTranslation(left.dx * u, left.dy * u, 0)
-        rightFoot.transform = CATransform3DMakeTranslation(right.dx * u, right.dy * u, 0)
+        leftFoot.transform = CATransform3DMakeTranslation(snap(left.dx * u), snap(left.dy * u), 0)
+        rightFoot.transform = CATransform3DMakeTranslation(snap(right.dx * u), snap(right.dy * u), 0)
     }
 
     // MARK: - Animacje ciągłe (Core Animation)
@@ -304,34 +307,29 @@ final class DragonPuppet {
         // „Ogranicz ruch”: bez animacji ciągłych (zostaje tylko mruganie).
         guard lively else { return }
 
+        // Animacje „klatkowe”: dwie klatki na zmianę, bez płynnego przejścia.
         if calm {
-            breathLayer.add(loop("transform",
-                                 from: NSValue(caTransform3D: CATransform3DIdentity),
-                                 to: NSValue(caTransform3D: CATransform3DMakeScale(1.012, 1.028, 1)),
-                                 halfPeriod: sleeping ? 2.6 : 1.7), forKey: "breath")
+            breathLayer.add(steps("transform.translation.y", 0, pixel, halfPeriod: sleeping ? 1.4 : 0.9), forKey: "breath")
         }
         if !sleeping {
-            let half = fast ? 0.15 : 0.95
-            let angle = 9 * CGFloat.pi / 180
-            rightWing.add(loop("transform.rotation.z", from: 0, to: angle, halfPeriod: half), forKey: "loop")
-            leftWing.add(loop("transform.rotation.z", from: 0, to: -angle, halfPeriod: half), forKey: "loop")
+            let half = fast ? 0.12 : 0.6
+            rightWing.add(steps("transform.translation.y", 0, pixel, halfPeriod: half), forKey: "loop")
+            leftWing.add(steps("transform.translation.y", 0, pixel, halfPeriod: half), forKey: "loop")
         }
-        flame.add(loop("transform.scale", from: 0.92, to: 1.12, halfPeriod: 0.55), forKey: "loop")
+        flame.add(steps("transform.scale", 1, 1.15, halfPeriod: 0.25), forKey: "loop")
         if pose.held {
-            let angle = 12 * CGFloat.pi / 180
-            leftFoot.add(loop("transform.rotation.z", from: -angle, to: angle, halfPeriod: 0.3), forKey: "loop")
-            rightFoot.add(loop("transform.rotation.z", from: angle, to: -angle, halfPeriod: 0.3), forKey: "loop")
+            leftFoot.add(steps("transform.translation.y", 0, -pixel, halfPeriod: 0.15), forKey: "loop")
+            rightFoot.add(steps("transform.translation.y", -pixel, 0, halfPeriod: 0.15), forKey: "loop")
         }
     }
 
-    private func loop(_ keyPath: String, from: Any, to: Any, halfPeriod: Double) -> CABasicAnimation {
-        let animation = CABasicAnimation(keyPath: keyPath)
-        animation.fromValue = from
-        animation.toValue = to
-        animation.duration = halfPeriod
-        animation.autoreverses = true
+    /// Dwie klatki na zmianę: `first` przez `halfPeriod`, potem `second` przez `halfPeriod`.
+    private func steps(_ keyPath: String, _ first: CGFloat, _ second: CGFloat, halfPeriod: Double) -> CAKeyframeAnimation {
+        let animation = CAKeyframeAnimation(keyPath: keyPath)
+        animation.values = [first, second]
+        animation.calculationMode = .discrete
+        animation.duration = halfPeriod * 2
         animation.repeatCount = .infinity
-        animation.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
         animation.isRemovedOnCompletion = false
         return animation
     }
@@ -345,8 +343,7 @@ final class DragonPuppet {
         let originDesign = g.head(15, -18)
         let origin = rootPoint(facingLeft ? P(100 - originDesign.x, originDesign.y) : originDesign)
         let drift = CGVector(dx: (facingLeft ? -18 : 18) * u, dy: 28 * u)
-        let font = NSFont.systemFont(ofSize: 12, weight: .heavy)
-        let rounded = font.fontDescriptor.withDesign(.rounded).flatMap { NSFont(descriptor: $0, size: 12) } ?? font
+        let rounded = NSFont.monospacedSystemFont(ofSize: 12, weight: .black)
         let now = CACurrentMediaTime()
 
         for (index, z) in zzzLayers.enumerated() {
