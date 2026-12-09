@@ -50,6 +50,8 @@ private struct MenuContent: View {
             Button("Schowaj na 1 godzinę") { model.hideForOneHour() }
         }
         Button("Przywołaj tutaj") { model.summonHere() }
+        Button("Powiedz ciekawostkę 💡") { model.brain.tellFunFact() }
+            .disabled(!model.isPetVisible)
         Divider()
         Button("Edytor wyglądu…") {
             NSApp.activate()

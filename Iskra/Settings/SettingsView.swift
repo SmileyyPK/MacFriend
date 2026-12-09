@@ -47,6 +47,11 @@ struct SettingsView: View {
                     ForEach(BubbleFrequency.allCases) { Text($0.title).tag($0) }
                 }
                 .disabled(!s.bubblesEnabled)
+                Toggle("Opowiadaj ciekawostki o świecie 💡", isOn: $s.funFactsEnabled)
+                    .disabled(!s.bubblesEnabled)
+                Text("Ciekawostki zapisane są w aplikacji, więc działają bez internetu. Kolejną możesz też wywołać z menu.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
             Section("Pory roku") {
@@ -75,7 +80,7 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 500, height: 640)
+        .frame(width: 500, height: 700)
         .onAppear {
             launchAtLogin = model.settings.launchAtLoginEnabled
             NSApp.activate()

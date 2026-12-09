@@ -244,7 +244,8 @@ final class PetWindowController {
     /// Zmiana rozmiaru smoczka (ustawienia × edytor). Okno jest tylko trochę większe od smoczka.
     func updateSize(_ dragonSize: CGFloat) {
         brain.dragonSize = dragonSize
-        brain.windowSize = CGSize(width: ceil(max(dragonSize * 1.6, 200)), height: ceil(dragonSize * 1.12 + 62))
+        // Okno ma zapas nad smoczkiem na dymek z ciekawostką (kilka linijek tekstu).
+        brain.windowSize = CGSize(width: ceil(max(dragonSize * 1.6, 300)), height: ceil(dragonSize * 1.12 + 150))
         guard let panel, let contentView else { return }
         panel.setContentSize(brain.windowSize)
         let frame = CGRect(origin: .zero, size: brain.windowSize)
@@ -258,6 +259,18 @@ final class PetWindowController {
     private func applyPosition() {
         guard let panel else { return }
         panel.setFrameOrigin(NSPoint(x: foot.x - brain.windowSize.width / 2, y: foot.y - size * 0.03))
+        updateBubbleOffset()
+    }
+
+    /// Przy krawędzi ekranu przesuwa dymek tak, żeby cały tekst był widoczny.
+    private func updateBubbleOffset() {
+        let visible = PetPhysics.screen(containing: foot).visibleFrame
+        let half = brain.windowSize.width / 2
+        var offset: CGFloat = 0
+        if foot.x - half < visible.minX { offset = visible.minX - (foot.x - half) }
+        if foot.x + half > visible.maxX { offset = visible.maxX - (foot.x + half) }
+        offset = offset.rounded()
+        if offset != brain.bubbleOffset { brain.bubbleOffset = offset }
     }
 
     /// Elipsa obejmująca głowę i tułów — tylko tu smoczek „łapie” mysz.

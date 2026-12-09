@@ -11,8 +11,9 @@ struct PetRootView: View {
             Spacer(minLength: 0)
             if let text = brain.bubble {
                 SpeechBubbleView(text: text)
-                    .frame(maxWidth: brain.windowSize.width - 12)
+                    .frame(maxWidth: brain.windowSize.width - 16)
                     .fixedSize(horizontal: false, vertical: true)
+                    .offset(x: brain.bubbleOffset)
                     .transition(.scale(scale: 0.5, anchor: .bottom).combined(with: .opacity))
             }
             // Pole smoczka (rysuje go marionetka pod spodem); tu tylko cząsteczki.

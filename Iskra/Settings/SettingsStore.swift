@@ -19,7 +19,7 @@ enum BubbleFrequency: String, CaseIterable, Identifiable {
     var interval: ClosedRange<Double> {
         switch self {
         case .rare: 900...1800
-        case .normal: 360...720
+        case .normal: 240...480
         case .often: 120...240
         }
     }
@@ -73,6 +73,8 @@ final class SettingsStore {
     var cursorChasing: Bool { didSet { defaults.set(cursorChasing, forKey: Keys.cursorChasing) } }
     var bubblesEnabled: Bool { didSet { defaults.set(bubblesEnabled, forKey: Keys.bubbles) } }
     var bubbleFrequency: BubbleFrequency { didSet { defaults.set(bubbleFrequency.rawValue, forKey: Keys.bubbleFrequency) } }
+    /// Czy w dymkach pojawiają się ciekawostki o świecie.
+    var funFactsEnabled: Bool { didSet { defaults.set(funFactsEnabled, forKey: Keys.funFacts) } }
     var seasonalWinter: Bool { didSet { defaults.set(seasonalWinter, forKey: Keys.winter) } }
     var seasonalSpring: Bool { didSet { defaults.set(seasonalSpring, forKey: Keys.spring) } }
     var seasonalSummer: Bool { didSet { defaults.set(seasonalSummer, forKey: Keys.summer) } }
@@ -83,7 +85,7 @@ final class SettingsStore {
         static let walkSpeed = "walkSpeed", activity = "activity", petScale = "petScale"
         static let sleepAfter = "sleepAfterMinutes", nightStart = "nightStartHour", nightEnd = "nightEndHour"
         static let windowSitting = "windowSitting", cursorChasing = "cursorChasing"
-        static let bubbles = "bubblesEnabled", bubbleFrequency = "bubbleFrequency"
+        static let bubbles = "bubblesEnabled", bubbleFrequency = "bubbleFrequency", funFacts = "funFactsEnabled"
         static let winter = "seasonalWinter", spring = "seasonalSpring", summer = "seasonalSummer", autumn = "seasonalAutumn"
         static let seasonMode = "seasonMode", lastBedtime = "lastBedtimeEvening"
     }
@@ -100,6 +102,7 @@ final class SettingsStore {
         cursorChasing = d.object(forKey: Keys.cursorChasing) as? Bool ?? true
         bubblesEnabled = d.object(forKey: Keys.bubbles) as? Bool ?? true
         bubbleFrequency = BubbleFrequency(rawValue: d.string(forKey: Keys.bubbleFrequency) ?? "") ?? .normal
+        funFactsEnabled = d.object(forKey: Keys.funFacts) as? Bool ?? true
         seasonalWinter = d.object(forKey: Keys.winter) as? Bool ?? true
         seasonalSpring = d.object(forKey: Keys.spring) as? Bool ?? true
         seasonalSummer = d.object(forKey: Keys.summer) as? Bool ?? true
@@ -112,7 +115,7 @@ final class SettingsStore {
         walkSpeed = 1; activity = 1; petScale = 1
         sleepAfterMinutes = 5; nightStartHour = 22; nightEndHour = 6
         windowSitting = false; cursorChasing = true
-        bubblesEnabled = true; bubbleFrequency = .normal
+        bubblesEnabled = true; bubbleFrequency = .normal; funFactsEnabled = true
         seasonalWinter = true; seasonalSpring = true; seasonalSummer = true; seasonalAutumn = true
         seasonMode = .automatic
     }

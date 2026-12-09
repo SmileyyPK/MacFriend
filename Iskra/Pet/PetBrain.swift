@@ -20,6 +20,8 @@ final class PetBrain {
     var perched = false
     private(set) var isYawning = false
     private(set) var bubble: String?
+    /// Przesunięcie dymka w poziomie, żeby przy krawędzi ekranu nie wychodził poza niego.
+    var bubbleOffset: CGFloat = 0
     var dragonSize: CGFloat = 100
     var windowSize = CGSize(width: 200, height: 180)
     let particles = ParticleEmitter()
@@ -29,6 +31,7 @@ final class PetBrain {
     @ObservationIgnored weak var mover: PetWindowController?
     @ObservationIgnored private let settings: SettingsStore
     @ObservationIgnored private let appearance: AppearanceStore
+    @ObservationIgnored private let funFacts = FunFacts()
 
     // MARK: Zadania i timery
 
@@ -466,16 +469,35 @@ final class PetBrain {
     private func startBubbleLoop() {
         bubbleLoop?.cancel()
         bubbleLoop = Task { [weak self] in
+            // Pierwsza ciekawostka szybko po starcie, żeby było wiadomo, że smoczek je zna.
+            var first = true
             while !Task.isCancelled {
                 let range = self?.settings.bubbleFrequency.interval ?? 600...900
-                try? await Task.sleep(for: .seconds(Double.random(in: range)))
+                let wait = first ? Double.random(in: 30...60) : Double.random(in: range)
+                try? await Task.sleep(for: .seconds(wait))
                 guard !Task.isCancelled, let brain = self else { return }
                 if brain.settings.bubblesEnabled, brain.bubble == nil,
                    [.idle, .sleepy, .walking, .sitting, .sittingOnWindow].contains(brain.state) {
-                    brain.say(brain.randomPhrase())
+                    // Głównie ciekawostki, czasem zwykłe zdanie.
+                    if brain.settings.funFactsEnabled, first || Double.random(in: 0...1) < 0.75 {
+                        brain.tellFunFact()
+                    } else {
+                        brain.say(brain.randomPhrase())
+                    }
+                    first = false
                 }
             }
         }
+    }
+
+    /// Smoczek opowiada ciekawostkę (także na życzenie z menu).
+    func tellFunFact() {
+        guard isRunning, state != .held else { return }
+        if state == .sleeping { wakeUp() }
+        let fact = funFacts.next()
+        let text = "💡 Wiesz, że…\n\(fact)"
+        if Self.restingStates.contains(state) { happyPuff() }
+        say(text, duration: FunFacts.readingTime(for: fact))
     }
 
     func say(_ text: String, duration: Double = 3) {

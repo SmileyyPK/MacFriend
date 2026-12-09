@@ -34,6 +34,7 @@
 		B2B247AA4856535DE8C4B59E /* Wings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6DDE217D358418AFDDF499C /* Wings.swift */; };
 		B300B35E32392E66E3D1EC80 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D341CA6739904DB3CA08F1DB /* SettingsView.swift */; };
 		DB332A9F73196D93512E0D6C /* AppearanceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09C964A6B5FC620EF2D50B34 /* AppearanceStore.swift */; };
+		EB947DBA39D6197D2F56DCB0 /* FunFacts.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF86450B0A4DA4239E363525 /* FunFacts.swift */; };
 		F0A7A5FCE9D10B11F0FD02AC /* PetBrain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86A30A4C2EC75D50E89ED795 /* PetBrain.swift */; };
 		FF369DC006BA46FDF18411A0 /* PetWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055BD03D1504D0B094ADD489 /* PetWindowController.swift */; };
 /* End PBXBuildFile section */
@@ -60,6 +61,7 @@
 		A4D5727C4094DE009C327D18 /* IdleMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdleMonitor.swift; sourceTree = "<group>"; };
 		ADC37E7E77E0A71F08457A72 /* PixelArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelArt.swift; sourceTree = "<group>"; };
 		B6DDE217D358418AFDDF499C /* Wings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wings.swift; sourceTree = "<group>"; };
+		BF86450B0A4DA4239E363525 /* FunFacts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FunFacts.swift; sourceTree = "<group>"; };
 		D341CA6739904DB3CA08F1DB /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		E1B2007E27C4BC6AA04DE951 /* WindowScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowScanner.swift; sourceTree = "<group>"; };
 		E701A1678D02D0BA37A6CD1C /* Head.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Head.swift; sourceTree = "<group>"; };
@@ -149,6 +151,7 @@
 		99DE96EB946F88BA90C7B2B4 /* Pet */ = {
 			isa = PBXGroup;
 			children = (
+				BF86450B0A4DA4239E363525 /* FunFacts.swift */,
 				86A30A4C2EC75D50E89ED795 /* PetBrain.swift */,
 				78D6941DA5E3B11D4869E3FB /* PetPhysics.swift */,
 				5BCAD6725B5636FA2F2D02C1 /* PetRootView.swift */,
@@ -249,6 +252,7 @@
 				72A50A4CFE1AAA7BF2DC380F /* DragonView.swift in Sources */,
 				1C11C9417AAF6499A4E17D00 /* EditorView.swift in Sources */,
 				2FBA662E23565D24A3A4F30F /* Eyes.swift in Sources */,
+				EB947DBA39D6197D2F56DCB0 /* FunFacts.swift in Sources */,
 				61E24F322684C0C31481B88D /* Head.swift in Sources */,
 				40841F0D29A4B55A7A2C0228 /* Horns.swift in Sources */,
 				1800095BBEF4AF5A11C34C52 /* IdleMonitor.swift in Sources */,
