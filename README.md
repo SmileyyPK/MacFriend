@@ -18,6 +18,16 @@ podwójnym kliknięciu. Wygląd zmienisz w edytorze. Aplikacja działa tylko w p
 - **Edytor wyglądu:** kolory, rogi, skrzydła, ogon, dodatki, presety, import i eksport.
 - **Pory roku:** zimą szalik i czapka, wiosną kwiatek, latem okulary, jesienią listek.
 
+## 📥 Pobierz
+
+Gotowe wersje, bez instalowania Pythona ani Xcode, są w [Releases](https://github.com/SmileyyPK/MacFriend/releases/latest) i na stronie [smileyypk.github.io](https://smileyypk.github.io):
+
+| System | Plik |
+|---|---|
+| macOS 14+ (Apple Silicon i Intel) | [MacFriend-macOS.zip](https://github.com/SmileyyPK/MacFriend/releases/latest/download/MacFriend-macOS.zip) |
+
+Aplikacja nie jest podpisana płatnym certyfikatem Apple, więc przy pierwszym uruchomieniu wybierz **Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to**.
+
 ## Wymagania
 
 - Mac z **macOS 14 (Sonoma)** lub nowszym (Apple Silicon albo Intel)
