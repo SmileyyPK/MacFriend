@@ -165,7 +165,7 @@ final class PetBrain {
     private var activity: Double { max(0.3, settings.activity) }
 
     private func restDuration() -> Double {
-        Double.random(in: 3...8) / activity * (reduceMotion ? 1.6 : 1)
+        Double.random(in: 2...5) / activity * (reduceMotion ? 1.6 : 1)
     }
 
     private var walkSpeed: CGFloat {
@@ -184,8 +184,8 @@ final class PetBrain {
         }
         let night = settings.isNight()
         var options: [(Choice, Double)] = night
-            ? [(.walk, 15), (.sit, 40), (.window, 5), (.yawn, 30), (.look, 10)]
-            : [(.walk, 40), (.sit, 25), (.window, 15), (.yawn, 10), (.look, 10)]
+            ? [(.walk, 30), (.sit, 35), (.window, 5), (.yawn, 20), (.look, 10)]
+            : [(.walk, 65), (.sit, 15), (.window, 8), (.yawn, 5), (.look, 7)]
         if !settings.windowSitting { options.removeAll { $0.0 == .window } }
         if reduceMotion { options = options.map { $0.0 == .walk ? ($0.0, $0.1 * 0.4) : $0 } }
 
@@ -227,7 +227,7 @@ final class PetBrain {
     func didArrive() {
         guard state == .walking else { return }
         isStepping = false
-        if Double.random(in: 0...1) < 0.3 { enter(.sitting) } else { rest() }
+        if Double.random(in: 0...1) < 0.15 { enter(.sitting) } else { rest() }
     }
 
     // MARK: - Okna

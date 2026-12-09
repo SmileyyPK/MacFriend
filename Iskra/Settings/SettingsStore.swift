@@ -96,7 +96,7 @@ final class SettingsStore {
         sleepAfterMinutes = d.object(forKey: Keys.sleepAfter) as? Int ?? 5
         nightStartHour = d.object(forKey: Keys.nightStart) as? Int ?? 22
         nightEndHour = d.object(forKey: Keys.nightEnd) as? Int ?? 6
-        windowSitting = d.object(forKey: Keys.windowSitting) as? Bool ?? true
+        windowSitting = d.object(forKey: Keys.windowSitting) as? Bool ?? false
         cursorChasing = d.object(forKey: Keys.cursorChasing) as? Bool ?? true
         bubblesEnabled = d.object(forKey: Keys.bubbles) as? Bool ?? true
         bubbleFrequency = BubbleFrequency(rawValue: d.string(forKey: Keys.bubbleFrequency) ?? "") ?? .normal
@@ -111,7 +111,7 @@ final class SettingsStore {
     func resetToDefaults() {
         walkSpeed = 1; activity = 1; petScale = 1
         sleepAfterMinutes = 5; nightStartHour = 22; nightEndHour = 6
-        windowSitting = true; cursorChasing = true
+        windowSitting = false; cursorChasing = true
         bubblesEnabled = true; bubbleFrequency = .normal
         seasonalWinter = true; seasonalSpring = true; seasonalSummer = true; seasonalAutumn = true
         seasonMode = .automatic

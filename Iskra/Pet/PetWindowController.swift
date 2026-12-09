@@ -422,7 +422,8 @@ final class PetWindowController {
     func randomWalkTarget() -> CGFloat {
         let b = PetPhysics.bounds(for: foot, size: size)
         let room = max(81, b.maxX - b.minX)
-        let distance = CGFloat.random(in: 80...min(420, room))
+        // Spacery wzdłuż dolnej krawędzi ekranu: czasem krótkie, czasem przez pół ekranu.
+        let distance = CGFloat.random(in: 80...max(80, min(room * 0.6, 900)))
         var direction: CGFloat = Bool.random() ? 1 : -1
         let candidate = foot.x + direction * distance
         if candidate > b.maxX || candidate < b.minX { direction = -direction }
