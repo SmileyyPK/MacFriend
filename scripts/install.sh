@@ -34,7 +34,7 @@ fi
 echo "==> Zamykam działającą wersję (jeśli jest)…"
 pkill -x MacFriend 2>/dev/null || true
 
-echo "==> Kopiuję do $TARGET…"
+echo "==> Kopiuję do ${TARGET}…"
 rm -rf "$TARGET/MacFriend.app"
 ditto "$APP" "$TARGET/MacFriend.app"
 
