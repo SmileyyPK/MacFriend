@@ -31,6 +31,15 @@
 
 ---
 
+## W skrócie
+
+| Czynność | Reakcja smoczka |
+|:---:|---|
+| **nic nie robisz** | Spaceruje po dole ekranu i co kilka minut opowiada **ciekawostkę o świecie**. |
+| **głaszczesz kursorem** | Mruczy, a nad głową lecą serduszka. |
+| **podwójny klik** | Radośnie podskakuje z iskierkami i kółkami dymu. |
+| **przeciągasz i puszczasz** | Leci, odbija się od krawędzi ekranu i miękko ląduje. |
+
 Mały smoczek w stylu pixel art, który mieszka na dole ekranu: nad Dockiem na Macu i nad paskiem
 zadań na Windowsie. Spaceruje, co kilka minut opowiada w dymku **ciekawostkę o świecie**
 („💡 Wiesz, że…”), ziewa, zasypia, gdy nic nie robisz, mruczy przy głaskaniu i cieszy się po
@@ -39,6 +48,7 @@ podwójnym kliknięciu. Wygląd zmienisz w edytorze. Aplikacja ma tylko ikonę w
 
 ## Spis treści
 
+- [W skrócie](#w-skrócie)
 - [Co potrafi](#-co-potrafi)
 - [Pobierz](#-pobierz)
 - [Obsługa](#-obsługa)
