@@ -197,7 +197,8 @@ class PetController:
     def refresh(self) -> None:
         """Wygląd albo poza się zmieniły – przerysuj."""
         self.lively = not system.reduce_motion()
-        self.puppet.update(self.appearance.current, self.settings.seasonal_extras(), self.brain.pose)
+        self.puppet.update(self.appearance.current, self.settings.seasonal_extras().merged(self.brain.event_extras),
+                           self.brain.pose)
         self._schedule_frames()
         self.window.update()
 
@@ -407,6 +408,18 @@ class PetController:
         if candidate > b.max_x or candidate < b.min_x:
             direction = -direction
         return clamp(self.foot[0] + direction * distance, b.min_x, b.max_x)
+
+    def reminder_walk_target(self) -> Optional[float]:
+        """Cel spaceru z przypomnieniem: obok kursora (na tym samym ekranie), od strony smoczka.
+        None, gdy kursor jest na innym ekranie albo smoczek siedzi na oknie."""
+        if self.perch is not None:
+            return None
+        cursor = QCursor.pos()
+        if QGuiApplication.screenAt(cursor) != screen_at(self.foot[0], self.foot[1] - 1):
+            return None
+        b = bounds_for(self.foot[0], self.foot[1] - 1, self.size)
+        side = -1 if self.foot[0] < cursor.x() else 1
+        return clamp(cursor.x() + side * self.size * 0.7, b.min_x, b.max_x)
 
     def walk(self, target_x: float, speed: float) -> None:
         if self.perch is not None:

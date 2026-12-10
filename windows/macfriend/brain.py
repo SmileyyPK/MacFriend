@@ -6,16 +6,20 @@ Każdy rodzaj zadania ma własny „żeton”: nowe zadanie unieważnia poprzedn
 
 from __future__ import annotations
 
+import datetime as dt
 import random
 import time
 from typing import TYPE_CHECKING, Callable, Optional
 
 from PySide6.QtCore import QTimer
 
-from . import system
+from . import reminders, system
+from .appearance import NO_EXTRAS, SeasonalExtras
 from .drawing import Geometry, Pose
 from .effects import ParticleEmitter
 from .funfacts import FunFacts, reading_time
+from .i18n import tr
+from .reminders import ReminderClock
 from .store import BUBBLE_FREQUENCIES, AppearanceStore, Settings
 
 if TYPE_CHECKING:
@@ -47,14 +51,16 @@ class Jobs:
 class PetBrain:
     def __init__(self, settings: Settings, appearance: AppearanceStore,
                  reduce_motion: Callable[[], bool] = system.reduce_motion,
-                 idle_seconds: Callable[[], float] = system.seconds_since_last_input) -> None:
+                 idle_seconds: Callable[[], float] = system.seconds_since_last_input,
+                 battery: Callable[[], Optional[tuple[int, bool]]] = system.battery) -> None:
         self.settings = settings
         self.appearance = appearance
         self.reduce_motion = reduce_motion
         self.idle_seconds = idle_seconds
+        self.battery = battery
         self.mover: Optional["PetController"] = None
         self.particles = ParticleEmitter()
-        self.fun_facts = FunFacts()
+        self.fun_facts = FunFacts(settings.path.parent)
         self.jobs = Jobs()
         self.on_change: Callable[[], None] = lambda: None
 
@@ -71,6 +77,12 @@ class PetBrain:
         self.is_running = False
         self._last_petting = 0.0
         self._last_chase_end = -1e9
+        self.event_extras: SeasonalExtras = NO_EXTRAS  # piżamka po północy, czapeczka w urodziny
+        self.is_tired = False  # słaba bateria – smoczek zachowuje się jak w nocy
+        self._water = ReminderClock(resets_after_away=False)
+        self._break = ReminderClock(resets_after_away=True)
+        self.pending_reminder: Optional[str] = None  # przypomnienie, z którym smoczek idzie do kursora
+        self._last_battery_check = -1e9
         self._idle_timer = QTimer()
         self._idle_timer.setInterval(5000)
         self._idle_timer.timeout.connect(self.idle_tick)
@@ -139,10 +151,17 @@ class PetBrain:
         if self.mover and self.mover.is_perched:
             self.enter("sittingOnWindow")
         else:
-            self.enter("sleepy" if self.settings.is_night() else "idle")
+            self.enter("sleepy" if self.sleepy_time else "idle")
+
+    @property
+    def sleepy_time(self) -> bool:
+        """Noc albo słaba bateria: smoczek częściej ziewa i siada."""
+        return self.settings.is_night() or self.is_tired
 
     def enter(self, new: str) -> None:
         self.jobs.cancel("state")
+        if new != "walking":
+            self.pending_reminder = None
         self.state = new
         mover = self.mover
         if new in ("idle", "sleepy"):
@@ -157,7 +176,7 @@ class PetBrain:
                 mover.stop_motion()
 
             def done() -> None:
-                if self.settings.is_night() or random.random() < 0.3:
+                if self.sleepy_time or random.random() < 0.3:
                     self.yawn()
                 self.rest()
             self._schedule(random.uniform(6, 14) / self.activity, done)
@@ -198,7 +217,8 @@ class PetBrain:
 
     @property
     def walk_speed(self) -> float:
-        return 42 * self.settings.walkSpeed * (self.dragon_size / 100) ** 0.5 * (0.7 if self.reduce_motion() else 1)
+        return (42 * self.settings.walkSpeed * (self.dragon_size / 100) ** 0.5 * (0.7 if self.reduce_motion() else 1)
+                * (0.7 if self.is_tired else 1))
 
     # ---------- decyzje (losowanie z wagami) ----------
 
@@ -208,7 +228,7 @@ class PetBrain:
         if self.mover and self.mover.follow_cursor_screen_if_needed():
             self._schedule(2, self.rest)
             return
-        night = self.settings.is_night()
+        night = self.sleepy_time
         options = ([("walk", 30), ("sit", 35), ("window", 5), ("yawn", 20), ("look", 10)] if night
                    else [("walk", 65), ("sit", 15), ("window", 8), ("yawn", 5), ("look", 7)])
         if not self.settings.windowSitting:
@@ -237,6 +257,10 @@ class PetBrain:
         if self.state != "walking":
             return
         self.is_stepping = False
+        if self.pending_reminder:
+            text, self.pending_reminder = self.pending_reminder, None
+            self._show_reminder(text)
+            return
         if random.random() < 0.15:
             self.enter("sitting")
         else:
@@ -314,6 +338,7 @@ class PetBrain:
         self.enter("celebrating")
 
     def drag_began(self) -> None:
+        self.pending_reminder = None
         self.is_yawning = False
         self.airborne = False
         self.enter("held")
@@ -347,7 +372,7 @@ class PetBrain:
     def _purr(self) -> None:
         """Mruczenie z serduszkami, dopóki trwa głaskanie."""
         if self.settings.bubblesEnabled:
-            self.say("Mrrr…")
+            self.say(tr("Mrrr…", "Purrr…"))
 
         def loop() -> None:
             if time.monotonic() - self._last_petting > 1.4:
@@ -361,7 +386,7 @@ class PetBrain:
     # ---------- gonienie kursora ----------
 
     def cursor_wiggled(self) -> None:
-        if (not self.is_running or not self.settings.cursorChasing or self.reduce_motion()
+        if (not self.is_running or not self.settings.cursorChasing or self.reduce_motion() or self.pending_reminder
                 or not self.mover or self.mover.is_perched
                 or self.state not in ("idle", "sleepy", "walking", "sitting")
                 or time.monotonic() - self._last_chase_end <= 15):
@@ -373,7 +398,7 @@ class PetBrain:
         if self.mover:
             self.mover.stop_motion()
         if self.settings.bubblesEnabled:
-            self.say("Uff… muszę odpocząć")
+            self.say(tr("Uff… muszę odpocząć", "Phew… I need a rest"))
         self.enter("sitting")
 
     def chase_lost_cursor(self) -> None:
@@ -419,7 +444,8 @@ class PetBrain:
             return
         self.yawn()
         if self.settings.bubblesEnabled and random.random() < 0.5:
-            self.say(random.choice(["Już nie śpię!", "Dzień dobry! ☀️", "Witaj z powrotem!"]))
+            self.say(random.choice([tr("Już nie śpię!", "I'm awake!"), tr("Dzień dobry! ☀️", "Good morning! ☀️"),
+                                    tr("Witaj z powrotem!", "Welcome back!")]))
         self.rest()
 
     def yawn(self) -> None:
@@ -457,6 +483,99 @@ class PetBrain:
                 and (self.state in RESTING or self.state == "sleeping") and random.random() < 0.025):
             self.particles.snow()
 
+        self._events_tick(idle)
+        self._reminders_tick(idle)
+
+    # ---------- przypomnienia (woda, przerwa od ekranu) ----------
+
+    def _reminders_tick(self, idle: float) -> None:
+        self._water.tick(5, idle)
+        self._break.tick(5, idle)
+        if self.pending_reminder or self.bubble is not None or idle >= 60:
+            return
+        s = self.settings
+        if s.breakReminder and self._break.is_due(s.breakEveryMinutes):
+            if self.remind(reminders.screen_break()):
+                self._break.reset()
+        elif s.waterReminder and self._water.is_due(s.waterEveryMinutes):
+            if self.remind(reminders.water()):
+                self._water.reset()
+
+    def remind(self, text: str) -> bool:
+        """Smoczek podchodzi do kursora i mówi przypomnienie. False, gdy teraz nie może (np. jest niesiony)."""
+        if (not self.is_running or self.airborne
+                or not (self.state in RESTING or self.state in ("walking", "sleeping"))):
+            return False
+        if self.state == "sleeping":
+            self._wake_up()
+        mover = self.mover
+        target = mover.reminder_walk_target() if mover and not self.reduce_motion() else None
+        if target is None or abs(target - mover.foot[0]) <= 30:
+            self._show_reminder(text)
+            return True
+        self.enter("walking")
+        self.pending_reminder = text
+        mover.walk(target, self.walk_speed * 1.8)
+        return True
+
+    def _show_reminder(self, text: str) -> None:
+        if self.mover:
+            from PySide6.QtGui import QCursor
+            self.facing_left = QCursor.pos().x() < self.mover.foot[0]
+        self.happy_puff()
+        self.say(text, duration=9)
+        self.enter("sittingOnWindow" if self.mover and self.mover.is_perched else "sitting")
+
+    # ---------- zdarzenia (bateria, północ, urodziny) ----------
+
+    def _events_tick(self, idle: float, now: Optional[dt.datetime] = None) -> None:
+        now = now or dt.datetime.now()
+        active = idle < 120
+        s = self.settings
+
+        # Słaba bateria: sprawdzana co 30 s.
+        if time.monotonic() - self._last_battery_check >= 30:
+            self._last_battery_check = time.monotonic()
+            state = self.battery()
+            low = s.batteryReaction and system.is_low_battery(state, self.is_tired)
+            if low != self.is_tired:
+                self.is_tired = low
+                if low:
+                    self.yawn()
+                    self.say(reminders.low_battery(), duration=6)
+                    if self.state == "idle":
+                        self.enter("sleepy")
+                elif s.batteryReaction and state is not None and not state[1]:
+                    self.happy_puff()
+                    self.say(reminders.charged())
+
+        nightcap = party_hat = False
+        # Piżamka od północy do rana; raz na noc smoczek mówi, że ją zakłada.
+        if s.pajamas and s.is_pajama_time(now):
+            nightcap = True
+            key = s.midnight_key(now)
+            if active and s.last_midnight_night != key and self.state != "held" and not self.airborne:
+                s.mark_midnight(key)
+                self.particles.puff(*self._head_center())
+                self.yawn()
+                self.say(reminders.midnight() if now.hour == 0 else reminders.late_night(), duration=6)
+        # Urodziny: czapeczka przez cały dzień, życzenia i konfetti raz w roku.
+        if s.is_birthday(now.date()):
+            party_hat = True
+            if active and s.last_birthday_greeting != now.year and self.state != "held" and not self.airborne:
+                s.mark_birthday(now.year)
+                if self.state == "sleeping":
+                    self._wake_up()
+                self.particles.confetti(24)
+                self.enter("celebrating")
+                self.say(reminders.birthday(), duration=9)
+            elif self.state in RESTING and random.random() < 0.02:
+                self.particles.confetti()
+        extras = SeasonalExtras(nightcap=nightcap, party_hat=party_hat)
+        if extras != self.event_extras:
+            self.event_extras = extras
+            self.changed()
+
     def _maybe_bedtime_bubble(self) -> None:
         """„Może pora spać? 🌙” – najwyżej raz na wieczór (zapamiętywane trwale)."""
         if not self.settings.bubblesEnabled or self.state in ("sleeping", "held"):
@@ -466,7 +585,7 @@ class PetBrain:
             return
         self.settings.mark_bedtime(key)
         self.yawn()
-        self.say("Może pora spać? 🌙", duration=4)
+        self.say(tr("Może pora spać? 🌙", "Maybe it's bedtime? 🌙"), duration=4)
 
     # ---------- dymki ----------
 
@@ -493,10 +612,10 @@ class PetBrain:
             return
         if self.state == "sleeping":
             self._wake_up()
-        fact = self.fun_facts.next()
+        fact = self.fun_facts.next(only_custom=self.settings.onlyCustomFacts)
         if self.state in RESTING:
             self.happy_puff()
-        self.say(f"💡 Wiesz, że…\n{fact}", duration=reading_time(fact))
+        self.say(tr("💡 Wiesz, że…", "💡 Did you know…") + f"\n{fact}", duration=reading_time(fact))
 
     def say(self, text: str, duration: float = 3) -> None:
         self.bubble = text
@@ -509,14 +628,22 @@ class PetBrain:
         self.jobs.after("bubbleHide", duration, hide)
 
     def _random_phrase(self) -> str:
+        if self.is_tired:
+            return random.choice([tr("Ziew… bateria…", "Yawn… battery…"), tr("Jestem taki zmęczony 🔋", "I'm so tired 🔋")])
         if self.settings.is_night():
-            return random.choice(["Ziew…", "Mrrr…", "Robi się późno 🌙", "Pij wodę 💧"])
+            return random.choice([tr("Ziew…", "Yawn…"), tr("Mrrr…", "Purrr…"), tr("Robi się późno 🌙", "It's getting late 🌙"),
+                                  tr("Pij wodę 💧", "Drink some water 💧")])
         name = self.appearance.current.name
-        phrases = ["Hej!", "Co robimy?", "Mrrr…", "Pij wodę 💧", f"Jestem {name}!",
-                   "Może krótka przerwa? 🌿", "Rozprostuj plecy 🙆", "Dasz radę! ✨",
-                   "Lubię tu być", "Uśmiechnij się 🙂", "Ciekawe, co dziś odkryjemy?", "Hop, hop!"]
-        phrases.append({"winter": "Brrr, zimno! ❄️", "spring": "Pachnie wiosną 🌸", "summer": "Ale słoneczko! ☀️",
-                        "autumn": "Szur, szur, liście 🍂"}[self.settings.current_season()])
+        phrases = [tr("Hej!", "Hey!"), tr("Co robimy?", "What are we doing?"), tr("Mrrr…", "Purrr…"),
+                   tr("Pij wodę 💧", "Drink some water 💧"), tr(f"Jestem {name}!", f"I'm {name}!"),
+                   tr("Może krótka przerwa? 🌿", "Maybe a short break? 🌿"), tr("Rozprostuj plecy 🙆", "Stretch your back 🙆"),
+                   tr("Dasz radę! ✨", "You can do it! ✨"), tr("Lubię tu być", "I like it here"),
+                   tr("Uśmiechnij się 🙂", "Smile 🙂"),
+                   tr("Ciekawe, co dziś odkryjemy?", "I wonder what we'll discover today?"), "Hop, hop!"]
+        phrases.append({"winter": tr("Brrr, zimno! ❄️", "Brrr, it's cold! ❄️"),
+                        "spring": tr("Pachnie wiosną 🌸", "It smells like spring 🌸"),
+                        "summer": tr("Ale słoneczko! ☀️", "What a sunny day! ☀️"),
+                        "autumn": tr("Szur, szur, liście 🍂", "Rustle, rustle, leaves 🍂")}[self.settings.current_season()])
         return random.choice(phrases)
 
     # ---------- punkty efektów (przestrzeń projektowa, z odbiciem lustrzanym) ----------

@@ -60,8 +60,10 @@ class RGBA:
 WHITE = RGBA(1, 1, 1)
 BLACK = RGBA(0, 0, 0)
 
-HORN_STYLES = {"none": "Brak", "short": "Krótkie", "curled": "Zakręcone", "unicorn": "Jednorożec"}
-TAIL_TIPS = {"flame": "Płomyk", "heart": "Serduszko", "ball": "Kulka", "arrow": "Grot"}
+HORN_STYLES = {"none": ("Brak", "None"), "short": ("Krótkie", "Short"), "curled": ("Zakręcone", "Curled"),
+               "unicorn": ("Jednorożec", "Unicorn")}  # tytuły (pl, en)
+TAIL_TIPS = {"flame": ("Płomyk", "Flame"), "heart": ("Serduszko", "Heart"), "ball": ("Kulka", "Ball"),
+             "arrow": ("Grot", "Arrow")}
 
 # Dozwolone zakresy suwaków (używane też do „oczyszczania” importowanych plików).
 RANGES = {
@@ -245,6 +247,12 @@ class SeasonalExtras:
     flower: bool = False  # kwiatek przy różku
     sunglasses: bool = False  # okularki przeciwsłoneczne
     leaf: bool = False  # listek na głowie
+    nightcap: bool = False  # od północy do rana: szlafmyca w paski (piżamka)
+    party_hat: bool = False  # urodziny użytkownika: czapeczka imprezowa
+
+    def merged(self, other: "SeasonalExtras") -> "SeasonalExtras":
+        """Dodatki sezonowe razem z dodatkami od zdarzeń (piżamka, urodziny)."""
+        return replace(self, nightcap=self.nightcap or other.nightcap, party_hat=self.party_hat or other.party_hat)
 
 
 NO_EXTRAS = SeasonalExtras()

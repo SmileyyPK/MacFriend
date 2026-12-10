@@ -523,6 +523,12 @@ class Painter:
     def draw_headwear(self, g: Geometry, extras: SeasonalExtras) -> None:
         """Wszystko, co nosi się na głowie: czapka, korona, kokardka, kwiatek, listek."""
         a, hs = g.a, g.hs
+        # Jedna czapka naraz: urodzinowa > szlafmyca > czapka z edytora albo zimowa.
+        if extras.party_hat or extras.nightcap:
+            self.draw_event_hat(g, party=extras.party_hat)
+            if extras.flower:
+                self._flower(g)
+            return
         show_hat = a.hat or extras.winter_outfit
         hat_color = a.hatColor if a.hat else WINTER_RED
         band_color = a.hatColor.shaded(0.4) if a.hat else WINTER_CREAM
@@ -567,13 +573,51 @@ class Painter:
             self.fill(loops, color(a.bowColor), out, 0.9)
             self.fill(dot(k, 2.1), color(a.bowColor.shaded(-0.1)), out, 0.9)
         if extras.flower:
-            c = g.head(15, -21)
-            petals = QPainterPath()
-            for i in range(5):
-                angle = i / 5 * 2 * math.pi - math.pi / 2
-                petals.addPath(dot(P(c.x() + math.cos(angle) * 2.9, c.y() + math.sin(angle) * 2.9), 2.5))
-            self.fill(petals, rgb(1, 0.62, 0.78), rgb(0.85, 0.4, 0.58), 0.6)
-            self.fill(dot(c, 1.8), rgb(1, 0.85, 0.3))
+            self._flower(g)
+
+    def _flower(self, g: Geometry) -> None:
+        c = g.head(15, -21)
+        petals = QPainterPath()
+        for i in range(5):
+            angle = i / 5 * 2 * math.pi - math.pi / 2
+            petals.addPath(dot(P(c.x() + math.cos(angle) * 2.9, c.y() + math.sin(angle) * 2.9), 2.5))
+        self.fill(petals, rgb(1, 0.62, 0.78), rgb(0.85, 0.4, 0.58), 0.6)
+        self.fill(dot(c, 1.8), rgb(1, 0.85, 0.3))
+
+    def draw_event_hat(self, g: Geometry, party: bool) -> None:
+        """Szlafmyca (granatowa w jasne paski) albo czapeczka urodzinowa (czerwona w złote kropki)."""
+        hs = g.hs
+        if party:
+            red, gold = RGBA.hex(0xFF2A3D), RGBA.hex(0xFFD54A)
+            pivot = g.head(0, -18)
+            cone = QPainterPath(g.head(-12.5, -17))
+            cone.lineTo(g.head(1, -44))
+            cone.lineTo(g.head(12.5, -17))
+            cone.quadTo(g.head(0, -14), g.head(-12.5, -17))
+            cone.closeSubpath()
+            self.fill(rotated(cone, 12, pivot), color(red), color(red.shaded(-0.35)), 0.9)
+            dots = combined(dot(g.head(-4, -22), 1.6 * hs), dot(g.head(4, -26), 1.6 * hs), dot(g.head(-1, -33), 1.5 * hs))
+            self.fill(rotated(dots, 12, pivot), color(gold))
+            self.fill(rotated(dot(g.head(1, -44), 3.4 * hs), 12, pivot), color(gold), color(gold.shaded(-0.3)), 0.8)
+            return
+        navy, stripe = RGBA.hex(0x3B4A8C), RGBA.hex(0xC9D3FF)
+        cap = QPainterPath(g.head(-19, -12))
+        cap.cubicTo(g.head(-18, -25), g.head(-8, -31), g.head(4, -30))
+        cap.cubicTo(g.head(14, -30), g.head(23, -25), g.head(27, -17))
+        cap.cubicTo(g.head(24, -19), g.head(20, -21), g.head(17, -17))
+        cap.cubicTo(g.head(15, -15), g.head(17, -13), g.head(18, -12))
+        cap.closeSubpath()
+        self.fill(cap, color(navy), color(navy.shaded(-0.35)), 0.9)
+        stripes = QPainterPath()
+        for (ax, ay), (bx, by), (cx, cy) in [((-13.5, -23.5), (-6, -19), (-1, -27.5)),
+                                             ((2, -29.5), (8, -24), (12, -28.5))]:
+            stripes.moveTo(g.head(ax, ay))
+            stripes.quadTo(g.head(bx, by), g.head(cx, cy))
+        self.line(stripes, color(stripe), 1.6)
+        ta, tb = g.head(-20, -15), g.head(19, -10)
+        self.fill(rounded_rect(ta.x(), ta.y(), tb.x() - ta.x(), tb.y() - ta.y(), 2.5 * hs),
+                  color(stripe), color(stripe.shaded(-0.3)), 0.9)
+        self.fill(dot(g.head(26, -14.5), 3.8 * hs), color(WINTER_CREAM), color(WINTER_CREAM.shaded(-0.25)), 0.9)
 
     def draw_glasses(self, g: Geometry, sun: bool) -> None:
         frame = color(g.a.glassesColor) if g.a.glasses else rgb(0.17, 0.17, 0.2)

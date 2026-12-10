@@ -10,15 +10,22 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+from . import i18n
 from .appearance import ISKRA, DragonAppearance, SeasonalExtras
 
-BUBBLE_FREQUENCIES = {  # tytuł, odstęp między dymkami w sekundach
-    "rare": ("Rzadko", (900, 1800)),
-    "normal": ("Czasami", (240, 480)),
-    "often": ("Często", (120, 240)),
+BUBBLE_FREQUENCIES = {  # tytuł (pl, en), odstęp między dymkami w sekundach
+    "rare": (("Rzadko", "Rarely"), (900, 1800)),
+    "normal": (("Czasami", "Sometimes"), (240, 480)),
+    "often": (("Często", "Often"), (120, 240)),
 }
-SEASONS = {"winter": "Zima", "spring": "Wiosna", "summer": "Lato", "autumn": "Jesień"}
-SEASON_MODES = {"automatic": "Automatycznie (z daty)", **SEASONS}
+SEASONS = {"winter": ("Zima", "Winter"), "spring": ("Wiosna", "Spring"), "summer": ("Lato", "Summer"),
+           "autumn": ("Jesień", "Autumn")}
+SEASON_MODES = {"automatic": ("Automatycznie (z daty)", "Automatic (from date)"), **SEASONS}
+
+
+def title(pair: tuple[str, str]) -> str:
+    """Tytuł z pary (pl, en) w bieżącym języku."""
+    return i18n.tr(*pair)
 
 DEFAULTS: dict[str, Any] = {
     "walkSpeed": 1.0,  # mnożnik szybkości chodzenia (0,5–2)
@@ -37,10 +44,24 @@ DEFAULTS: dict[str, Any] = {
     "seasonalSummer": True,
     "seasonalAutumn": True,
     "seasonMode": "automatic",
+    "language": "automatic",
+    "waterReminder": True,
+    "waterEveryMinutes": 60,
+    "breakReminder": True,
+    "breakEveryMinutes": 50,
+    "batteryReaction": True,
+    "pajamas": True,
+    "birthdayMonth": 0,  # 0 = urodziny nieustawione
+    "birthdayDay": 1,
+    "onlyCustomFacts": False,
 }
+# Ustawienia, których „Przywróć domyślne” nie rusza.
+KEPT_ON_RESET = ("language", "birthdayMonth", "birthdayDay")
 RANGES = {"walkSpeed": (0.5, 2.0), "activity": (0.3, 2.0), "petScale": (0.5, 2.0),
-          "sleepAfterMinutes": (1, 120), "nightStartHour": (0, 23), "nightEndHour": (0, 23)}
-CHOICES = {"bubbleFrequency": BUBBLE_FREQUENCIES, "seasonMode": SEASON_MODES}
+          "sleepAfterMinutes": (1, 120), "nightStartHour": (0, 23), "nightEndHour": (0, 23),
+          "waterEveryMinutes": (15, 240), "breakEveryMinutes": (15, 240), "birthdayMonth": (0, 12),
+          "birthdayDay": (1, 31)}
+CHOICES = {"bubbleFrequency": BUBBLE_FREQUENCIES, "seasonMode": SEASON_MODES, "language": i18n.LANGUAGES}
 
 
 def season_of(date: dt.date) -> str:
@@ -73,6 +94,8 @@ class Settings:
         self.path = directory / "settings.json"
         self._values = dict(DEFAULTS)
         self.last_bedtime_evening: Optional[str] = None
+        self.last_midnight_night: Optional[str] = None
+        self.last_birthday_greeting = 0
         self._listeners: list[Callable[[], None]] = []
         data = _read_json(self.path)
         if isinstance(data, dict):
@@ -81,6 +104,11 @@ class Settings:
                     self._values[key] = data[key]
             if isinstance(data.get("lastBedtimeEvening"), str):
                 self.last_bedtime_evening = data["lastBedtimeEvening"]
+            if isinstance(data.get("lastMidnightNight"), str):
+                self.last_midnight_night = data["lastMidnightNight"]
+            if isinstance(data.get("lastBirthdayGreeting"), int):
+                self.last_birthday_greeting = data["lastBirthdayGreeting"]
+        i18n.set_language(self._values["language"])
 
     @staticmethod
     def _valid(key: str, value: Any, default: Any) -> bool:
@@ -105,12 +133,15 @@ class Settings:
         if isinstance(DEFAULTS[key], int) and not isinstance(DEFAULTS[key], bool):
             value = int(round(value))
         self._values[key] = value
+        if key == "language":
+            i18n.set_language(value)
         self.save()
         self._notify()
 
     def reset_to_defaults(self) -> None:
-        """Przywraca wartości domyślne (nie rusza autostartu)."""
-        self._values = dict(DEFAULTS)
+        """Przywraca wartości domyślne (nie rusza autostartu, języka ani urodzin)."""
+        kept = {k: self._values[k] for k in KEPT_ON_RESET}
+        self._values = {**DEFAULTS, **kept}
         self.save()
         self._notify()
 
@@ -118,6 +149,10 @@ class Settings:
         data = dict(self._values)
         if self.last_bedtime_evening:
             data["lastBedtimeEvening"] = self.last_bedtime_evening
+        if self.last_midnight_night:
+            data["lastMidnightNight"] = self.last_midnight_night
+        if self.last_birthday_greeting:
+            data["lastBirthdayGreeting"] = self.last_birthday_greeting
         _write_json(self.path, data)
 
     def on_change(self, listener: Callable[[], None]) -> None:
@@ -162,6 +197,39 @@ class Settings:
 
     def mark_bedtime(self, key: str) -> None:
         self.last_bedtime_evening = key
+        self.save()
+
+    # ---------- piżamka i urodziny ----------
+
+    def is_pajama_time(self, now: Optional[dt.datetime] = None) -> bool:
+        """Od północy do końca trybu nocnego (albo do 6:00, gdy noc nie przechodzi przez północ)."""
+        hour = (now or dt.datetime.now()).hour
+        end = self.nightEndHour if self.nightStartHour > self.nightEndHour else 6
+        return hour < end
+
+    @staticmethod
+    def midnight_key(now: Optional[dt.datetime] = None) -> str:
+        day = (now or dt.datetime.now()).date()
+        return f"{day.year}-{day.month}-{day.day}"
+
+    def mark_midnight(self, key: str) -> None:
+        self.last_midnight_night = key
+        self.save()
+
+    def is_birthday(self, today: Optional[dt.date] = None) -> bool:
+        """29 lutego obchodzimy 28 lutego w latach nieprzestępnych."""
+        month, day = self.birthdayMonth, self.birthdayDay
+        if not 1 <= month <= 12:
+            return False
+        today = today or dt.date.today()
+        if month == 2 and day == 29:
+            leap = today.year % 4 == 0 and (today.year % 100 != 0 or today.year % 400 == 0)
+            if not leap:
+                return (today.month, today.day) == (2, 28)
+        return (today.month, today.day) == (month, day)
+
+    def mark_birthday(self, year: int) -> None:
+        self.last_birthday_greeting = year
         self.save()
 
 

@@ -17,7 +17,7 @@ from .theme import FONT_SANS, PANEL, RED, TEXT
 
 @dataclass
 class Particle:
-    kind: str  # spark | smoke | heart | snow | puff
+    kind: str  # spark | smoke | heart | snow | puff | confetti
     x: float  # start w przestrzeni projektowej (0…100)
     y: float
     dx: float
@@ -79,6 +79,14 @@ class ParticleEmitter:
                             random.uniform(50, 62), random.uniform(4, 6), random.uniform(3.5, 5), QColor(Qt.white),
                             0.9, random.uniform(-120, 120)) for _ in range(count)])
 
+    def confetti(self, count: int = 14) -> None:
+        """Kolorowe konfetti spadające na smoczka (urodziny)."""
+        colors = [rgb(1, 0.16, 0.24), rgb(1, 0.85, 0.3), rgb(0.35, 0.8, 1), rgb(0.55, 0.9, 0.45),
+                  rgb(1, 0.55, 0.8), QColor(Qt.white)]
+        self.emit([Particle("confetti", random.uniform(10, 90), random.uniform(-50, -20), random.uniform(-14, 14),
+                            random.uniform(70, 95), random.uniform(3.5, 5.5), random.uniform(2.2, 3.4),
+                            random.choice(colors), 0.9, random.uniform(-400, 400)) for _ in range(count)])
+
     def puff(self, x: float, y: float) -> None:
         self.emit([Particle("puff", x, y, math.cos(i / 7 * 2 * math.pi) * 22, math.sin(i / 7 * 2 * math.pi) * 16,
                             9, 0.6, QColor(Qt.white), 1.8) for i in range(7)])
@@ -94,7 +102,7 @@ class ParticleEmitter:
             if t < 0:
                 continue
             t = min(t, 1.0)
-            move = t if p.kind == "snow" else _ease_out(t)
+            move = t if p.kind in ("snow", "confetti") else _ease_out(t)
             alpha = 1 - t * t  # easeIn wygaszania
             scale = 1 + (p.end_scale - 1) * move
             x = origin.x() + (p.x + p.dx * move) * unit
@@ -142,6 +150,8 @@ class ParticleEmitter:
             qp.strokePath(path, pen)
             pen = QPen(p.color, max(1.0, p.size * unit * 0.14), Qt.SolidLine, Qt.RoundCap)
             qp.strokePath(path, pen)
+        elif p.kind == "confetti":
+            qp.fillRect(QRectF(-r, -r * 0.55, s, s * 0.55), p.color)
         else:  # puff
             c = QColor(p.color)
             c.setAlphaF(0.85)

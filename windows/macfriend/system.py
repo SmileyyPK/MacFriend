@@ -154,6 +154,38 @@ def set_click_through(widget, enabled: bool) -> None:
         user32.SetWindowLongPtrW(hwnd, GWL_EXSTYLE, wanted)
 
 
+# ---------- bateria ----------
+
+if IS_WINDOWS:
+    class SYSTEM_POWER_STATUS(ctypes.Structure):
+        _fields_ = [("ACLineStatus", ctypes.c_ubyte), ("BatteryFlag", ctypes.c_ubyte),
+                    ("BatteryLifePercent", ctypes.c_ubyte), ("SystemStatusFlag", ctypes.c_ubyte),
+                    ("BatteryLifeTime", wintypes.DWORD), ("BatteryFullLifeTime", wintypes.DWORD)]
+
+
+def battery() -> Optional[tuple[int, bool]]:
+    """(procent naładowania, czy działa z baterii) albo None, gdy komputer nie ma baterii."""
+    if not IS_WINDOWS:
+        return None
+    status = SYSTEM_POWER_STATUS()
+    if not kernel32.GetSystemPowerStatus(ctypes.byref(status)):
+        return None
+    if status.BatteryFlag & 128 or status.BatteryLifePercent == 255:  # brak baterii / stan nieznany
+        return None
+    return int(status.BatteryLifePercent), status.ACLineStatus == 0
+
+
+LOW_BATTERY_ENTER = 20
+LOW_BATTERY_LEAVE = 25
+
+
+def is_low_battery(state: Optional[tuple[int, bool]], was_low: bool) -> bool:
+    """Poniżej 20% na baterii; zmęczenie mija dopiero powyżej 25% albo po podłączeniu ładowarki."""
+    if state is None or not state[1]:
+        return False
+    return state[0] <= (LOW_BATTERY_LEAVE if was_low else LOW_BATTERY_ENTER)
+
+
 # ---------- autostart ----------
 
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
