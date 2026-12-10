@@ -90,3 +90,26 @@ def test_new_version_is_announced_by_dragon(app, qapp, monkeypatch):
     app.check_updates()
     assert wait_until(qapp, lambda: app.update_release is found)
     assert "9.0.0" in (app.brain.bubble or "")
+
+
+def test_settings_language_birthday_and_custom_facts(app, qapp):
+    from macfriend import i18n
+    app.show_settings()
+    window = app.settings_window
+    assert window.windowTitle().startswith("Ustawienia")
+    window._set_language("english")
+    pump(qapp, 0.05)
+    assert i18n.current() == "en" and window.windowTitle().startswith("Settings")
+    window._set_birthday(True)
+    pump(qapp, 0.05)
+    assert app.settings.birthdayMonth != 0 and window.birthday_row.isVisible()
+    window._set_birthday_month(2)
+    window._set_birthday_day(31)
+    assert app.settings.birthdayDay <= 29
+    assert window.custom_count.text() == "0 facts" and not window.only_custom.isEnabled()
+    app.brain.fun_facts.custom_path.write_text("Mine.\n", encoding="utf-8")
+    window._refresh_custom_count()
+    assert window.custom_count.text() == "1 fact" and window.only_custom.isEnabled()
+    window._set_language("polish")
+    pump(qapp, 0.05)
+    assert window.custom_count.text() == "1 ciekawostka"
