@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Pikselowy smoczek Iskra na pulpicie macOS i Windows.</b><br>
-  Spaceruje po dole ekranu, opowiada ciekawostki o świecie, mruczy przy głaskaniu i zasypia, gdy odpoczywasz.
+  Spaceruje po dole ekranu, opowiada ciekawostki o świecie, przypomina o wodzie i przerwie, mruczy przy głaskaniu i zasypia, gdy odpoczywasz.
 </p>
 
 <p align="center">
@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white" alt="Swift">
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Qt-PySide6-41CD52?logo=qt&logoColor=white" alt="PySide6">
+  <img src="https://img.shields.io/badge/język-PL%20%7C%20EN-ff2a3d" alt="Polski i angielski">
   <img src="https://img.shields.io/badge/internet-niepotrzebny-2ea043" alt="Działa offline">
   <a href="https://github.com/SmileyyPK/MacFriend/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/MacFriend/actions/workflows/tests.yml/badge.svg" alt="Testy"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-blue" alt="Licencja MIT"></a>
@@ -39,12 +40,18 @@
 | **głaszczesz kursorem** | Mruczy, a nad głową lecą serduszka. |
 | **podwójny klik** | Radośnie podskakuje z iskierkami i kółkami dymu. |
 | **przeciągasz i puszczasz** | Leci, odbija się od krawędzi ekranu i miękko ląduje. |
+| **pracujesz godzinę** | Podchodzi do kursora z dymkiem: **💧 pora na wodę** albo **👀 przerwa od ekranu**. |
+| **bateria poniżej 20%** | Ziewa, zwalnia i prosi o ładowarkę. |
+| **wybija północ** | Zakłada szlafmycę i idzie w piżamce do rana. |
+| **masz urodziny** | Czapeczka imprezowa, konfetti i życzenia. |
 
 Mały smoczek w stylu pixel art, który mieszka na dole ekranu: nad Dockiem na Macu i nad paskiem
 zadań na Windowsie. Spaceruje, co kilka minut opowiada w dymku **ciekawostkę o świecie**
 („💡 Wiesz, że…”), ziewa, zasypia, gdy nic nie robisz, mruczy przy głaskaniu i cieszy się po
-podwójnym kliknięciu. Wygląd zmienisz w edytorze. Aplikacja ma tylko ikonę w pasku menu
-(macOS) albo w zasobniku obok zegara (Windows) i działa bez internetu. O nowej wersji powie sam smoczek.
+podwójnym kliknięciu. Przypomina o piciu wody i przerwie od ekranu, ale nie systemowym powiadomieniem:
+sam podchodzi do kursora z dymkiem. Wygląd zmienisz w edytorze. Mówi po polsku albo po angielsku.
+Aplikacja ma tylko ikonę w pasku menu (macOS) albo w zasobniku obok zegara (Windows) i działa bez
+internetu. O nowej wersji powie sam smoczek.
 
 ## Spis treści
 
@@ -52,6 +59,8 @@ podwójnym kliknięciu. Wygląd zmienisz w edytorze. Aplikacja ma tylko ikonę w
 - [Co potrafi](#-co-potrafi)
 - [Pobierz](#-pobierz)
 - [Obsługa](#-obsługa)
+- [Ustawienia](#-ustawienia)
+- [Własne ciekawostki](#-własne-ciekawostki)
 - [Wersja na Windows](#-wersja-na-windows)
 - [Rozwiązywanie problemów](#rozwiązywanie-problemów)
 - [Budowanie ze źródeł](#budowanie-ze-źródeł)
@@ -66,7 +75,13 @@ podwójnym kliknięciu. Wygląd zmienisz w edytorze. Aplikacja ma tylko ikonę w
 |---|---|---|
 | 🎨 | **Pixel art** | Smoczek jest rysowany w niskiej rozdzielczości z twardymi pikselami, ograniczoną paletą kolorów i konturem, a animacje są „klatkowe” jak w starych grach. |
 | 🚶 | **Spacery po dole ekranu** | Chodzi w lewo i w prawo nad Dockiem albo paskiem zadań, czasem przystanie, usiądzie albo się rozejrzy. |
-| 💡 | **Ciekawostki** | 92 krótkie ciekawostki po polsku o zwierzętach, kosmosie, przyrodzie, nauce, historii i językach. Nie powtarzają się, dopóki nie padną wszystkie. |
+| 💡 | **Ciekawostki** | 92 krótkie ciekawostki o zwierzętach, kosmosie, przyrodzie, nauce, historii i językach, po polsku i po angielsku. Nie powtarzają się, dopóki nie padną wszystkie. |
+| 📝 | **Własne ciekawostki** | Dopisz swoje w pliku `fun-facts.txt` (jedna w linii). Smoczek miesza je z wbudowanymi albo opowiada tylko Twoje. |
+| 💧 | **Przypomnienia** | O piciu wody (domyślnie co 60 min) i przerwie od ekranu (co 50 min). Smoczek podchodzi do kursora z dymkiem, bez systemowych powiadomień. Liczy się tylko czas, gdy pracujesz. |
+| 🔋 | **Słaba bateria** | Poniżej 20% na baterii smoczek jest zmęczony: ziewa, zwalnia i prosi o ładowarkę. Po podłączeniu dziękuje. |
+| 🛌 | **Piżamka o północy** | O północy zakłada szlafmycę w paski i nosi ją do rana. |
+| 🎂 | **Urodziny** | Podaj datę, a w ten dzień smoczek założy czapeczkę, sypnie konfetti i złoży życzenia. |
+| 🌍 | **Polski i angielski** | Interfejs, dymki i ciekawostki w obu językach. Domyślnie jak w systemie. |
 | 🖐️ | **Interakcje** | Przeciąganie, rzucanie, głaskanie, gonienie kursora, sen i budzenie. |
 | 🪟 | **Siadanie na oknach** | Po włączeniu w Ustawieniach wskakuje na górne krawędzie okien i „jedzie” razem z nimi. |
 | 🖌️ | **Edytor wyglądu** | Kolory, rogi, skrzydła, ogon, dodatki, presety, import i eksport. |
@@ -114,6 +129,49 @@ niebieskie okno **„System Windows ochronił ten komputer”**, kliknij **Więc
 Siadanie na oknach jest domyślnie wyłączone, żeby smoczek trzymał się dołu ekranu.
 Włączysz je w Ustawieniach → **Zachowanie**.
 
+## ⚙️ Ustawienia
+
+Menu płomyka → **Ustawienia…** (na Macu także **⌘,**). Zmiany zapisują się od razu.
+
+| Sekcja | Co ustawisz |
+|---|---|
+| **Ruch** | szybkość chodzenia, jak często się przemieszcza, rozmiar smoczka |
+| **Sen i noc** | po ilu minutach bezczynności zasypia, godziny trybu nocnego, piżamka od północy |
+| **Zachowanie** | siadanie na oknach, gonienie kursora |
+| **Przypomnienia** | woda i przerwa od ekranu: włącz/wyłącz i co ile minut (15–240) |
+| **Wydarzenia** | zmęczenie przy słabej baterii, data Twoich urodzin |
+| **Dymki** | dymki, częstotliwość, ciekawostki, **Moje ciekawostki → Otwórz plik**, tylko moje ciekawostki |
+| **Pory roku** | pora automatycznie albo na sztywno, dodatki sezonowe |
+| **Język i system** | polski / angielski / jak w systemie, autostart, przywracanie domyślnych |
+
+**Przypomnienia** liczą tylko czas, gdy dotykasz myszy albo klawiatury. Po 5 minutach z dala od
+komputera licznik przerwy zaczyna od nowa (przerwa już była). Gdy smoczek siedzi na oknie albo kursor jest
+na innym monitorze, mówi przypomnienie tam, gdzie jest.
+
+**Piżamka** obowiązuje od północy do końca trybu nocnego (domyślnie do 6:00). Urodziny 29 lutego
+smoczek obchodzi 28 lutego w latach nieprzestępnych. **Przywróć ustawienia domyślne** nie rusza języka
+ani daty urodzin.
+
+## 📝 Własne ciekawostki
+
+Ustawienia → **Dymki** → **Moje ciekawostki** → **Otwórz plik**. Za pierwszym razem aplikacja tworzy plik
+z krótką instrukcją i otwiera go w edytorze tekstu:
+
+| System | Plik |
+|---|---|
+| macOS | `~/Library/Application Support/Iskra/fun-facts.txt` |
+| Windows | `%APPDATA%\MacFriend\fun-facts.txt` |
+
+```text
+# Linie od # są pomijane.
+Mój kot ma na imię Pixel i boi się odkurzacza.
+Pierwszy komputer w naszym domu miał 4 MB RAM-u.
+```
+
+Jedna ciekawostka w linii (do 300 znaków), kodowanie UTF-8. Po zapisaniu pliku smoczek sam wczyta zmiany.
+Własne ciekawostki trafiają do tego samego „worka” co wbudowane; przełącznik **Tylko moje ciekawostki**
+zostawia wyłącznie Twoje (gdy plik jest pusty, smoczek wraca do wbudowanych).
+
 ## 🪟 Wersja na Windows
 
 Ta sama aplikacja, napisana w Pythonie z Qt (folder [`windows/`](windows)). Rysunek smoczka to
@@ -126,6 +184,8 @@ powstaje tym samym algorytmem. Dlatego smoczek wygląda identycznie na obu syste
 | Ikona z menu | pasek menu | zasobnik obok zegara (dwuklik = **Przywołaj tutaj**) |
 | Siadanie na oknach | `CGWindowList` | `EnumWindows` + ramki z DWM |
 | Bezczynność | `CGEventSource` | `GetLastInputInfo` |
+| Bateria | IOKit (`IOPSCopyPowerSourcesInfo`) | `GetSystemPowerStatus` |
+| Język „jak w systemie” | polski, gdy jest na liście języków albo region to Polska | język interfejsu Windows |
 | „Ogranicz ruch” | Ustawienia systemowe → Dostępność | Ułatwienia dostępu → Efekty wizualne → **Efekty animacji** |
 | Autostart | Elementy logowania | klucz `Run` w rejestrze użytkownika |
 | Dane | `UserDefaults` i `~/Library/Application Support/Iskra` | `%APPDATA%\MacFriend` |
@@ -136,6 +196,12 @@ do programów pod spodem. Można uruchomić tylko jedną kopię programu naraz.
 ## Rozwiązywanie problemów
 
 - **Nie widać smoczka:** sprawdź menu płomyka → **Pokaż smoczka** albo **Przywołaj tutaj**.
+- **Przypomnienia przychodzą za często albo wcale:** Ustawienia → **Przypomnienia** → co ile minut.
+  Licznik stoi, gdy nie dotykasz komputera, a przy wyłączonym smoczku (Ukryj / Schowaj na 1 godzinę)
+  przypomnień nie ma.
+- **Smoczek mówi w złym języku:** Ustawienia → **Język i system** → Język.
+- **Własne ciekawostki się nie pojawiają:** sprawdź, czy linie nie zaczynają się od `#` i czy plik jest
+  zapisany jako UTF-8. Licznik obok **Otwórz plik** pokazuje, ile ciekawostek smoczek widzi.
 - **Za dużo albo za mało ciekawostek:** Ustawienia → **Dymki** → Częstotliwość
   (Rzadko / Czasami / Często) albo przełącznik **Opowiadaj ciekawostki o świecie**.
   Ciekawostkę na życzenie wywołasz z menu: **Powiedz ciekawostkę 💡**.
@@ -194,11 +260,12 @@ pip install pyinstaller
 python packaging\build.py    # dist\upload\MacFriend-Windows.exe
 ```
 
-Testy (53) sprawdzają: geometrię smoczka zgodną ze Swiftem, rysowanie każdej kombinacji różków, ogona
+Testy (81) sprawdzają: geometrię smoczka zgodną ze Swiftem, rysowanie każdej kombinacji różków, ogona
 i dodatków, pixel art (tylko pełne albo przezroczyste piksele, ograniczone kolory, kontur), wczytywanie
 plików smoczków z Maca, fizykę (odbicie, lądowanie na podłodze i oknach, skok po paraboli), zasłonięte
 fragmenty okien, ustawienia, tryb nocny i pory roku, maszynę stanów (głaskanie, sen, radość, gonienie
-kursora) oraz edytor i Ustawienia. Budowanie `.exe` kończy się testem spakowanego programu: rysuje
+kursora), przypomnienia (liczenie tylko czasu pracy, podejście do kursora), słabą baterię, piżamkę,
+urodziny (także 29 lutego), własne ciekawostki z pliku, wersję angielską oraz edytor i Ustawienia. Budowanie `.exe` kończy się testem spakowanego programu: rysuje
 smoczka i sprawdza czcionki.
 
 ### Wydawanie nowej wersji
@@ -238,7 +305,8 @@ Iskra/                              // wersja na Maca (Swift)
 │   ├── PetBrain.swift              // maszyna stanów, decyzje z wagami, timery, dymki
 │   ├── PetPhysics.swift            // grawitacja, podłoga, ściany, lądowanie na oknach
 │   ├── PetRootView.swift           // SwiftUI nad smoczkiem: dymek i cząsteczki
-│   ├── FunFacts.swift              // ciekawostki o świecie + losowanie bez powtórek
+│   ├── FunFacts.swift              // ciekawostki PL/EN + własne z pliku, losowanie bez powtórek
+│   ├── Reminders.swift             // liczniki przypomnień i teksty zdarzeń
 │   └── WindowScanner.swift         // CGWindowList + przeliczanie współrzędnych
 ├── Dragon/
 │   ├── DragonAppearance.swift      // model Codable + presety + losowanie
@@ -250,7 +318,8 @@ Iskra/                              // wersja na Maca (Swift)
 │   └── Effects/                    // iskierki, dym, serduszka, śnieg, dymek, „z z z”
 ├── Editor/EditorView.swift
 ├── Settings/SettingsStore.swift, SettingsView.swift
-└── Support/IdleMonitor.swift, Season.swift, Persistence.swift, UpdateChecker.swift (aktualizacje z GitHuba)
+└── Support/IdleMonitor.swift, Season.swift, Persistence.swift, UpdateChecker.swift (aktualizacje z GitHuba),
+            Localization.swift (tr("pl", "en")), PowerMonitor.swift (bateria)
 
 windows/                            // wersja na Windows (Python + PySide6)
 ├── macfriend/
@@ -263,10 +332,12 @@ windows/                            // wersja na Windows (Python + PySide6)
 │   ├── effects.py                  // iskierki, dym, serduszka, śnieg, pikselowy dymek
 │   ├── appearance.py               // model wyglądu zgodny z JSON-em z Maca, presety, losowanie
 │   ├── store.py                    // ustawienia, wygląd i presety w %APPDATA%\MacFriend
-│   ├── system.py                   // WinAPI: okna, bezczynność, efekty animacji, kliknięcia, autostart
+│   ├── system.py                   // WinAPI: okna, bezczynność, bateria, efekty animacji, kliknięcia, autostart
+│   ├── reminders.py                // liczniki przypomnień i teksty zdarzeń
+│   ├── i18n.py                     // język: tr("pl", "en")
 │   ├── editor.py, settings_window.py, theme.py
 │   ├── updates.py                  // sprawdzanie aktualizacji (GitHub Releases)
-│   └── funfacts.py                 // te same 92 ciekawostki
+│   └── funfacts.py                 // te same 92 ciekawostki (PL i EN) + własne z pliku
 ├── tests/                          // pytest
 └── packaging/                      // PyInstaller → MacFriend-Windows.exe
 ```
@@ -301,7 +372,15 @@ Gdy okno zniknie albo zostanie zasłonięte, smoczek spada.
 **Zachowanie.** Maszyna stanów: `idle`, `walking`, `sitting`, `sittingOnWindow`, `chasingCursor`,
 `sleepy`, `sleeping`, `held`, `falling`, `celebrating`, `petted`. Przejścia są losowane z wagami
 (w dzień z `idle`: 65% chodzenie, 15% siadanie, 8% skok na okno (gdy włączony), 5% ziewnięcie,
-7% rozglądanie się; wieczorem więcej siadania i ziewania). Bezczynność użytkownika jest sprawdzana co 5 s.
+7% rozglądanie się; wieczorem i przy słabej baterii więcej siadania i ziewania). Co 5 s smoczek sprawdza
+bezczynność użytkownika, liczniki przypomnień, piżamkę i urodziny, a co 30 s baterię.
+
+**Przypomnienie.** Gdy licznik dojdzie do celu, a smoczek odpoczywa albo spaceruje, idzie (1,8× szybciej)
+na podłogę obok kursora, od swojej strony, odwraca się do niego i mówi przypomnienie przez 9 s. Złapany,
+w locie albo w trakcie gonitwy czeka na lepszą chwilę.
+
+**Języki.** Każdy tekst jest zapisany parą `tr("po polsku", "in English")`. Zmiana języka w Ustawieniach
+od razu przebudowuje okna i menu, a nowe dymki są już w nowym języku.
 
 ## Prywatność i bezpieczeństwo
 
@@ -310,6 +389,8 @@ Gdy okno zniknie albo zostanie zasłonięte, smoczek spada.
   zmienną środowiskową `SMILEYY_NO_UPDATE_CHECK=1`.
 - Nie wymaga uprawnień **Dostępności** ani **Nagrywania ekranu** (macOS) ani uprawnień administratora (Windows).
 - Nie odczytuje tytułów ani zawartości okien innych aplikacji, tylko ich prostokąty.
+- Data urodzin, poziom baterii i własne ciekawostki zostają na komputerze: nic z tego nie jest nigdzie
+  wysyłane. Stan baterii jest odczytywany bez żadnych uprawnień.
 - Szanuje systemowe ograniczenie animacji: wyłącza animacje ciągłe (zostaje mruganie),
   rzadziej chodzi i nie goni kursora.
 
