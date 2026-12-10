@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A1C0FFEE5EED1C0A00000002 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1C0FFEE5EED1C0A00000001 /* Assets.xcassets */; };
 		1800095BBEF4AF5A11C34C52 /* IdleMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4D5727C4094DE009C327D18 /* IdleMonitor.swift */; };
 		1C11C9417AAF6499A4E17D00 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F114F06086FABACA75699EF /* EditorView.swift */; };
 		1DC31C23447EBF8DD922A8A3 /* Tail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AAD06074BA9FBA76220F227 /* Tail.swift */; };
@@ -50,6 +51,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A1C0FFEE5EED1C0A00000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		055BD03D1504D0B094ADD489 /* PetWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetWindowController.swift; sourceTree = "<group>"; };
 		09C964A6B5FC620EF2D50B34 /* AppearanceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceStore.swift; sourceTree = "<group>"; };
 		1AAD06074BA9FBA76220F227 /* Tail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tail.swift; sourceTree = "<group>"; };
@@ -98,6 +100,7 @@
 			isa = PBXGroup;
 			children = (
 				7482CB70A853CA9CE6937DA2 /* AppModel.swift */,
+				A1C0FFEE5EED1C0A00000001 /* Assets.xcassets */,
 				3036BFE9EBA2DC798D1C2505 /* IskraApp.swift */,
 				EC9838992A374FE36EBAD67D /* Dragon */,
 				349F4B2FA302731F107348CD /* Editor */,
@@ -289,6 +292,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1C0FFEE5EED1C0A00000002 /* Assets.xcassets in Resources */,
 				7A44BD3C25DE10F7545BFEFF /* JetBrainsMono-Bold.ttf in Resources */,
 				ED10AB7D9C785DEFF02C3CEE /* JetBrainsMono-Medium.ttf in Resources */,
 				11F8117A76FC2CD736FB86FD /* JetBrainsMono-Regular.ttf in Resources */,
