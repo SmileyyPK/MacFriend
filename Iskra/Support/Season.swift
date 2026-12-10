@@ -17,10 +17,10 @@ enum Season: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .winter: "Zima"
-        case .spring: "Wiosna"
-        case .summer: "Lato"
-        case .autumn: "Jesień"
+        case .winter: tr("Zima", "Winter")
+        case .spring: tr("Wiosna", "Spring")
+        case .summer: tr("Lato", "Summer")
+        case .autumn: tr("Jesień", "Autumn")
         }
     }
 }
@@ -35,6 +35,18 @@ struct SeasonalExtras: Equatable {
     var sunglasses = false
     /// Jesień: listek na głowie.
     var leaf = false
+    /// Od północy do rana: szlafmyca w paski (piżamka).
+    var nightcap = false
+    /// Urodziny użytkownika: czapeczka imprezowa.
+    var partyHat = false
+
+    /// Dodatki sezonowe razem z dodatkami od zdarzeń (piżamka, urodziny).
+    func merged(_ other: SeasonalExtras) -> SeasonalExtras {
+        var e = self
+        e.nightcap = e.nightcap || other.nightcap
+        e.partyHat = e.partyHat || other.partyHat
+        return e
+    }
 
     static let none = SeasonalExtras()
 }

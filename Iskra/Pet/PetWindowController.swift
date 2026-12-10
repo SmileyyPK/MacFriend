@@ -191,7 +191,7 @@ final class PetWindowController {
     func refreshPuppet() {
         guard let panel else { return }
         puppet.update(appearance: appearance.current,
-                      extras: settings.seasonalExtras(),
+                      extras: settings.seasonalExtras().merged(brain.eventExtras),
                       pose: brain.pose,
                       lively: !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion,
                       size: size,
@@ -205,6 +205,7 @@ final class PetWindowController {
             _ = brain.pose
             _ = appearance.current
             _ = settings.seasonalExtras()
+            _ = brain.eventExtras
             _ = brain.dragonSize
             _ = brain.windowSize
         } onChange: { [weak self] in
@@ -441,6 +442,18 @@ final class PetWindowController {
         let candidate = foot.x + direction * distance
         if candidate > b.maxX || candidate < b.minX { direction = -direction }
         return clamp(foot.x + direction * distance, b.minX, b.maxX)
+    }
+
+    /// Cel spaceru z przypomnieniem: obok kursora (na tym samym ekranie), od strony smoczka.
+    /// `nil`, gdy kursor jest na innym ekranie albo smoczek siedzi na oknie.
+    func reminderWalkTarget() -> CGFloat? {
+        guard perch == nil else { return nil }
+        let mouse = NSEvent.mouseLocation
+        let mine = PetPhysics.screen(containing: CGPoint(x: foot.x, y: foot.y + 1))
+        guard mine.frame.contains(mouse) else { return nil }
+        let b = PetPhysics.bounds(for: foot, size: size)
+        let side: CGFloat = foot.x < mouse.x ? -1 : 1
+        return clamp(mouse.x + side * size * 0.7, b.minX, b.maxX)
     }
 
     func walk(to targetX: CGFloat, speed: CGFloat) {

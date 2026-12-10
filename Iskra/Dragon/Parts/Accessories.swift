@@ -50,6 +50,65 @@ extension DragonPaths {
         .dot(g.head(0, -29.5), 4.4 * g.hs)
     }
 
+    // MARK: Szlafmyca (piżamka) i czapeczka urodzinowa
+
+    /// Długa, miękka czapka opadająca na bok, z pomponem na końcu.
+    static func nightcap(_ g: DragonGeometry) -> Path {
+        var p = Path()
+        p.move(to: g.head(-19, -12))
+        p.addCurve(to: g.head(4, -30), control1: g.head(-18, -25), control2: g.head(-8, -31))
+        p.addCurve(to: g.head(27, -17), control1: g.head(14, -30), control2: g.head(23, -25))
+        p.addCurve(to: g.head(17, -17), control1: g.head(24, -19), control2: g.head(20, -21))
+        p.addCurve(to: g.head(18, -12), control1: g.head(15, -15), control2: g.head(17, -13))
+        p.closeSubpath()
+        return p
+    }
+
+    static func nightcapStripes(_ g: DragonGeometry) -> Path {
+        var p = Path()
+        let stripes: [((CGFloat, CGFloat), (CGFloat, CGFloat), (CGFloat, CGFloat))] = [
+            ((-13.5, -23.5), (-6, -19), (-1, -27.5)), ((2, -29.5), (8, -24), (12, -28.5))
+        ]
+        for (a, b, c) in stripes {
+            p.move(to: g.head(a.0, a.1))
+            p.addQuadCurve(to: g.head(c.0, c.1), control: g.head(b.0, b.1))
+        }
+        return p
+    }
+
+    static func nightcapBand(_ g: DragonGeometry) -> Path {
+        let a = g.head(-20, -15)
+        let b = g.head(19, -10)
+        return Path(roundedRect: CGRect(x: a.x, y: a.y, width: b.x - a.x, height: b.y - a.y), cornerRadius: 2.5 * g.hs)
+    }
+
+    static func nightcapPompom(_ g: DragonGeometry) -> Path {
+        .dot(g.head(26, -14.5), 3.8 * g.hs)
+    }
+
+    /// Stożek z kropkami i pomponem, przekrzywiony na bok.
+    static func partyHat(_ g: DragonGeometry) -> Path {
+        var p = Path()
+        p.move(to: g.head(-12.5, -17))
+        p.addLine(to: g.head(1, -44))
+        p.addLine(to: g.head(12.5, -17))
+        p.addQuadCurve(to: g.head(-12.5, -17), control: g.head(0, -14))
+        p.closeSubpath()
+        return p.rotated(12, around: g.head(0, -18))
+    }
+
+    static func partyHatDots(_ g: DragonGeometry) -> Path {
+        var p = Path()
+        p.addPath(.dot(g.head(-4, -22), 1.6 * g.hs))
+        p.addPath(.dot(g.head(4, -26), 1.6 * g.hs))
+        p.addPath(.dot(g.head(-1, -33), 1.5 * g.hs))
+        return p.rotated(12, around: g.head(0, -18))
+    }
+
+    static func partyHatPompom(_ g: DragonGeometry) -> Path {
+        Path.dot(g.head(1, -44), 3.4 * g.hs).rotated(12, around: g.head(0, -18))
+    }
+
     // MARK: Korona, kokardka, kwiatek, listek
 
     static func crown(_ g: DragonGeometry, raised: Bool) -> Path {
@@ -157,6 +216,16 @@ extension DragonPainter {
     /// Wszystko, co nosi się na głowie: czapka, korona, kokardka, kwiatek, listek.
     func drawHeadwear(_ g: DragonGeometry, extras: SeasonalExtras) {
         let a = g.a
+        // Jedna czapka naraz: urodzinowa > szlafmyca > czapka z edytora albo zimowa.
+        if extras.partyHat || extras.nightcap {
+            drawEventHat(g, party: extras.partyHat)
+            if extras.flower {
+                fill(DragonPaths.flowerPetals(g), Color(red: 1, green: 0.62, blue: 0.78),
+                     outline: Color(red: 0.85, green: 0.4, blue: 0.58), width: 0.6)
+                fill(DragonPaths.flowerCenter(g), Color(red: 1, green: 0.85, blue: 0.3))
+            }
+            return
+        }
         let showHat = a.hat || extras.winterOutfit
         let hatColor = a.hat ? a.hatColor : winterRed
         let bandColor = a.hat ? a.hatColor.shaded(0.4) : winterCream
@@ -182,6 +251,22 @@ extension DragonPainter {
             fill(DragonPaths.flowerPetals(g), Color(red: 1, green: 0.62, blue: 0.78),
                  outline: Color(red: 0.85, green: 0.4, blue: 0.58), width: 0.6)
             fill(DragonPaths.flowerCenter(g), Color(red: 1, green: 0.85, blue: 0.3))
+        }
+    }
+
+    /// Szlafmyca (granatowa w jasne paski) albo czapeczka urodzinowa (czerwona w złote kropki).
+    func drawEventHat(_ g: DragonGeometry, party: Bool) {
+        if party {
+            let red = RGBA(hex: 0xFF2A3D), gold = RGBA(hex: 0xFFD54A)
+            fill(DragonPaths.partyHat(g), red.color, outline: red.shaded(-0.35).color, width: 0.9)
+            fill(DragonPaths.partyHatDots(g), gold.color)
+            fill(DragonPaths.partyHatPompom(g), gold.color, outline: gold.shaded(-0.3).color, width: 0.8)
+        } else {
+            let navy = RGBA(hex: 0x3B4A8C), stripe = RGBA(hex: 0xC9D3FF)
+            fill(DragonPaths.nightcap(g), navy.color, outline: navy.shaded(-0.35).color, width: 0.9)
+            line(DragonPaths.nightcapStripes(g), stripe.color, width: 1.6)
+            fill(DragonPaths.nightcapBand(g), stripe.color, outline: stripe.shaded(-0.3).color, width: 0.9)
+            fill(DragonPaths.nightcapPompom(g), winterCream.color, outline: winterCream.shaded(-0.25).color, width: 0.9)
         }
     }
 

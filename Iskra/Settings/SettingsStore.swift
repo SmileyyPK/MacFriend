@@ -9,9 +9,9 @@ enum BubbleFrequency: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .rare: "Rzadko"
-        case .normal: "Czasami"
-        case .often: "Często"
+        case .rare: tr("Rzadko", "Rarely")
+        case .normal: tr("Czasami", "Sometimes")
+        case .often: tr("Często", "Often")
         }
     }
 
@@ -33,7 +33,7 @@ enum SeasonMode: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .automatic: "Automatycznie (z daty)"
+        case .automatic: tr("Automatycznie (z daty)", "Automatic (from date)")
         case .winter: Season.winter.title
         case .spring: Season.spring.title
         case .summer: Season.summer.title
@@ -80,6 +80,28 @@ final class SettingsStore {
     var seasonalSummer: Bool { didSet { defaults.set(seasonalSummer, forKey: Keys.summer) } }
     var seasonalAutumn: Bool { didSet { defaults.set(seasonalAutumn, forKey: Keys.autumn) } }
     var seasonMode: SeasonMode { didSet { defaults.set(seasonMode.rawValue, forKey: Keys.seasonMode) } }
+    /// Język interfejsu i dymków.
+    var language: AppLanguage {
+        didSet {
+            defaults.set(language.rawValue, forKey: Keys.language)
+            Lang.current = language.resolved
+        }
+    }
+    /// Przypomnienie o piciu wody i co ile minut aktywnej pracy.
+    var waterReminder: Bool { didSet { defaults.set(waterReminder, forKey: Keys.waterReminder) } }
+    var waterEveryMinutes: Int { didSet { defaults.set(waterEveryMinutes, forKey: Keys.waterEvery) } }
+    /// Przypomnienie o przerwie od ekranu i co ile minut aktywnej pracy.
+    var breakReminder: Bool { didSet { defaults.set(breakReminder, forKey: Keys.breakReminder) } }
+    var breakEveryMinutes: Int { didSet { defaults.set(breakEveryMinutes, forKey: Keys.breakEvery) } }
+    /// Zmęczony smoczek przy słabej baterii.
+    var batteryReaction: Bool { didSet { defaults.set(batteryReaction, forKey: Keys.battery) } }
+    /// Piżamka (szlafmyca) od północy do rana.
+    var pajamas: Bool { didSet { defaults.set(pajamas, forKey: Keys.pajamas) } }
+    /// Urodziny użytkownika: miesiąc 0 = nie ustawiono.
+    var birthdayMonth: Int { didSet { defaults.set(birthdayMonth, forKey: Keys.birthdayMonth) } }
+    var birthdayDay: Int { didSet { defaults.set(birthdayDay, forKey: Keys.birthdayDay) } }
+    /// Tylko ciekawostki z własnego pliku (bez wbudowanych).
+    var onlyCustomFacts: Bool { didSet { defaults.set(onlyCustomFacts, forKey: Keys.onlyCustomFacts) } }
 
     private enum Keys {
         static let walkSpeed = "walkSpeed", activity = "activity", petScale = "petScale"
@@ -87,7 +109,13 @@ final class SettingsStore {
         static let windowSitting = "windowSitting", cursorChasing = "cursorChasing"
         static let bubbles = "bubblesEnabled", bubbleFrequency = "bubbleFrequency", funFacts = "funFactsEnabled"
         static let winter = "seasonalWinter", spring = "seasonalSpring", summer = "seasonalSummer", autumn = "seasonalAutumn"
-        static let seasonMode = "seasonMode", lastBedtime = "lastBedtimeEvening"
+        static let seasonMode = "seasonMode", lastBedtime = "lastBedtimeEvening", language = "language"
+        static let waterReminder = "waterReminder", waterEvery = "waterEveryMinutes"
+        static let breakReminder = "breakReminder", breakEvery = "breakEveryMinutes"
+        static let battery = "batteryReaction", pajamas = "pajamas"
+        static let birthdayMonth = "birthdayMonth", birthdayDay = "birthdayDay"
+        static let onlyCustomFacts = "onlyCustomFacts", lastMidnight = "lastMidnightNight"
+        static let lastBirthday = "lastBirthdayGreeting"
     }
 
     init() {
@@ -108,6 +136,18 @@ final class SettingsStore {
         seasonalSummer = d.object(forKey: Keys.summer) as? Bool ?? true
         seasonalAutumn = d.object(forKey: Keys.autumn) as? Bool ?? true
         seasonMode = SeasonMode(rawValue: d.string(forKey: Keys.seasonMode) ?? "") ?? .automatic
+        language = AppLanguage(rawValue: d.string(forKey: Keys.language) ?? "") ?? .automatic
+        waterReminder = d.object(forKey: Keys.waterReminder) as? Bool ?? true
+        waterEveryMinutes = d.object(forKey: Keys.waterEvery) as? Int ?? 60
+        breakReminder = d.object(forKey: Keys.breakReminder) as? Bool ?? true
+        breakEveryMinutes = d.object(forKey: Keys.breakEvery) as? Int ?? 50
+        batteryReaction = d.object(forKey: Keys.battery) as? Bool ?? true
+        pajamas = d.object(forKey: Keys.pajamas) as? Bool ?? true
+        birthdayMonth = d.object(forKey: Keys.birthdayMonth) as? Int ?? 0
+        birthdayDay = d.object(forKey: Keys.birthdayDay) as? Int ?? 1
+        onlyCustomFacts = d.object(forKey: Keys.onlyCustomFacts) as? Bool ?? false
+        // didSet nie działa w init — język ustawiamy ręcznie.
+        Lang.current = language.resolved
     }
 
     /// Przywraca wartości domyślne (nie rusza autostartu).
@@ -118,6 +158,11 @@ final class SettingsStore {
         bubblesEnabled = true; bubbleFrequency = .normal; funFactsEnabled = true
         seasonalWinter = true; seasonalSpring = true; seasonalSummer = true; seasonalAutumn = true
         seasonMode = .automatic
+        waterReminder = true; waterEveryMinutes = 60
+        breakReminder = true; breakEveryMinutes = 50
+        batteryReaction = true; pajamas = true
+        onlyCustomFacts = false
+        // Język i urodziny zostają — to nie są „ustawienia smoczka”.
     }
 
     // MARK: - Pora roku i noc
@@ -160,6 +205,44 @@ final class SettingsStore {
     var lastBedtimeEvening: String? {
         get { defaults.string(forKey: Keys.lastBedtime) }
         set { defaults.set(newValue, forKey: Keys.lastBedtime) }
+    }
+
+    // MARK: - Piżamka i urodziny
+
+    /// Piżamkowa pora: od północy do końca trybu nocnego (albo do 6:00, gdy noc nie przechodzi przez północ).
+    func isPajamaTime(_ date: Date = .now) -> Bool {
+        let hour = Calendar.current.component(.hour, from: date)
+        let end = nightStartHour > nightEndHour ? nightEndHour : 6
+        return hour < end
+    }
+
+    /// Klucz nocy dla dymka o piżamce (raz na noc).
+    func midnightKey(_ date: Date = .now) -> String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return "\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)"
+    }
+
+    var lastMidnightNight: String? {
+        get { defaults.string(forKey: Keys.lastMidnight) }
+        set { defaults.set(newValue, forKey: Keys.lastMidnight) }
+    }
+
+    /// Czy dziś są urodziny użytkownika (29 lutego obchodzimy 28 lutego w latach nieprzestępnych).
+    func isBirthday(_ date: Date = .now) -> Bool {
+        guard (1...12).contains(birthdayMonth) else { return false }
+        let calendar = Calendar.current
+        let c = calendar.dateComponents([.year, .month, .day], from: date)
+        if birthdayMonth == 2, birthdayDay == 29, let year = c.year,
+           calendar.range(of: .day, in: .month, for: calendar.date(from: DateComponents(year: year, month: 2))!)?.count == 28 {
+            return c.month == 2 && c.day == 28
+        }
+        return c.month == birthdayMonth && c.day == birthdayDay
+    }
+
+    /// Rok, w którym smoczek już złożył życzenia (raz na urodziny).
+    var lastBirthdayGreeting: Int {
+        get { defaults.integer(forKey: Keys.lastBirthday) }
+        set { defaults.set(newValue, forKey: Keys.lastBirthday) }
     }
 
     // MARK: - Autostart

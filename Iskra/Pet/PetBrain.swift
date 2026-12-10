@@ -25,6 +25,10 @@ final class PetBrain {
     var dragonSize: CGFloat = 100
     var windowSize = CGSize(width: 200, height: 180)
     let particles = ParticleEmitter()
+    /// Dodatki od zdarzeń: piżamka po północy, czapeczka w urodziny.
+    private(set) var eventExtras = SeasonalExtras.none
+    /// Słaba bateria — smoczek jest zmęczony (zachowuje się jak w nocy).
+    private(set) var isTired = false
 
     // MARK: Zależności
 
@@ -43,6 +47,11 @@ final class PetBrain {
     @ObservationIgnored private(set) var isRunning = false
     @ObservationIgnored private var lastPetting = Date.distantPast
     @ObservationIgnored private var lastChaseEnd = Date.distantPast
+    @ObservationIgnored private var waterClock = ReminderClock(resetsAfterAway: false)
+    @ObservationIgnored private var breakClock = ReminderClock(resetsAfterAway: true)
+    /// Przypomnienie, z którym smoczek właśnie idzie do kursora.
+    @ObservationIgnored private var pendingReminder: String?
+    @ObservationIgnored private var lastBatteryCheck = Date.distantPast
 
     private static let restingStates: Set<PetState> = [.idle, .sleepy, .sitting, .sittingOnWindow]
 
@@ -117,13 +126,17 @@ final class PetBrain {
         if mover?.isPerched == true {
             enter(.sittingOnWindow)
         } else {
-            enter(settings.isNight() ? .sleepy : .idle)
+            enter(isSleepyTime ? .sleepy : .idle)
         }
     }
+
+    /// Noc albo słaba bateria: smoczek częściej ziewa i siada.
+    private var isSleepyTime: Bool { settings.isNight() || isTired }
 
     private func enter(_ new: PetState) {
         stateTask?.cancel()
         stateTask = nil
+        if new != .walking { pendingReminder = nil }
         state = new
 
         switch new {
@@ -135,7 +148,7 @@ final class PetBrain {
         case .sitting:
             mover?.stopMotion()
             schedule(after: Double.random(in: 6...14) / activity) { brain in
-                if brain.settings.isNight() || Double.random(in: 0...1) < 0.3 { brain.yawn() }
+                if brain.isSleepyTime || Double.random(in: 0...1) < 0.3 { brain.yawn() }
                 brain.rest()
             }
         case .sittingOnWindow:
@@ -172,7 +185,7 @@ final class PetBrain {
     }
 
     private var walkSpeed: CGFloat {
-        42 * CGFloat(settings.walkSpeed) * (dragonSize / 100).squareRoot() * (reduceMotion ? 0.7 : 1)
+        42 * CGFloat(settings.walkSpeed) * (dragonSize / 100).squareRoot() * (reduceMotion ? 0.7 : 1) * (isTired ? 0.7 : 1)
     }
 
     // MARK: - Decyzje (przejścia losowe z wagami)
@@ -185,7 +198,7 @@ final class PetBrain {
             schedule(after: 2) { $0.rest() }
             return
         }
-        let night = settings.isNight()
+        let night = isSleepyTime
         var options: [(Choice, Double)] = night
             ? [(.walk, 30), (.sit, 35), (.window, 5), (.yawn, 20), (.look, 10)]
             : [(.walk, 65), (.sit, 15), (.window, 8), (.yawn, 5), (.look, 7)]
@@ -230,6 +243,11 @@ final class PetBrain {
     func didArrive() {
         guard state == .walking else { return }
         isStepping = false
+        if let reminder = pendingReminder {
+            pendingReminder = nil
+            showReminder(reminder)
+            return
+        }
         if Double.random(in: 0...1) < 0.15 { enter(.sitting) } else { rest() }
     }
 
@@ -301,6 +319,7 @@ final class PetBrain {
     }
 
     func dragBegan() {
+        pendingReminder = nil
         isYawning = false
         airborne = false
         enter(.held)
@@ -336,7 +355,7 @@ final class PetBrain {
 
     /// Mruczenie z serduszkami, dopóki trwa głaskanie.
     private func purr() {
-        if settings.bubblesEnabled { say("Mrrr…") }
+        if settings.bubblesEnabled { say(tr("Mrrr…", "Purrr…")) }
         stateTask = Task { [weak self] in
             while !Task.isCancelled {
                 guard let brain = self else { return }
@@ -355,7 +374,7 @@ final class PetBrain {
     // MARK: - Gonienie kursora
 
     func cursorWiggled() {
-        guard isRunning, settings.cursorChasing, !reduceMotion,
+        guard isRunning, settings.cursorChasing, !reduceMotion, pendingReminder == nil,
               mover?.isPerched == false,
               [.idle, .sleepy, .walking, .sitting].contains(state),
               Date.now.timeIntervalSince(lastChaseEnd) > 15 else { return }
@@ -365,7 +384,7 @@ final class PetBrain {
     private func tiredOfChasing() {
         lastChaseEnd = .now
         mover?.stopMotion()
-        if settings.bubblesEnabled { say("Uff… muszę odpocząć") }
+        if settings.bubblesEnabled { say(tr("Uff… muszę odpocząć", "Phew… I need a rest")) }
         enter(.sitting)
     }
 
@@ -413,7 +432,8 @@ final class PetBrain {
         guard state == .sleeping else { return }
         yawn()
         if settings.bubblesEnabled && Bool.random() {
-            say(["Już nie śpię!", "Dzień dobry! ☀️", "Witaj z powrotem!"].randomElement()!)
+            say([tr("Już nie śpię!", "I'm awake!"), tr("Dzień dobry! ☀️", "Good morning! ☀️"),
+                 tr("Witaj z powrotem!", "Welcome back!")].randomElement()!)
         }
         rest()
     }
@@ -452,6 +472,98 @@ final class PetBrain {
            Double.random(in: 0...1) < 0.025 {
             particles.snow()
         }
+
+        eventsTick(idle: idle)
+        remindersTick(idle: idle)
+    }
+
+    // MARK: - Przypomnienia (woda, przerwa od ekranu)
+
+    private func remindersTick(idle: Double) {
+        waterClock.tick(seconds: 5, userIdle: idle)
+        breakClock.tick(seconds: 5, userIdle: idle)
+        guard pendingReminder == nil, bubble == nil, idle < 60 else { return }
+        if settings.breakReminder, breakClock.isDue(everyMinutes: settings.breakEveryMinutes) {
+            if remind(PetLines.screenBreak) { breakClock.reset() }
+        } else if settings.waterReminder, waterClock.isDue(everyMinutes: settings.waterEveryMinutes) {
+            if remind(PetLines.water) { waterClock.reset() }
+        }
+    }
+
+    /// Smoczek podchodzi do kursora i mówi przypomnienie. `false`, gdy teraz nie może (np. jest niesiony).
+    @discardableResult
+    func remind(_ text: String) -> Bool {
+        guard isRunning, !airborne,
+              Self.restingStates.contains(state) || [.walking, .sleeping].contains(state) else { return false }
+        if state == .sleeping { wakeUp() }
+        guard let mover, !reduceMotion, let target = mover.reminderWalkTarget(),
+              abs(target - mover.foot.x) > 30 else {
+            showReminder(text)
+            return true
+        }
+        pendingReminder = text
+        enter(.walking)
+        mover.walk(to: target, speed: walkSpeed * 1.8)
+        return true
+    }
+
+    private func showReminder(_ text: String) {
+        if let mover { facingLeft = NSEvent.mouseLocation.x < mover.foot.x }
+        happyPuff()
+        say(text, duration: 9)
+        enter(mover?.isPerched == true ? .sittingOnWindow : .sitting)
+    }
+
+    // MARK: - Zdarzenia (bateria, północ, urodziny)
+
+    private func eventsTick(idle: Double) {
+        let active = idle < 120
+
+        // Słaba bateria: sprawdzana co 30 s.
+        if Date.now.timeIntervalSince(lastBatteryCheck) >= 30 {
+            lastBatteryCheck = .now
+            let low = settings.batteryReaction && LowBattery.isLow(PowerMonitor.battery, wasLow: isTired)
+            if low != isTired {
+                isTired = low
+                if low {
+                    yawn()
+                    say(PetLines.lowBattery, duration: 6)
+                    if state == .idle { enter(.sleepy) }
+                } else if settings.batteryReaction, PowerMonitor.battery?.onBattery == false {
+                    happyPuff()
+                    say(PetLines.charged)
+                }
+            }
+        }
+
+        var extras = SeasonalExtras.none
+        // Piżamka od północy do rana; raz na noc smoczek mówi, że ją zakłada.
+        if settings.pajamas, settings.isPajamaTime() {
+            extras.nightcap = true
+            let key = settings.midnightKey()
+            if active, settings.lastMidnightNight != key, state != .held, !airborne {
+                settings.lastMidnightNight = key
+                let hour = Calendar.current.component(.hour, from: .now)
+                particles.puff(at: headCenter)
+                yawn()
+                say(hour == 0 ? PetLines.midnight : PetLines.lateNight, duration: 6)
+            }
+        }
+        // Urodziny: czapeczka przez cały dzień, życzenia i konfetti raz w roku.
+        if settings.isBirthday() {
+            extras.partyHat = true
+            let year = Calendar.current.component(.year, from: .now)
+            if active, settings.lastBirthdayGreeting != year, state != .held, !airborne {
+                settings.lastBirthdayGreeting = year
+                if state == .sleeping { wakeUp() }
+                particles.confetti(count: 24)
+                enter(.celebrating)
+                say(PetLines.birthday, duration: 9)
+            } else if Self.restingStates.contains(state), Double.random(in: 0...1) < 0.02 {
+                particles.confetti()
+            }
+        }
+        if extras != eventExtras { eventExtras = extras }
     }
 
     /// „Może pora spać? 🌙” — najwyżej raz na wieczór (zapamiętywane trwale).
@@ -461,7 +573,7 @@ final class PetBrain {
         guard settings.lastBedtimeEvening != key else { return }
         settings.lastBedtimeEvening = key
         yawn()
-        say("Może pora spać? 🌙", duration: 4)
+        say(tr("Może pora spać? 🌙", "Maybe it's bedtime? 🌙"), duration: 4)
     }
 
     // MARK: - Dymki
@@ -494,8 +606,8 @@ final class PetBrain {
     func tellFunFact() {
         guard isRunning, state != .held else { return }
         if state == .sleeping { wakeUp() }
-        let fact = funFacts.next()
-        let text = "💡 Wiesz, że…\n\(fact)"
+        let fact = funFacts.next(onlyCustom: settings.onlyCustomFacts)
+        let text = tr("💡 Wiesz, że…", "💡 Did you know…") + "\n\(fact)"
         if Self.restingStates.contains(state) { happyPuff() }
         say(text, duration: FunFacts.readingTime(for: fact))
     }
@@ -511,18 +623,25 @@ final class PetBrain {
     }
 
     private func randomPhrase() -> String {
+        if isTired {
+            return [tr("Ziew… bateria…", "Yawn… battery…"), tr("Jestem taki zmęczony 🔋", "I'm so tired 🔋")].randomElement()!
+        }
         if settings.isNight() {
-            return ["Ziew…", "Mrrr…", "Robi się późno 🌙", "Pij wodę 💧"].randomElement()!
+            return [tr("Ziew…", "Yawn…"), tr("Mrrr…", "Purrr…"), tr("Robi się późno 🌙", "It's getting late 🌙"),
+                    tr("Pij wodę 💧", "Drink some water 💧")].randomElement()!
         }
         let name = appearance.current.name
-        var phrases = ["Hej!", "Co robimy?", "Mrrr…", "Pij wodę 💧", "Jestem \(name)!",
-                       "Może krótka przerwa? 🌿", "Rozprostuj plecy 🙆", "Dasz radę! ✨",
-                       "Lubię tu być", "Uśmiechnij się 🙂", "Ciekawe, co dziś odkryjemy?", "Hop, hop!"]
+        var phrases = [tr("Hej!", "Hey!"), tr("Co robimy?", "What are we doing?"), tr("Mrrr…", "Purrr…"),
+                       tr("Pij wodę 💧", "Drink some water 💧"), tr("Jestem \(name)!", "I'm \(name)!"),
+                       tr("Może krótka przerwa? 🌿", "Maybe a short break? 🌿"),
+                       tr("Rozprostuj plecy 🙆", "Stretch your back 🙆"), tr("Dasz radę! ✨", "You can do it! ✨"),
+                       tr("Lubię tu być", "I like it here"), tr("Uśmiechnij się 🙂", "Smile 🙂"),
+                       tr("Ciekawe, co dziś odkryjemy?", "I wonder what we'll discover today?"), tr("Hop, hop!", "Hop, hop!")]
         switch settings.currentSeason {
-        case .winter: phrases.append("Brrr, zimno! ❄️")
-        case .spring: phrases.append("Pachnie wiosną 🌸")
-        case .summer: phrases.append("Ale słoneczko! ☀️")
-        case .autumn: phrases.append("Szur, szur, liście 🍂")
+        case .winter: phrases.append(tr("Brrr, zimno! ❄️", "Brrr, it's cold! ❄️"))
+        case .spring: phrases.append(tr("Pachnie wiosną 🌸", "It smells like spring 🌸"))
+        case .summer: phrases.append(tr("Ale słoneczko! ☀️", "What a sunny day! ☀️"))
+        case .autumn: phrases.append(tr("Szur, szur, liście 🍂", "Rustle, rustle, leaves 🍂"))
         }
         return phrases.randomElement()!
     }

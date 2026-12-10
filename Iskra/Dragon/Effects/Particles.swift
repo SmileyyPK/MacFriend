@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Rodzaje drobnych efektów.
 enum ParticleKind {
-    case spark, smoke, heart, snow, puff
+    case spark, smoke, heart, snow, puff, confetti
 }
 
 /// Pojedyncza cząsteczka. Pozycje w przestrzeni projektowej smoczka (0…100).
@@ -94,6 +94,20 @@ final class ParticleEmitter {
         })
     }
 
+    /// Kolorowe konfetti spadające na smoczka (urodziny).
+    func confetti(count: Int = 14) {
+        let colors: [Color] = [Color(red: 1, green: 0.16, blue: 0.24), Color(red: 1, green: 0.85, blue: 0.3),
+                               Color(red: 0.35, green: 0.8, blue: 1), Color(red: 0.55, green: 0.9, blue: 0.45),
+                               Color(red: 1, green: 0.55, blue: 0.8), .white]
+        emit((0..<count).map { _ in
+            Particle(kind: .confetti,
+                     start: CGPoint(x: CGFloat.random(in: 10...90), y: CGFloat.random(in: -50 ... -20)),
+                     drift: CGVector(dx: CGFloat.random(in: -14...14), dy: CGFloat.random(in: 70...95)),
+                     size: CGFloat.random(in: 3.5...5.5), duration: Double.random(in: 2.2...3.4),
+                     color: colors.randomElement()!, endScale: 0.9, spin: Double.random(in: -400...400))
+        })
+    }
+
     /// Obłoczek przy pojawieniu się smoczka.
     func puff(at c: CGPoint) {
         emit((0..<7).map { i in
@@ -137,7 +151,7 @@ private struct ParticleView: View {
             .position(x: (particle.start.x + (moved ? particle.drift.dx : 0)) * unit,
                       y: (particle.start.y + (moved ? particle.drift.dy : 0)) * unit)
             .onAppear {
-                withAnimation(particle.kind == .snow ? .linear(duration: particle.duration)
+                withAnimation(particle.kind == .snow || particle.kind == .confetti ? .linear(duration: particle.duration)
                                                      : .easeOut(duration: particle.duration)) {
                     moved = true
                 }
@@ -159,6 +173,8 @@ private struct ParticleView: View {
                 .shadow(color: .black.opacity(0.25), radius: 0.5)
         case .puff:
             Circle().fill(particle.color.opacity(0.85))
+        case .confetti:
+            Rectangle().fill(particle.color).scaleEffect(x: 1, y: 0.55)
         }
     }
 }
