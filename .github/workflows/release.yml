@@ -1,6 +1,6 @@
 name: release
 
-# Buduje MacFriend.app (uniwersalna: Apple Silicon + Intel).
+# Buduje MacFriend.app (macOS, uniwersalna: Apple Silicon + Intel) i MacFriend-Windows.exe.
 # Wypchnięcie tagu, np. `git tag v1.0.1 && git push --tags`, publikuje ją w Releases.
 # Uruchomienie ręczne (Actions -> release -> Run workflow) tylko buduje.
 on:
@@ -43,8 +43,31 @@ jobs:
           path: upload/*
           if-no-files-found: error
 
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Zależności
+        run: python -m pip install -r requirements-dev.txt "pyinstaller>=6.10"
+      - name: Testy
+        run: python -m pytest -q
+      - name: Budowanie i test .exe
+        run: python packaging/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows
+          path: windows/dist/upload/*
+          if-no-files-found: error
+
   release:
-    needs: build
+    needs: [build, windows]
     # always(): publikujemy to, co się zbudowało, nawet gdy jeden system czeka na maszynę.
     # Ponowienie nieudanego buildu (Re-run failed jobs) dogra brakujący plik.
     if: always() && startsWith(github.ref, 'refs/tags/')
