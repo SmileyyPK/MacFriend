@@ -3,7 +3,7 @@
 import pytest
 
 from macfriend.appearance import BUILT_IN_PRESETS, ISKRA
-from tests.conftest import pump
+from tests.conftest import pump, wait_until
 
 
 @pytest.fixture
@@ -25,12 +25,12 @@ def test_pet_walks_and_lands(app, qapp):
     assert pet.window.isVisible()
     x0 = pet.foot[0]
     pet.walk(x0 + 60, 400)
-    pump(qapp, 0.4)
+    assert wait_until(qapp, lambda: pet.motion is None)
     assert pet.motion is None and abs(pet.foot[0] - (x0 + 60)) < 1
     floor = pet.foot[1]
     pet.foot = (pet.foot[0], floor - 300)
     pet.fall(0, 0)
-    pump(qapp, 1.2)
+    assert wait_until(qapp, lambda: pet.motion is None)
     assert pet.motion is None and pet.foot[1] == floor
 
 
@@ -43,8 +43,7 @@ def test_drag_and_throw(app, qapp):
     assert pet.is_dragging and app.brain.state == "held"
     pet.mouse_up(QPointF(x + 40, y - 140))
     assert app.brain.state == "falling"
-    pump(qapp, 1.5)
-    assert app.brain.state != "falling"
+    assert wait_until(qapp, lambda: app.brain.state != "falling")
 
 
 def test_hide_show_and_summon(app):

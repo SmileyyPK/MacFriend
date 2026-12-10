@@ -24,3 +24,14 @@ def pump(qapp, seconds: float = 0.05):
     while time.monotonic() < end:
         qapp.processEvents()
         time.sleep(0.005)
+
+
+def wait_until(qapp, condition, timeout: float = 6.0) -> bool:
+    """Przepuszcza zdarzenia Qt, aż warunek będzie spełniony (wolne maszyny CI potrzebują więcej czasu)."""
+    import time
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        if condition():
+            return True
+        pump(qapp, 0.02)
+    return condition()
