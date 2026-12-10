@@ -2,7 +2,7 @@ import datetime as dt
 import json
 
 from macfriend.appearance import BUILT_IN_PRESETS, ISKRA
-from macfriend.funfacts import ALL, FunFacts, reading_time
+from macfriend.funfacts import ENGLISH, POLISH, FunFacts, reading_time
 from macfriend.store import AppearanceStore, Settings
 
 
@@ -72,8 +72,8 @@ def test_export_import(tmp_path):
         pass
 
 
-def test_fun_facts_do_not_repeat():
-    facts = FunFacts()
-    first_round = [facts.next() for _ in ALL]
-    assert len(set(first_round)) == len(ALL) == 92
+def test_fun_facts_do_not_repeat(tmp_path):
+    facts = FunFacts(tmp_path)
+    first_round = [facts.next() for _ in POLISH]
+    assert len(set(first_round)) == len(POLISH) == len(ENGLISH) == 92
     assert reading_time("krótko") == 6 and reading_time("x" * 1000) == 14
