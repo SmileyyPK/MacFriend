@@ -14,6 +14,10 @@ final class AppModel {
     private(set) var hiddenUntil: Date?
     @ObservationIgnored private var unhideTask: Task<Void, Never>?
 
+    /// Nowsze wydanie z GitHuba (wtedy menu ma pozycję „Pobierz nową wersję”).
+    private(set) var updateRelease: AppRelease?
+    @ObservationIgnored private var announcedUpdate = ""
+
     private init() {
         let settings = SettingsStore()
         let appearanceStore = AppearanceStore()
@@ -33,6 +37,58 @@ final class AppModel {
         controller.show()
         brain.start()
         observeSize()
+        if UpdateChecker.autoCheckAllowed {
+            // Smoczek mieszka na pulpicie całymi dniami: sprawdzamy przy starcie i raz na dobę.
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(8))
+                while !Task.isCancelled {
+                    await self?.checkForUpdates(manual: false)
+                    try? await Task.sleep(for: .seconds(24 * 60 * 60))
+                }
+            }
+        }
+    }
+
+    // MARK: - Aktualizacje
+
+    func checkForUpdates(manual: Bool = true) async {
+        do {
+            let release = try await UpdateChecker.check(repo: "MacFriend", app: "MacFriend")
+            updateRelease = release ?? updateRelease
+            if let release, manual {
+                askToDownload(release)
+            } else if let release, release.version != announcedUpdate {
+                announcedUpdate = release.version
+                // Sprawdzenie w tle: mówi smoczek, a przycisk czeka w menu.
+                brain.say("🔥 Jest nowa wersja \(release.version)!\nPobierz ją z menu w pasku menu.", duration: 8)
+            } else if manual {
+                alert(title: "Masz najnowszą wersję", text: "MacFriend \(UpdateChecker.currentVersion) jest aktualny.")
+            }
+        } catch {
+            if manual { alert(title: "Nie udało się sprawdzić aktualizacji", text: error.localizedDescription) }
+        }
+    }
+
+    func downloadUpdate() {
+        if let release = updateRelease { NSWorkspace.shared.open(release.downloadURL) }
+    }
+
+    private func askToDownload(_ release: AppRelease) {
+        let alert = NSAlert()
+        alert.messageText = "Nowa wersja \(release.version)"
+        alert.informativeText = "Pobierz ją i zastąp MacFriend w folderze Aplikacje. Wygląd i ustawienia smoczka zostaną."
+        alert.addButton(withTitle: "Pobierz")
+        alert.addButton(withTitle: "Później")
+        NSApp.activate()
+        if alert.runModal() == .alertFirstButtonReturn { downloadUpdate() }
+    }
+
+    private func alert(title: String, text: String) {
+        let alert = NSAlert()
+        alert.messageText = title
+        alert.informativeText = text
+        NSApp.activate()
+        alert.runModal()
     }
 
     /// Rozmiar = 100 pt × rozmiar z ustawień × rozmiar całości z edytora.

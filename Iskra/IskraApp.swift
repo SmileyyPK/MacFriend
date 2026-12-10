@@ -67,6 +67,11 @@ private struct MenuContent: View {
             openSettings()
         }
         .keyboardShortcut(",")
+        if let release = model.updateRelease {
+            Button("Pobierz nową wersję \(release.version)…") { model.downloadUpdate() }
+        } else {
+            Button("Sprawdź aktualizacje…") { Task { await model.checkForUpdates() } }
+        }
         Divider()
         Button("Zakończ") { NSApp.terminate(nil) }
             .keyboardShortcut("q")

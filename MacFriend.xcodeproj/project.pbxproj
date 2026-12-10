@@ -40,6 +40,7 @@
 		FF369DC006BA46FDF18411A0 /* PetWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055BD03D1504D0B094ADD489 /* PetWindowController.swift */; };
 		1AEE62EE358AF4D784F2DC4F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97337F19CF7E6E55AAF53A0C /* Theme.swift */; };
 		A9529B269D9E64D1680CD3CA /* ThemeControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71AA1FDE01263A28ED9B72D9 /* ThemeControls.swift */; };
+		5EED0BADC0DE00000000A001 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EED0BADC0DE00000000A002 /* UpdateChecker.swift */; };
 		7A44BD3C25DE10F7545BFEFF /* JetBrainsMono-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5F7C3B0C61D190D149BE036D /* JetBrainsMono-Bold.ttf */; };
 		ED10AB7D9C785DEFF02C3CEE /* JetBrainsMono-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 74FBF342B5F0783B7D6C95E1 /* JetBrainsMono-Medium.ttf */; };
 		11F8117A76FC2CD736FB86FD /* JetBrainsMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 18D54327AB256603242A5FA1 /* JetBrainsMono-Regular.ttf */; };
@@ -85,6 +86,7 @@
 		FF26972831004DF890CD33DD /* Season.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Season.swift; sourceTree = "<group>"; };
 		97337F19CF7E6E55AAF53A0C /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		71AA1FDE01263A28ED9B72D9 /* ThemeControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeControls.swift; sourceTree = "<group>"; };
+		5EED0BADC0DE00000000A002 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		5F7C3B0C61D190D149BE036D /* JetBrainsMono-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = JetBrainsMono-Bold.ttf; sourceTree = "<group>"; };
 		74FBF342B5F0783B7D6C95E1 /* JetBrainsMono-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = JetBrainsMono-Medium.ttf; sourceTree = "<group>"; };
 		18D54327AB256603242A5FA1 /* JetBrainsMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = JetBrainsMono-Regular.ttf; sourceTree = "<group>"; };
@@ -146,6 +148,7 @@
 				FF26972831004DF890CD33DD /* Season.swift */,
 				97337F19CF7E6E55AAF53A0C /* Theme.swift */,
 				71AA1FDE01263A28ED9B72D9 /* ThemeControls.swift */,
+				5EED0BADC0DE00000000A002 /* UpdateChecker.swift */,
 			);
 			path = Support;
 			sourceTree = "<group>";
@@ -340,6 +343,7 @@
 				1DC31C23447EBF8DD922A8A3 /* Tail.swift in Sources */,
 				1AEE62EE358AF4D784F2DC4F /* Theme.swift in Sources */,
 				A9529B269D9E64D1680CD3CA /* ThemeControls.swift in Sources */,
+				5EED0BADC0DE00000000A001 /* UpdateChecker.swift in Sources */,
 				B100413F770EBE21DA5BD5BF /* WindowScanner.swift in Sources */,
 				B2B247AA4856535DE8C4B59E /* Wings.swift in Sources */,
 				9E6F1D6BDA91CF3DBE55F174 /* Zzz.swift in Sources */,
