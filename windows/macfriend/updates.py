@@ -19,6 +19,8 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Callable, Optional
 
+from .i18n import tr
+
 OWNER = "SmileyyPK"
 API = "https://api.github.com/repos/{owner}/{repo}/releases/latest"
 DISABLE_ENV = "SMILEYY_NO_UPDATE_CHECK"
@@ -97,16 +99,17 @@ def fetch_latest(repo: str, app: str, opener: Callable = _open, timeout: float =
             data = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as error:
         if error.code == 404:
-            raise UpdateError("Na GitHubie nie ma jeszcze żadnego wydania.") from error
+            raise UpdateError(tr("Na GitHubie nie ma jeszcze żadnego wydania.", "There are no releases on GitHub yet.")) from error
         if error.code in (403, 429):
-            raise UpdateError("GitHub chwilowo ograniczył liczbę zapytań. Spróbuj później.") from error
-        raise UpdateError(f"GitHub odpowiedział błędem {error.code}.") from error
+            raise UpdateError(tr("GitHub chwilowo ograniczył liczbę zapytań. Spróbuj później.",
+                                 "GitHub is limiting requests right now. Try again later.")) from error
+        raise UpdateError(tr(f"GitHub odpowiedział błędem {error.code}.", f"GitHub responded with error {error.code}.")) from error
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
-        raise UpdateError("Brak połączenia z GitHubem. Sprawdź internet.") from error
+        raise UpdateError(tr("Brak połączenia z GitHubem. Sprawdź internet.", "Can't reach GitHub. Check your internet connection.")) from error
 
     tag = str(data.get("tag_name") or "")
     if not parse_version(tag):
-        raise UpdateError("GitHub zwrócił wydanie bez numeru wersji.")
+        raise UpdateError(tr("GitHub zwrócił wydanie bez numeru wersji.", "GitHub returned a release without a version number."))
     page = str(data.get("html_url") or f"https://github.com/{OWNER}/{repo}/releases/latest")
     wanted = asset_name(app)
     download = next((str(a.get("browser_download_url")) for a in data.get("assets") or []
@@ -143,7 +146,8 @@ def check_in_background(repo: str, app: str, current: str,
         except UpdateError as exc:
             result, error = None, str(exc)
         except Exception as exc:  # aktualizacje nie mogą nigdy wyłożyć aplikacji
-            result, error = None, f"Nie udało się sprawdzić aktualizacji ({exc.__class__.__name__})."
+            result, error = None, tr(f"Nie udało się sprawdzić aktualizacji ({exc.__class__.__name__}).",
+                                   f"Couldn't check for updates ({exc.__class__.__name__}).")
         try:
             on_result(result, error)
         except Exception:

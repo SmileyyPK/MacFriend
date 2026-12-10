@@ -12,8 +12,9 @@ from PySide6.QtCore import QObject, QTimer, QUrl, Signal
 from PySide6.QtGui import QAction, QDesktopServices, QGuiApplication
 from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
-from . import APP_NAME, REPO, __version__, system, theme, updates
+from . import APP_NAME, REPO, __version__, i18n, system, theme, updates
 from .brain import PetBrain
+from .i18n import tr
 from .pet import PetController
 from .store import AppearanceStore, Settings
 
@@ -42,6 +43,7 @@ class MacFriendApp:
         self.settings_window = None
         self.tray: Optional[QSystemTrayIcon] = None
         self._size = self._dragon_size()
+        self._language = i18n.current()
         self.update_release: Optional[updates.Release] = None
         self._update_announced = ""
         self._update_signal = _UpdateSignal()
@@ -75,7 +77,16 @@ class MacFriendApp:
             self._size = size
             self.pet.update_size(size)
         self.pet.refresh()
+        if i18n.current() != self._language:
+            self._language = i18n.current()
+            self._language_changed()
         self._update_menu()
+
+    def _language_changed(self) -> None:
+        """Zamknięty edytor budujemy od nowa przy następnym otwarciu (otwarty zachowuje szkic)."""
+        if self.editor is not None and not self.editor.isVisible():
+            self.editor.deleteLater()
+            self.editor = None
 
     # ---------- zasobnik ----------
 
@@ -87,15 +98,15 @@ class MacFriendApp:
         self.menu_title.setEnabled(False)
         menu.addSeparator()
         self.menu_toggle = menu.addAction("", self.toggle_visibility)
-        self.menu_hide_hour = menu.addAction("Schowaj na 1 godzinę", self.hide_for_one_hour)
-        menu.addAction("Przywołaj tutaj", self.summon_here)
-        self.menu_fact = menu.addAction("Powiedz ciekawostkę 💡", self.brain.tell_fun_fact)
+        self.menu_hide_hour = menu.addAction("", self.hide_for_one_hour)
+        self.menu_summon = menu.addAction("", self.summon_here)
+        self.menu_fact = menu.addAction("", self.brain.tell_fun_fact)
         menu.addSeparator()
-        menu.addAction("Edytor wyglądu…", self.show_editor)
-        menu.addAction("Ustawienia…", self.show_settings)
+        self.menu_editor = menu.addAction("", self.show_editor)
+        self.menu_settings = menu.addAction("", self.show_settings)
         self.menu_update = menu.addAction("", self.update_clicked)
         menu.addSeparator()
-        menu.addAction("Zakończ", self.quit)
+        self.menu_quit = menu.addAction("", self.quit)
         self.tray.setContextMenu(menu)
         self.tray.activated.connect(self._tray_clicked)
         self.tray.messageClicked.connect(self.update_clicked)
@@ -112,16 +123,26 @@ class MacFriendApp:
             return
         name = self.appearance.current.name
         self.menu_title.setText(f"🐉 {name}")
-        self.menu_toggle.setText("Ukryj smoczka" if self.is_visible else "Pokaż smoczka")
+        self.menu_toggle.setText(tr("Ukryj smoczka", "Hide dragon") if self.is_visible
+                                 else tr("Pokaż smoczka", "Show dragon"))
         if self.hidden_until:
-            self.menu_hide_hour.setText(f"{name} wróci o {self.hidden_until:%H:%M}")
+            self.menu_hide_hour.setText(tr(f"{name} wróci o {self.hidden_until:%H:%M}",
+                                           f"{name} is back at {self.hidden_until:%H:%M}"))
             self.menu_hide_hour.setEnabled(False)
         else:
-            self.menu_hide_hour.setText("Schowaj na 1 godzinę")
+            self.menu_hide_hour.setText(tr("Schowaj na 1 godzinę", "Hide for 1 hour"))
             self.menu_hide_hour.setEnabled(True)
+        self.menu_summon.setText(tr("Przywołaj tutaj", "Summon here"))
+        self.menu_fact.setText(tr("Powiedz ciekawostkę 💡", "Tell a fun fact 💡"))
         self.menu_fact.setEnabled(self.is_visible)
-        self.menu_update.setText(f"Pobierz nową wersję {self.update_release.version}…" if self.update_release
-                                 else f"Sprawdź aktualizacje (v{__version__})…")
+        self.menu_editor.setText(tr("Edytor wyglądu…", "Appearance editor…"))
+        self.menu_settings.setText(tr("Ustawienia…", "Settings…"))
+        self.menu_quit.setText(tr("Zakończ", "Quit"))
+        if self.update_release:
+            v = self.update_release.version
+            self.menu_update.setText(tr(f"Pobierz nową wersję {v}…", f"Download version {v}…"))
+        else:
+            self.menu_update.setText(tr(f"Sprawdź aktualizacje (v{__version__})…", f"Check for updates (v{__version__})…"))
 
     # ---------- aktualizacje ----------
 
@@ -146,10 +167,13 @@ class MacFriendApp:
             if manual or found.version != self._update_announced:
                 self._update_announced = found.version
                 if self.is_visible:
-                    self.brain.say(f"🔥 Jest nowa wersja {found.version}!\nPobierz ją z menu w zasobniku.", duration=8)
-                self._notify(f"Nowa wersja MacFriend {found.version}", "Kliknij, żeby pobrać.")
+                    self.brain.say(tr(f"🔥 Jest nowa wersja {found.version}!\nPobierz ją z menu w zasobniku.",
+                                      f"🔥 Version {found.version} is out!\nGet it from the tray menu."), duration=8)
+                self._notify(tr(f"Nowa wersja MacFriend {found.version}", f"MacFriend {found.version} is available"),
+                             tr("Kliknij, żeby pobrać.", "Click to download."))
         elif manual:
-            self._notify("MacFriend", error or f"Masz najnowszą wersję ({__version__}).")
+            self._notify("MacFriend", error or tr(f"Masz najnowszą wersję ({__version__}).",
+                                                  f"You're up to date ({__version__})."))
 
     # ---------- akcje z menu ----------
 
@@ -221,8 +245,10 @@ class MacFriendApp:
 def run() -> int:
     if not system.single_instance():
         import ctypes
-        ctypes.windll.user32.MessageBoxW(None, "MacFriend już działa. Ikona smoczka jest w zasobniku obok zegara.",
-                                         "MacFriend", 0x40)
+        from .i18n import system_language
+        text = ("MacFriend już działa. Ikona smoczka jest w zasobniku obok zegara." if system_language() == "pl"
+                else "MacFriend is already running. The dragon icon is in the tray next to the clock.")
+        ctypes.windll.user32.MessageBoxW(None, text, "MacFriend", 0x40)
         return 0
     qt = QApplication(sys.argv)
     qt.setApplicationName("MacFriend")

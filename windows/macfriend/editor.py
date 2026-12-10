@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (QColorDialog, QFileDialog, QFrame, QGridLayout, Q
                                QScrollArea, QVBoxLayout, QWidget)
 
 from . import theme
+from .i18n import tr
 from .appearance import (BUILT_IN_PRESETS, HORN_STYLES, ISKRA, NO_EXTRAS, RANGES, RGBA, TAIL_TIPS,
                          DragonAppearance, SeasonalExtras)
 from .drawing import Geometry, IdleMotion, Pose, draw_dragon
@@ -181,7 +182,7 @@ class EditorWindow(QWidget):
         self.mode = "idle"
         self.show_seasonal = True
         self._building = False
-        self.setWindowTitle("Edytor wyglądu – MacFriend")
+        self.setWindowTitle(tr("Edytor wyglądu – MacFriend", "Appearance editor – MacFriend"))
         self.setWindowIcon(theme.app_icon())
         self.resize(940, 700)
         self.setMinimumSize(900, 640)
@@ -219,7 +220,7 @@ class EditorWindow(QWidget):
         col.setSpacing(16)
         head = QVBoxLayout()
         head.setSpacing(4)
-        head.addWidget(theme.mono_label("Podgląd na żywo"))
+        head.addWidget(theme.mono_label(tr("Podgląd na żywo", "Live preview")))
         self.name_label = QLabel()
         self.name_label.setFont(theme.sans(28, QFont.Bold))
         head.addWidget(self.name_label)
@@ -233,13 +234,13 @@ class EditorWindow(QWidget):
         self.dragon.move((292 - self.dragon.width()) // 2, 316 - 26 - self.dragon.height())
         col.addWidget(self.stage)
 
-        self.mode_segments = Segments([("idle", "Spoczynek"), ("walking", "Chodzenie"), ("sleeping", "Spanie"),
-                                       ("joy", "Radość")], "idle", fill=True)
+        self.mode_segments = Segments([("idle", tr("Spoczynek", "Resting")), ("walking", tr("Chodzenie", "Walking")), ("sleeping", tr("Spanie", "Sleeping")),
+                                       ("joy", tr("Radość", "Joy"))], "idle", fill=True)
         self.mode_segments.setFixedWidth(292)
         self.mode_segments.changed.connect(self._set_mode)
         col.addWidget(self.mode_segments)
 
-        seasonal, self.seasonal_switch = theme.switch_row("Pokaż dodatki sezonowe", True, self._set_seasonal)
+        seasonal, self.seasonal_switch = theme.switch_row(tr("Pokaż dodatki sezonowe", "Show seasonal extras"), True, self._set_seasonal)
         seasonal.setFixedWidth(292)
         col.addWidget(seasonal)
 
@@ -251,7 +252,7 @@ class EditorWindow(QWidget):
         inner = QVBoxLayout(card)
         inner.setContentsMargins(14, 14, 14, 14)
         inner.setSpacing(8)
-        inner.addWidget(theme.mono_label("Tak wygląda na pulpicie · pixel art", size=10))
+        inner.addWidget(theme.mono_label(tr("Tak wygląda na pulpicie · pixel art", "How it looks on the desktop · pixel art"), size=10))
         self.pixel_label = QLabel()
         self.pixel_label.setAlignment(Qt.AlignCenter)
         self.pixel_label.setFixedHeight(96)
@@ -328,26 +329,28 @@ class EditorWindow(QWidget):
         col = QVBoxLayout(page)
         col.setContentsMargins(32, 14, 32, 32)
         col.setSpacing(30)
-        col.addWidget(theme.brand_bar("MacFriend", "Edytor · Windows"))
-        col.addWidget(theme.page_title("Edytor Iskry", "Kolory, kształt i dodatki. Podgląd zmienia się od razu, "
-                                       "a po zapisaniu przebiera się też smoczek na pulpicie."))
+        col.addWidget(theme.brand_bar("MacFriend", tr("Edytor · Windows", "Editor · Windows")))
+        col.addWidget(theme.page_title(tr("Edytor Iskry", "Iskra editor"), tr(
+            "Kolory, kształt i dodatki. Podgląd zmienia się od razu, a po zapisaniu przebiera się też smoczek na pulpicie.",
+            "Colours, shape and accessories. The preview updates right away, and once you save, the dragon on your "
+            "desktop changes too.")))
         col.addWidget(self._presets_section())
 
-        s = Section("02", "Imię smoczka")
-        self.name_field = theme.text_field(self.draft.name, "np. Iskra", lambda v: self._change(name=v))
+        s = Section("02", tr("Imię smoczka", "Dragon's name"))
+        self.name_field = theme.text_field(self.draft.name, tr("np. Iskra", "e.g. Iskra"), lambda v: self._change(name=v))
         self.name_field.setMaxLength(24)
         s.add(theme.padded(self.name_field))
         col.addWidget(s)
 
-        s = Section("03", "Kolory")
+        s = Section("03", tr("Kolory", "Colours"))
         grid_box = QWidget()
         grid = QGridLayout(grid_box)
         grid.setContentsMargins(0, 4, 0, 4)
         grid.setHorizontalSpacing(28)
         grid.setVerticalSpacing(0)
         self.color_buttons: dict[str, ColorButton] = {}
-        colors = [("Ciało", "bodyColor"), ("Brzuszek", "bellyColor"), ("Skrzydła", "wingColor"),
-                  ("Różki", "hornColor"), ("Oczy", "eyeColor"), ("Płomyk ogona", "flameColor")]
+        colors = [(tr("Ciało", "Body"), "bodyColor"), (tr("Brzuszek", "Belly"), "bellyColor"), (tr("Skrzydła", "Wings"), "wingColor"),
+                  (tr("Różki", "Horns"), "hornColor"), (tr("Oczy", "Eyes"), "eyeColor"), (tr("Płomyk ogona", "Tail flame"), "flameColor")]
         for i, (title, key) in enumerate(colors):
             grid.addWidget(self._color_row(title, key), (i // 2) * 2, i % 2)
             if i % 2 == 1 and i < len(colors) - 1:
@@ -355,10 +358,10 @@ class EditorWindow(QWidget):
         s.add(grid_box)
         col.addWidget(s)
 
-        s = Section("04", "Kształt")
+        s = Section("04", tr("Kształt", "Shape"))
         self.sliders = {}
-        for title, key in [("Rozmiar całości", "size"), ("Pulchność ciała", "plumpness"), ("Wielkość głowy", "headSize"),
-                           ("Wielkość oczu", "eyeSize"), ("Rozmiar skrzydeł", "wingSize"), ("Długość ogona", "tailLength")]:
+        for title, key in [(tr("Rozmiar całości", "Overall size"), "size"), (tr("Pulchność ciała", "Body plumpness"), "plumpness"), (tr("Wielkość głowy", "Head size"), "headSize"),
+                           (tr("Wielkość oczu", "Eye size"), "eyeSize"), (tr("Rozmiar skrzydeł", "Wing size"), "wingSize"), (tr("Długość ogona", "Tail length"), "tailLength")]:
             low, high = RANGES[key]
             widget, slider = theme.percent_row(title, getattr(self.draft, key), low, high,
                                                lambda v, k=key: self._change(**{k: v}))
@@ -366,40 +369,40 @@ class EditorWindow(QWidget):
             s.add(widget)
         col.addWidget(s)
 
-        s = Section("05", "Różki")
-        self.horn_segments = Segments(list(HORN_STYLES.items()), self.draft.hornStyle)
+        s = Section("05", tr("Różki", "Horns"))
+        self.horn_segments = Segments([(k, tr(*v)) for k, v in HORN_STYLES.items()], self.draft.hornStyle)
         self.horn_segments.changed.connect(lambda v: self._change(hornStyle=v))
-        s.add_row("Rodzaj", self.horn_segments)
+        s.add_row(tr("Rodzaj", "Type"), self.horn_segments)
         low, high = RANGES["hornLength"]
-        widget, self.sliders["hornLength"] = theme.percent_row("Długość", self.draft.hornLength, low, high,
+        widget, self.sliders["hornLength"] = theme.percent_row(tr("Długość", "Length"), self.draft.hornLength, low, high,
                                                                 lambda v: self._change(hornLength=v))
         s.add(widget)
         col.addWidget(s)
 
-        s = Section("06", "Końcówka ogona")
-        self.tail_segments = Segments(list(TAIL_TIPS.items()), self.draft.tailTip)
+        s = Section("06", tr("Końcówka ogona", "Tail tip"))
+        self.tail_segments = Segments([(k, tr(*v)) for k, v in TAIL_TIPS.items()], self.draft.tailTip)
         self.tail_segments.changed.connect(lambda v: self._change(tailTip=v))
-        s.add_row("Końcówka", self.tail_segments)
+        s.add_row(tr("Końcówka", "Tip"), self.tail_segments)
         col.addWidget(s)
 
-        s = Section("07", "Detale")
+        s = Section("07", tr("Detale", "Details"))
         details = QWidget()
         grid = QGridLayout(details)
         grid.setContentsMargins(0, 0, 0, 0)
         grid.setHorizontalSpacing(28)
         self.switches: dict[str, Switch] = {}
-        for i, (title, key) in enumerate([("Rumieńce", "blush"), ("Piegi", "freckles"),
-                                          ("Paski na brzuszku", "bellyStripes"), ("Kiełki", "fangs")]):
+        for i, (title, key) in enumerate([(tr("Rumieńce", "Blush"), "blush"), (tr("Piegi", "Freckles"), "freckles"),
+                                          (tr("Paski na brzuszku", "Belly stripes"), "bellyStripes"), (tr("Kiełki", "Fangs"), "fangs")]):
             widget, switch = theme.switch_row(title, getattr(self.draft, key), lambda v, k=key: self._change(**{k: v}))
             self.switches[key] = switch
             grid.addWidget(widget, i // 2, i % 2)
         s.add(details)
         col.addWidget(s)
 
-        s = Section("08", "Dodatki")
-        for title, key, color_key in [("Szalik", "scarf", "scarfColor"), ("Czapka z pomponem", "hat", "hatColor"),
-                                      ("Kokardka", "bow", "bowColor"), ("Okulary", "glasses", "glassesColor"),
-                                      ("Korona", "crown", "crownColor")]:
+        s = Section("08", tr("Dodatki", "Accessories"))
+        for title, key, color_key in [(tr("Szalik", "Scarf"), "scarf", "scarfColor"), (tr("Czapka z pomponem", "Bobble hat"), "hat", "hatColor"),
+                                      (tr("Kokardka", "Bow"), "bow", "bowColor"), (tr("Okulary", "Glasses"), "glasses", "glassesColor"),
+                                      (tr("Korona", "Crown"), "crown", "crownColor")]:
             s.add(self._accessory_row(title, key, color_key))
         col.addWidget(s)
         col.addStretch(1)
@@ -425,7 +428,7 @@ class EditorWindow(QWidget):
 
     def _accessory_row(self, title: str, key: str, color_key: str) -> QWidget:
         switch = Switch(getattr(self.draft, key))
-        button = ColorButton(getattr(self.draft, color_key), f"Kolor: {title}",
+        button = ColorButton(getattr(self.draft, color_key), tr(f"Kolor: {title}", f"Colour: {title}"),
                              lambda c, k=color_key: self._change(**{k: c}))
         button.hex_label = None  # type: ignore[attr-defined]
         self.color_buttons[color_key] = button
@@ -442,7 +445,7 @@ class EditorWindow(QWidget):
         return widget
 
     def _presets_section(self) -> Section:
-        s = Section("01", "Presety")
+        s = Section("01", tr("Presety", "Presets"))
         tiles = QWidget()
         row = QHBoxLayout(tiles)
         row.setContentsMargins(0, 12, 0, 12)
@@ -465,7 +468,7 @@ class EditorWindow(QWidget):
             inner.addWidget(name)
             tile.name_label = name  # type: ignore[attr-defined]
             tile.clicked.connect(lambda _=False, p=preset: self._load(p))
-            tile.setToolTip(f"Wczytaj preset {preset.name}")
+            tile.setToolTip(tr(f"Wczytaj preset {preset.name}", f"Load preset {preset.name}"))
             row.addWidget(tile)
             self.preset_tiles.append((tile, preset))
         s.add(tiles)
@@ -482,15 +485,15 @@ class EditorWindow(QWidget):
         lay.setSpacing(10)
         self.preset_title = theme.text_field("", self.draft.name, lambda _v: None)
         lay.addWidget(self.preset_title, 1)
-        lay.addWidget(theme.ghost_button("Zapisz jako preset", self._add_preset))
+        lay.addWidget(theme.ghost_button(tr("Zapisz jako preset", "Save as preset"), self._add_preset))
         s.add(save_row)
 
         files = QWidget()
         lay = QHBoxLayout(files)
         lay.setContentsMargins(0, 12, 0, 12)
         lay.setSpacing(10)
-        lay.addWidget(theme.ghost_button("Eksportuj do pliku…", self._export))
-        lay.addWidget(theme.ghost_button("Importuj z pliku…", self._import))
+        lay.addWidget(theme.ghost_button(tr("Eksportuj do pliku…", "Export to file…"), self._export))
+        lay.addWidget(theme.ghost_button(tr("Importuj z pliku…", "Import from file…"), self._import))
         lay.addStretch(1)
         lay.addWidget(theme.mono_label(".json", DIM))
         s.add(files)
@@ -518,10 +521,10 @@ class EditorWindow(QWidget):
             title = QLabel(preset.title)
             title.setFont(theme.sans(13.5, QFont.Medium))
             lay.addWidget(title, 1)
-            lay.addWidget(theme.ghost_button("Wczytaj", lambda p=preset: self._load(p.appearance), compact=True))
-            delete = theme.ghost_button("Usuń", lambda p=preset: self.store.delete_preset(p.id), compact=True,
+            lay.addWidget(theme.ghost_button(tr("Wczytaj", "Load"), lambda p=preset: self._load(p.appearance), compact=True))
+            delete = theme.ghost_button(tr("Usuń", "Delete"), lambda p=preset: self.store.delete_preset(p.id), compact=True,
                                         danger=True)
-            delete.setToolTip("Usuń preset")
+            delete.setToolTip(tr("Usuń preset", "Delete preset"))
             lay.addWidget(delete)
             self.custom_layout.addWidget(row)
 
@@ -590,8 +593,8 @@ class EditorWindow(QWidget):
 
     def _bottom_bar(self) -> QWidget:
         bar, lay = theme.footer_bar()
-        lay.addWidget(theme.ghost_button("🎲 Losuj", lambda: self._load(DragonAppearance.random(self.draft.name))))
-        lay.addWidget(theme.ghost_button("Przywróć Iskrę", lambda: self._load(ISKRA)))
+        lay.addWidget(theme.ghost_button(tr("🎲 Losuj", "🎲 Randomise"), lambda: self._load(DragonAppearance.random(self.draft.name))))
+        lay.addWidget(theme.ghost_button(tr("Przywróć Iskrę", "Restore Iskra"), lambda: self._load(ISKRA)))
         self.message = QLabel()
         self.message.setFont(theme.sans(12.5))
         self.message.setStyleSheet(f"color: {MUTED};")
@@ -601,9 +604,9 @@ class EditorWindow(QWidget):
         u.setContentsMargins(0, 0, 0, 0)
         u.setSpacing(6)
         u.addWidget(theme.dot())
-        u.addWidget(theme.mono_label("Niezapisane zmiany", RED))
+        u.addWidget(theme.mono_label(tr("Niezapisane zmiany", "Unsaved changes"), RED))
         lay.addWidget(self.unsaved)
-        self.save_button = theme.primary_button("Zapisz", self._save)
+        self.save_button = theme.primary_button(tr("Zapisz", "Save"), self._save)
         self.save_button.setToolTip("Ctrl+S")
         lay.addWidget(self.save_button)
         return bar
@@ -616,37 +619,37 @@ class EditorWindow(QWidget):
             return
         self.store.save(self.draft)
         self.draft = self.store.current
-        self._say(f"Zapisano – {self.draft.name} już jest na pulpicie.")
+        self._say(tr(f"Zapisano – {self.draft.name} już jest na pulpicie.", f"Saved – {self.draft.name} is on your desktop now."))
         self._refresh()
 
     def _add_preset(self) -> None:
         title = self.preset_title.text()
         self.store.add_preset(self.draft, title)
-        self._say(f"Dodano preset „{title or self.draft.name}”.")
+        self._say(tr(f"Dodano preset „{title or self.draft.name}”.", f"Added preset “{title or self.draft.name}”."))
         self.preset_title.clear()
 
     def _export(self) -> None:
-        path, _ = QFileDialog.getSaveFileName(self, "Eksportuj smoczka", f"{self.draft.name}.json", "Smoczek (*.json)")
+        path, _ = QFileDialog.getSaveFileName(self, tr("Eksportuj smoczka", "Export dragon"), f"{self.draft.name}.json", tr("Smoczek (*.json)", "Dragon (*.json)"))
         if not path:
             return
         try:
             self.store.export(self.draft, Path(path))
-            self._say(f"Wyeksportowano plik {Path(path).name}.")
+            self._say(tr(f"Wyeksportowano plik {Path(path).name}.", f"Exported {Path(path).name}."))
         except OSError as error:
-            self._say(f"Nie udało się zapisać pliku: {error}")
+            self._say(tr("Nie udało się zapisać pliku: ", "Couldn't save the file: ") + str(error))
 
     def _import(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, "Importuj smoczka", "", "Smoczek (*.json)")
+        path, _ = QFileDialog.getOpenFileName(self, tr("Importuj smoczka", "Import dragon"), "", tr("Smoczek (*.json)", "Dragon (*.json)"))
         if not path:
             return
         try:
             imported = self.store.import_appearance(Path(path))
         except (OSError, ValueError):
-            self._say("To nie jest poprawny plik smoczka (.json).")
+            self._say(tr("To nie jest poprawny plik smoczka (.json).", "This isn't a valid dragon file (.json)."))
             return
         self.draft = imported
         self.store.add_preset(imported, imported.name)
-        self._say(f"Wczytano smoczka „{imported.name}” i dodano go do presetów.")
+        self._say(tr(f"Wczytano smoczka „{imported.name}” i dodano go do presetów.", f"Loaded “{imported.name}” and added it to your presets."))
         self._refresh()
 
     def showEvent(self, event) -> None:

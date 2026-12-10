@@ -35,3 +35,11 @@ def wait_until(qapp, condition, timeout: float = 6.0) -> bool:
             return True
         pump(qapp, 0.02)
     return condition()
+
+
+@pytest.fixture(autouse=True)
+def polish_system(monkeypatch):
+    """Testy zakładają polski system (CI na Windowsie jest po angielsku)."""
+    from macfriend import i18n
+    monkeypatch.setattr(i18n, "system_language", lambda: "pl")
+    i18n.set_language("automatic")
