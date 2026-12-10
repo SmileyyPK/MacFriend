@@ -23,7 +23,7 @@ targets:
         INFOPLIST_KEY_LSUIElement: YES
         INFOPLIST_KEY_CFBundleDisplayName: MacFriend
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.entertainment
-        MARKETING_VERSION: "1.1"
+        MARKETING_VERSION: "1.3.0"
         CURRENT_PROJECT_VERSION: "2"
         CODE_SIGN_STYLE: Manual
         CODE_SIGN_IDENTITY: "-"
