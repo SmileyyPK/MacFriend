@@ -1,148 +1,226 @@
-# MacFriend: pikselowy smoczek Iskra na pulpicie macOS
+<p align="center">
+  <img src="assets/icon.svg" width="128" height="128" alt="Ikona MacFriend">
+</p>
 
-Mały smoczek w stylu pixel art, który mieszka na dole ekranu. Spaceruje sobie wzdłuż
-Docka i co kilka minut opowiada w dymku **ciekawostkę o świecie** („💡 Wiesz, że…”).
-Poza tym ziewa, zasypia, gdy nic nie robisz, mruczy przy głaskaniu i cieszy się po
-podwójnym kliknięciu. Wygląd zmienisz w edytorze. Aplikacja działa tylko w pasku menu
-(ikona płomyka 🔥) i nie ma ikony w Docku. Działa bez internetu.
+<h1 align="center">MacFriend</h1>
 
-## Co potrafi
+<p align="center">
+  <b>Pikselowy smoczek Iskra na pulpicie macOS i Windows.</b><br>
+  Spaceruje po dole ekranu, opowiada ciekawostki o świecie, mruczy przy głaskaniu i zasypia, gdy odpoczywasz.
+</p>
 
-- **Pixel art:** smoczek jest rysowany w niskiej rozdzielczości z twardymi pikselami,
-  ograniczoną paletą kolorów i konturem, a animacje są „klatkowe” jak w starych grach.
-- **Spacery po dole ekranu:** chodzi w lewo i w prawo nad Dockiem, czasem przystanie,
-  usiądzie albo się rozejrzy.
-- **Ciekawostki:** ok. 90 krótkich ciekawostek po polsku o zwierzętach, kosmosie, przyrodzie,
-  nauce, historii i językach. Nie powtarzają się, dopóki nie padną wszystkie.
-- **Interakcje:** przeciąganie, rzucanie, głaskanie, gonienie kursora, sen i budzenie.
-- **Edytor wyglądu:** kolory, rogi, skrzydła, ogon, dodatki, presety, import i eksport.
-- **Pory roku:** zimą szalik i czapka, wiosną kwiatek, latem okulary, jesienią listek.
+<p align="center">
+  <a href="https://github.com/SmileyyPK/MacFriend/releases/latest"><img src="https://img.shields.io/github/v/release/SmileyyPK/MacFriend?label=wydanie&color=ff2a3d" alt="Najnowsze wydanie"></a>
+  <img src="https://img.shields.io/badge/macOS-14%2B-111?logo=apple" alt="macOS 14+">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10 i 11">
+  <img src="https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white" alt="Swift">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Qt-PySide6-41CD52?logo=qt&logoColor=white" alt="PySide6">
+  <img src="https://img.shields.io/badge/internet-niepotrzebny-2ea043" alt="Działa offline">
+  <a href="https://github.com/SmileyyPK/MacFriend/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/MacFriend/actions/workflows/tests.yml/badge.svg" alt="Testy"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-blue" alt="Licencja MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://smileyypk.github.io/"><b>smileyypk.github.io</b></a> · wszystkie moje aplikacje w jednym miejscu
+</p>
+
+<p align="center">
+  <img src="assets/dragons.png" width="660" alt="Cztery smoczki w stylu pixel art: Iskra, Mięta w zimowej czapce, Jagódka z kwiatkiem i Popiołek w okularach">
+</p>
+
+---
+
+Mały smoczek w stylu pixel art, który mieszka na dole ekranu: nad Dockiem na Macu i nad paskiem
+zadań na Windowsie. Spaceruje, co kilka minut opowiada w dymku **ciekawostkę o świecie**
+(„💡 Wiesz, że…”), ziewa, zasypia, gdy nic nie robisz, mruczy przy głaskaniu i cieszy się po
+podwójnym kliknięciu. Wygląd zmienisz w edytorze. Aplikacja ma tylko ikonę w pasku menu
+(macOS) albo w zasobniku obok zegara (Windows) i działa bez internetu.
+
+## Spis treści
+
+- [Co potrafi](#-co-potrafi)
+- [Pobierz](#-pobierz)
+- [Obsługa](#-obsługa)
+- [Wersja na Windows](#-wersja-na-windows)
+- [Rozwiązywanie problemów](#rozwiązywanie-problemów)
+- [Budowanie ze źródeł](#budowanie-ze-źródeł)
+- [Architektura](#architektura)
+- [Prywatność i bezpieczeństwo](#prywatność-i-bezpieczeństwo)
+- [Wymiana smoczkami](#wymiana-smoczkami)
+- [Licencja](#licencja)
+
+## ✨ Co potrafi
+
+| | Funkcja | Opis |
+|---|---|---|
+| 🎨 | **Pixel art** | Smoczek jest rysowany w niskiej rozdzielczości z twardymi pikselami, ograniczoną paletą kolorów i konturem, a animacje są „klatkowe” jak w starych grach. |
+| 🚶 | **Spacery po dole ekranu** | Chodzi w lewo i w prawo nad Dockiem albo paskiem zadań, czasem przystanie, usiądzie albo się rozejrzy. |
+| 💡 | **Ciekawostki** | 92 krótkie ciekawostki po polsku o zwierzętach, kosmosie, przyrodzie, nauce, historii i językach. Nie powtarzają się, dopóki nie padną wszystkie. |
+| 🖐️ | **Interakcje** | Przeciąganie, rzucanie, głaskanie, gonienie kursora, sen i budzenie. |
+| 🪟 | **Siadanie na oknach** | Po włączeniu w Ustawieniach wskakuje na górne krawędzie okien i „jedzie” razem z nimi. |
+| 🖌️ | **Edytor wyglądu** | Kolory, rogi, skrzydła, ogon, dodatki, presety, import i eksport. |
+| ❄️ | **Pory roku** | Zimą szalik i czapka (i płatki śniegu), wiosną kwiatek, latem okulary, jesienią listek. |
+| 🌙 | **Tryb nocny** | Wieczorem częściej ziewa i siada, a raz na wieczór zapyta, czy nie pora spać. |
+| 💻 | **macOS i Windows** | Ten sam smoczek, te same ciekawostki i ten sam edytor. Pliki smoczków działają na obu systemach. |
 
 ## 📥 Pobierz
 
-Gotowe wersje, bez instalowania Pythona ani Xcode, są w [Releases](https://github.com/SmileyyPK/MacFriend/releases/latest) i na stronie [smileyypk.github.io](https://smileyypk.github.io):
+Gotowe wersje, bez instalowania Pythona ani Xcode, są w
+[Releases](https://github.com/SmileyyPK/MacFriend/releases/latest) i na stronie
+[smileyypk.github.io](https://smileyypk.github.io):
 
 | System | Plik |
 |---|---|
-| macOS 14+ (Apple Silicon i Intel) | [MacFriend-macOS.zip](https://github.com/SmileyyPK/MacFriend/releases/latest/download/MacFriend-macOS.zip) |
+| macOS 14 Sonoma lub nowszy (Apple Silicon i Intel) | [MacFriend-macOS.zip](https://github.com/SmileyyPK/MacFriend/releases/latest/download/MacFriend-macOS.zip) |
+| Windows 10 i 11 (64-bit) | [MacFriend-Windows.exe](https://github.com/SmileyyPK/MacFriend/releases/latest/download/MacFriend-Windows.exe) |
 
-Aplikacja nie jest podpisana płatnym certyfikatem Apple, więc przy pierwszym uruchomieniu wybierz **Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to**.
+**macOS:** rozpakuj, przeciągnij `MacFriend.app` do **Aplikacji** i uruchom. Aplikacja nie jest
+podpisana płatnym certyfikatem Apple, więc za pierwszym razem wybierz
+**Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to**.
 
-## Wymagania
+**Windows:** pobierz `MacFriend-Windows.exe` i uruchom. To jeden plik, bez instalatora. Jeśli pojawi się
+niebieskie okno **„System Windows ochronił ten komputer”**, kliknij **Więcej informacji → Uruchom mimo to**.
 
-- Mac z **macOS 14 (Sonoma)** lub nowszym (Apple Silicon albo Intel)
-- **Xcode 15** lub nowszy (darmowy, z App Store). Projekt testowany na Xcode 26.1.
-- Brak zewnętrznych zależności i kont deweloperskich.
+## 🖐️ Obsługa
 
-## Instalacja krok po kroku
+| Czynność | Reakcja smoczka |
+|---|---|
+| Nic nie rób | spaceruje po dole ekranu i co kilka minut opowiada ciekawostkę |
+| Przeciągnij myszką | macha nóżkami, po puszczeniu spada z grawitacją i miękko ląduje |
+| Rzut (przeciągnij i puść w ruchu) | leci, odbija się od krawędzi ekranu |
+| Powolne ruchy kursorem nad smoczkiem | mruczy, lecą serduszka |
+| Podwójne kliknięcie | radosne podskoki z iskierkami i kółkami dymu |
+| Szybkie kręcenie kursorem obok | goni kursor (maks. 10 s, potem się „męczy” i siada) |
+| Kliknięcie śpiącego | budzi się i ziewa |
+| Brak aktywności przez X minut | zasypia („z z z”), budzi się, gdy wrócisz |
 
-### 1. Zainstaluj Xcode
+**Menu** (ikona płomyka 🔥 w pasku menu na Macu albo w zasobniku na Windowsie): **Pokaż/Ukryj smoczka**,
+**Schowaj na 1 godzinę**, **Przywołaj tutaj** (smoczek zjawia się przy kursorze),
+**Powiedz ciekawostkę 💡**, **Edytor wyglądu…**, **Ustawienia…**, **Zakończ**.
 
-1. Otwórz **App Store**, wyszukaj **Xcode** i kliknij **Pobierz** (to kilka GB, chwilę potrwa).
-2. Uruchom Xcode raz, zaakceptuj licencję i poczekaj, aż doinstaluje komponenty.
-3. W Terminalu upewnij się, że narzędzia wskazują na Xcode:
+Siadanie na oknach jest domyślnie wyłączone, żeby smoczek trzymał się dołu ekranu.
+Włączysz je w Ustawieniach → **Zachowanie**.
 
-   ```bash
-   sudo xcode-select -s /Applications/Xcode.app
-   ```
+## 🪟 Wersja na Windows
 
-### 2. Pobierz projekt
+Ta sama aplikacja, napisana w Pythonie z Qt (folder [`windows/`](windows)). Rysunek smoczka to
+**dokładnie te same kształty i liczby** co w Swifcie, przepisane na `QPainterPath`, a pixel art
+powstaje tym samym algorytmem. Dlatego smoczek wygląda identycznie na obu systemach.
+
+| | macOS | Windows |
+|---|---|---|
+| Gdzie chodzi | nad Dockiem | nad paskiem zadań |
+| Ikona z menu | pasek menu | zasobnik obok zegara (dwuklik = **Przywołaj tutaj**) |
+| Siadanie na oknach | `CGWindowList` | `EnumWindows` + ramki z DWM |
+| Bezczynność | `CGEventSource` | `GetLastInputInfo` |
+| „Ogranicz ruch” | Ustawienia systemowe → Dostępność | Ułatwienia dostępu → Efekty wizualne → **Efekty animacji** |
+| Autostart | Elementy logowania | klucz `Run` w rejestrze użytkownika |
+| Dane | `UserDefaults` i `~/Library/Application Support/Iskra` | `%APPDATA%\MacFriend` |
+
+Na obu systemach smoczek nie potrzebuje żadnych uprawnień, a kliknięcia poza jego sylwetką trafiają
+do programów pod spodem. Można uruchomić tylko jedną kopię programu naraz.
+
+## Rozwiązywanie problemów
+
+- **Nie widać smoczka:** sprawdź menu płomyka → **Pokaż smoczka** albo **Przywołaj tutaj**.
+- **Za dużo albo za mało ciekawostek:** Ustawienia → **Dymki** → Częstotliwość
+  (Rzadko / Czasami / Często) albo przełącznik **Opowiadaj ciekawostki o świecie**.
+  Ciekawostkę na życzenie wywołasz z menu: **Powiedz ciekawostkę 💡**.
+- **Windows: nie widać ikony w zasobniku:** kliknij strzałkę **^** obok zegara. Ikonę możesz przeciągnąć
+  na pasek, żeby była zawsze widoczna.
+- **Windows: smoczek nie goni kursora:** w Windowsie są wyłączone **Efekty animacji** (Ułatwienia dostępu →
+  Efekty wizualne). Wtedy smoczek ma mniej animacji, tak samo jak przy „Ogranicz ruch” na Macu.
+- **macOS: „resource fork, Finder information, or similar detritus not allowed”** przy budowaniu:
+  folder projektu leży w iCloud Drive (Biurko lub Dokumenty), a `-derivedDataPath` wskazuje do środka
+  projektu. Użyj domyślnego DerivedData albo `./scripts/install.sh`, który buduje w folderze tymczasowym.
+- **macOS: „xcodebuild: error: tool 'xcodebuild' requires Xcode”:** wykonaj
+  `sudo xcode-select -s /Applications/Xcode.app`.
+- **macOS: aplikacja przekazana komuś jako plik .app się nie otwiera:** jest podpisana lokalnie (ad hoc).
+  Najprościej, żeby ta osoba pobrała ją z Releases albo zbudowała sama.
+
+## Budowanie ze źródeł
+
+### macOS
+
+**Wymagania:** macOS 14 (Sonoma) lub nowszy, **Xcode 15** lub nowszy (projekt testowany na Xcode 26.1).
+Bez zewnętrznych zależności i kont deweloperskich.
 
 ```bash
 git clone https://github.com/SmileyyPK/MacFriend.git
 cd MacFriend
-```
-
-Bez gita: na stronie repozytorium kliknij **Code → Download ZIP**, rozpakuj archiwum
-i w Terminalu przejdź do rozpakowanego folderu (`cd ~/Downloads/MacFriend-main`).
-
-### 3. Zbuduj i zainstaluj
-
-**Opcja A: jedno polecenie (zalecane)**
-
-```bash
 ./scripts/install.sh
 ```
 
-Skrypt zbuduje wersję Release, skopiuje `MacFriend.app` do folderu **Aplikacje**
-(albo do `~/Applications`, jeśli brak uprawnień) i ją uruchomi.
+Skrypt zbuduje wersję Release, skopiuje `MacFriend.app` do folderu **Aplikacje** (albo do
+`~/Applications`, jeśli brak uprawnień) i ją uruchomi.
 
-**Opcja B: w Xcode**
+**W Xcode:** otwórz `MacFriend.xcodeproj`, wybierz schemat **MacFriend** i naciśnij **⌘R**.
 
-1. Otwórz `MacFriend.xcodeproj` (dwuklik).
-2. U góry wybierz schemat **MacFriend** i naciśnij **⌘R** (Run).
-3. Smoczek pojawi się na dole ekranu, a w pasku menu zobaczysz ikonę płomyka.
-
-**Opcja C: ręcznie z terminala**
+**Z terminala:**
 
 ```bash
 xcodebuild -project MacFriend.xcodeproj -scheme MacFriend -configuration Release build
 open ~/Library/Developer/Xcode/DerivedData/MacFriend-*/Build/Products/Release/MacFriend.app
 ```
 
-### 4. (Opcjonalnie) Uruchamianie przy logowaniu
+Plik `MacFriend.xcodeproj` powstał z `project.yml` narzędziem
+[XcodeGen](https://github.com/yonaskolb/XcodeGen). Po dodaniu nowych plików: `xcodegen generate`.
 
-Menu płomyka → **Ustawienia…** → **Uruchamiaj przy logowaniu**.
+### Windows
+
+**Wymagania:** Python 3.12.
+
+```powershell
+cd windows
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements-dev.txt
+python -m macfriend          # uruchomienie
+python -m pytest             # testy
+pip install pyinstaller
+python packaging\build.py    # dist\upload\MacFriend-Windows.exe
+```
+
+Testy (53) sprawdzają: geometrię smoczka zgodną ze Swiftem, rysowanie każdej kombinacji różków, ogona
+i dodatków, pixel art (tylko pełne albo przezroczyste piksele, ograniczone kolory, kontur), wczytywanie
+plików smoczków z Maca, fizykę (odbicie, lądowanie na podłodze i oknach, skok po paraboli), zasłonięte
+fragmenty okien, ustawienia, tryb nocny i pory roku, maszynę stanów (głaskanie, sen, radość, gonienie
+kursora) oraz edytor i Ustawienia. Budowanie `.exe` kończy się testem spakowanego programu: rysuje
+smoczka i sprawdza czcionki.
+
+### Wydawanie nowej wersji
+
+Workflow [`release.yml`](.github/workflows/release.yml) buduje uniwersalną aplikację na Maca
+(Apple Silicon + Intel) oraz `.exe` na Windowsa i publikuje `MacFriend-macOS.zip`
+i `MacFriend-Windows.exe` w Releases:
+
+```bash
+git tag v1.2.1
+git push --tags
+```
+
+Uruchomienie ręczne (**Actions → release → Run workflow**) tylko buduje, bez publikowania.
 
 ### Odinstalowanie
 
-1. Menu płomyka → **Zakończ**.
-2. Usuń `MacFriend.app` z folderu Aplikacje.
-3. Ustawienia i wygląd smoczka usuniesz poleceniami:
+**macOS:** menu płomyka → **Zakończ**, usuń `MacFriend.app` z Aplikacji, a ustawienia i wygląd smoczka
+usuniesz poleceniami:
 
-   ```bash
-   defaults delete pl.macfriend.Iskra
-   rm -rf ~/Library/Application\ Support/Iskra
-   ```
+```bash
+defaults delete pl.macfriend.Iskra
+rm -rf ~/Library/Application\ Support/Iskra
+```
 
-## Rozwiązywanie problemów
-
-- **„resource fork, Finder information, or similar detritus not allowed”** przy budowaniu:
-  folder projektu leży w iCloud Drive (Biurko lub Dokumenty), a `-derivedDataPath`
-  wskazuje do środka projektu. Użyj domyślnego DerivedData albo `./scripts/install.sh`,
-  który buduje w folderze tymczasowym.
-- **„xcodebuild: error: tool 'xcodebuild' requires Xcode”**: wykonaj krok
-  `sudo xcode-select -s /Applications/Xcode.app`.
-- **Nie widać smoczka:** sprawdź menu płomyka → **Pokaż smoczka** albo **Przywołaj tutaj**.
-- **Za dużo albo za mało ciekawostek:** Ustawienia → **Dymki** → Częstotliwość
-  (Rzadko / Czasami / Często) albo przełącznik **Opowiadaj ciekawostki o świecie**.
-  Ciekawostkę na życzenie wywołasz z menu: **Powiedz ciekawostkę 💡**.
-- **Aplikacja przekazana komuś jako plik .app się nie otwiera:** jest podpisana lokalnie
-  (ad hoc). Najprościej, żeby ta osoba zbudowała ją sama według instrukcji powyżej.
-  Możesz też ustawić własny zespół w Xcode: *Signing & Capabilities*.
-
-## Obsługa
-
-| Czynność | Reakcja smoczka |
-|---|---|
-| Nic nie rób | spaceruje po dole ekranu i co kilka minut opowiada ciekawostkę |
-| Przeciągnij myszką | macha nóżkami (`held`), po puszczeniu spada z grawitacją i miękko ląduje |
-| Rzut (przeciągnij i puść w ruchu) | leci, odbija się od krawędzi ekranu |
-| Powolne ruchy kursorem nad smoczkiem | mruczy, lecą serduszka (`petted`) |
-| Podwójne kliknięcie | radosne podskoki z iskierkami i kółkami dymu (`celebrating`) |
-| Szybkie kręcenie kursorem obok | goni kursor (maks. 10 s, potem się „męczy” i siada) |
-| Kliknięcie śpiącego | budzi się i ziewa |
-| Brak aktywności przez X minut | zasypia („z z z”), budzi się, gdy wrócisz |
-
-Menu w pasku menu: **Pokaż/Ukryj smoczka**, **Schowaj na 1 godzinę**, **Przywołaj tutaj**
-(smoczek zjawia się przy kursorze), **Powiedz ciekawostkę 💡**, **Edytor wyglądu…**,
-**Ustawienia…**, **Zakończ**.
-
-Siadanie na oknach jest domyślnie wyłączone, żeby smoczek trzymał się dołu ekranu.
-Włączysz je w Ustawieniach → **Zachowanie**.
-
-### Regenerowanie projektu (dla programistów)
-
-Plik `MacFriend.xcodeproj` jest w repozytorium. Powstał z `project.yml` narzędziem
-[XcodeGen](https://github.com/yonaskolb/XcodeGen). Po dodaniu nowych plików odtworzysz go
-poleceniem `xcodegen generate`.
+**Windows:** w Ustawieniach wyłącz autostart, potem ikona w zasobniku → **Zakończ**, usuń
+`MacFriend-Windows.exe` i folder `%APPDATA%\MacFriend` (wpisz to w pasku adresu Eksploratora).
 
 ## Architektura
 
 ```
-Iskra/
-├── IskraApp.swift              // @main, MenuBarExtra, okna Edytora i Ustawień
-├── AppModel.swift              // wspólny stan: ustawienia, wygląd, mózg, okno
+Iskra/                              // wersja na Maca (Swift)
+├── IskraApp.swift                  // @main, MenuBarExtra, okna Edytora i Ustawień
+├── AppModel.swift                  // wspólny stan: ustawienia, wygląd, mózg, okno
 ├── Pet/
 │   ├── PetWindowController.swift   // NSPanel, pętla ruchu, mysz, hit-testing, siadanie na oknach
 │   ├── PetBrain.swift              // maszyna stanów, decyzje z wagami, timery, dymki
@@ -161,79 +239,80 @@ Iskra/
 ├── Editor/EditorView.swift
 ├── Settings/SettingsStore.swift, SettingsView.swift
 └── Support/IdleMonitor.swift, Season.swift, Persistence.swift
+
+windows/                            // wersja na Windows (Python + PySide6)
+├── macfriend/
+│   ├── app.py                      // start, ikona w zasobniku, menu, ukrywanie i przywoływanie
+│   ├── pet.py                      // przezroczyste okno, pętla ruchu, mysz, siadanie na oknach
+│   ├── brain.py                    // ta sama maszyna stanów, wagi i dymki co PetBrain.swift
+│   ├── physics.py                  // grawitacja, podłoga, ściany, lądowanie na oknach
+│   ├── drawing.py                  // wszystkie części smoczka (QPainterPath) i gładki rysunek
+│   ├── pixel.py                    // pixel art (numpy) i smoczek z warstw z animacjami „klatkowymi”
+│   ├── effects.py                  // iskierki, dym, serduszka, śnieg, pikselowy dymek
+│   ├── appearance.py               // model wyglądu zgodny z JSON-em z Maca, presety, losowanie
+│   ├── store.py                    // ustawienia, wygląd i presety w %APPDATA%\MacFriend
+│   ├── system.py                   // WinAPI: okna, bezczynność, efekty animacji, kliknięcia, autostart
+│   ├── editor.py, settings_window.py, theme.py
+│   └── funfacts.py                 // te same 92 ciekawostki
+├── tests/                          // pytest
+└── packaging/                      // PyInstaller → MacFriend-Windows.exe
 ```
 
-**Rysunek.** Każda część smoczka to funkcja budująca `Path` w przestrzeni projektowej
-100×100 (`DragonPaths`) i funkcja malująca ją w `GraphicsContext` (`DragonPainter`). Nie ma
-żadnych plików graficznych. Ten sam kod rysuje smoczka w dwóch miejscach:
+**Rysunek.** Każda część smoczka to ścieżka w przestrzeni projektowej 100×100. Nie ma żadnych plików
+graficznych. Ten sam kod rysuje smoczka w edytorze (gładko, z płynnymi animacjami) i na pulpicie
+(każda część osobno, w małej rozdzielczości, jako pixel art).
 
-- **`DragonView`** (edytor): wszystkie części w jednym `Canvas`, animacje z `TimelineView`.
-  Edytor jest na pierwszym planie, więc liczy się płynność.
-- **`DragonPuppet`** (pulpit): każda część jest raz rysowana do małego obrazka
-  (`ImageRenderer` na tym samym `Canvas`, ok. 52 piksele na szerokość) i ustawiana jako
-  warstwa Core Animation. Oddech, machanie skrzydełkami, migotanie płomyka, machanie
-  nóżkami, „z z z”, podskok i przysiad to animacje CA wykonywane przez serwer okien.
-  Obrazki są przerysowywane tylko po zmianie wyglądu lub nastroju.
+**Pixel art.** Każda część jest rysowana w płótnie o szerokości 52 pikseli i „czyszczona”: piksel jest albo
+pełny, albo przezroczysty (próg alfy), kolory są ograniczone do 8 poziomów na kanał, a wokół kształtu
+powstaje kontur z przyciemnionego koloru sąsiada. Po powiększeniu bez wygładzania piksele są ostre.
+Animacje to dwie klatki na zmianę, a krok i przesunięcia nóżek są zaokrąglane do całych pikseli.
 
-**Pixel art.** `PixelArt.pixelate` „czyści” mały obrazek każdej części: piksel jest albo
-pełny, albo przezroczysty (próg alfy), kolory są ograniczone do 8 poziomów na kanał,
-a wokół kształtu powstaje kontur z przyciemnionego koloru sąsiada. Warstwy mają
-`magnificationFilter = .nearest`, więc po powiększeniu piksele są ostre. Animacje to
-dwie klatki na zmianę (`CAKeyframeAnimation` z `calculationMode = .discrete`), a krok
-i przesunięcia nóżek są zaokrąglane do całych pikseli.
+**Ciekawostki.** Lista jest losowana „z worka” (bez powtórek). Pętla dymków co kilka minut wybiera
+ciekawostkę (ok. 75%) albo zwykłe zdanie. Czas wyświetlania zależy od długości tekstu (6–14 s).
 
-**Ciekawostki.** `FunFacts` trzyma listę ciekawostek i losuje je „z worka” (bez powtórek).
-Pętla dymków w `PetBrain` co kilka minut wybiera ciekawostkę (ok. 75%) albo zwykłe zdanie.
-Czas wyświetlania zależy od długości tekstu (6–14 s).
+**Okno.** Przezroczyste okno bez ramki, zawsze na wierzchu, tylko trochę większe od smoczka.
+Kliknięcia w przezroczyste miejsca przechodzą do programu pod spodem, dopóki kursor nie znajdzie się
+nad sylwetką smoczka (elipsa głowy i tułowia). Na Macu to `ignoresMouseEvents`, na Windowsie
+styl okna `WS_EX_TRANSPARENT`.
 
-**Okno.** Przezroczysty `NSPanel` (`.borderless` + `.nonactivatingPanel`, `level = .floating`,
-`collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]`) jest tylko trochę większy
-od smoczka. Kliknięcia w przezroczyste miejsca przechodzą do aplikacji pod spodem:
-`ignoresMouseEvents` jest włączane, dopóki kursor nie znajdzie się nad sylwetką smoczka
-(elipsa głowy i tułowia). Do śledzenia kursora wystarcza globalny monitor `mouseMoved`,
-który nie wymaga uprawnień.
+**Ruch.** Pozycja smoczka to punkt między stopami. Pętla 60 kl./s działa **tylko** podczas chodzenia,
+gonienia, skoku i spadania. Podłoga to dolna krawędź obszaru roboczego ekranu (nad Dockiem albo paskiem
+zadań). Smoczek przenosi się na monitor, na którym jest kursor.
 
-**Ruch.** Pozycja smoczka to punkt między stopami w globalnych współrzędnych AppKit.
-Ruch polega na przesuwaniu okna. Pętla 60 kl./s (`Timer`) działa **tylko** podczas
-chodzenia, gonienia, skoku i spadania. Podłoga to dolna krawędź `visibleFrame` (nad Dockiem).
-Smoczek przenosi się na monitor, na którym jest kursor.
+**Siadanie na oknach.** Aplikacja czyta wyłącznie prostokąty zwykłych okien (na Windowsie: widocznych,
+niezminimalizowanych i nie z innego pulpitu wirtualnego) i odejmuje fragmenty krawędzi zasłonięte przez
+okna wyżej w stosie. Nigdy nie czyta tytułów ani zawartości okien. Siedząc na oknie, smoczek co sekundę
+sprawdza, czy okno nadal tam jest. Gdy okno się rusza, sprawdza częściej i „jedzie” razem z nim.
+Gdy okno zniknie albo zostanie zasłonięte, smoczek spada.
 
-**Siadanie na oknach.** `CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID)`,
-tylko okna z `kCGWindowLayer == 0`. Do geometrii używane jest wyłącznie `kCGWindowBounds`.
-Do filtrowania czytane są też numer okna (żeby śledzić to samo okno) i przezroczystość
-(pominięcie niewidocznych okien). Aplikacja nigdy nie czyta tytułów ani zawartości okien.
-Przeliczanie współrzędnych: CG ma początek w lewym **górnym** rogu ekranu głównego,
-AppKit w lewym **dolnym**. Oba układy są globalne dla wszystkich monitorów i mają wspólną
-oś X, więc `yAppKit = wysokośćEkranuGłównego − (yCG + wysokość)`, gdzie ekran główny to
-ten z ramką zaczynającą się w (0, 0). Siedząc na oknie, smoczek co sekundę sprawdza, czy
-okno nadal tam jest. Gdy okno się rusza, sprawdza częściej i „jedzie” razem z nim. Gdy okno
-zniknie albo zostanie zasłonięte, smoczek spada.
-
-**Zachowanie.** `PetBrain` to maszyna stanów: `idle`, `walking`, `sitting`, `sittingOnWindow`,
-`chasingCursor`, `sleepy`, `sleeping`, `held`, `falling`, `celebrating`, `petted`. Przejścia
-są losowane z wagami (w dzień z `idle`: 65% chodzenie, 15% siadanie, 8% skok na okno (gdy włączony),
-5% ziewnięcie, 7% rozglądanie się; wieczorem więcej siadania i ziewania). Timery to
-zadania „śpiące” (`Task.sleep`). Bezczynność użytkownika jest sprawdzana co 5 s przez
-`CGEventSource.secondsSinceLastEventType(.combinedSessionState, …)`.
-
-**Trwałość.** Wygląd (`appearance.json`) i własne presety (`presets.json`) leżą w
-`~/Library/Application Support/Iskra/`. Ustawienia są w `UserDefaults`. Wszystko przetrwa
-restart aplikacji.
+**Zachowanie.** Maszyna stanów: `idle`, `walking`, `sitting`, `sittingOnWindow`, `chasingCursor`,
+`sleepy`, `sleeping`, `held`, `falling`, `celebrating`, `petted`. Przejścia są losowane z wagami
+(w dzień z `idle`: 65% chodzenie, 15% siadanie, 8% skok na okno (gdy włączony), 5% ziewnięcie,
+7% rozglądanie się; wieczorem więcej siadania i ziewania). Bezczynność użytkownika jest sprawdzana co 5 s.
 
 ## Prywatność i bezpieczeństwo
 
 - Zero połączeń sieciowych.
-- Nie wymaga uprawnień **Dostępności** ani **Nagrywania ekranu**.
+- Nie wymaga uprawnień **Dostępności** ani **Nagrywania ekranu** (macOS) ani uprawnień administratora (Windows).
 - Nie odczytuje tytułów ani zawartości okien innych aplikacji, tylko ich prostokąty.
-- Szanuje systemowe **„Ogranicz ruch”**: wyłącza animacje ciągłe (zostaje mruganie),
+- Szanuje systemowe ograniczenie animacji: wyłącza animacje ciągłe (zostaje mruganie),
   rzadziej chodzi i nie goni kursora.
 
 ## Wymiana smoczkami
 
-W edytorze: **Eksportuj do pliku…** zapisuje smoczka jako `.json`, a **Importuj z pliku…**
-wczytuje go i dodaje do presetów. Importowane wartości są przycinane do bezpiecznych
-zakresów, a brakujące pola dostają wartości domyślne.
+W edytorze: **Eksportuj do pliku…** zapisuje smoczka jako `.json`, a **Importuj z pliku…** wczytuje go
+i dodaje do presetów. Plik ma ten sam format na Macu i na Windowsie, więc smoczka zrobionego na jednym
+systemie wczytasz na drugim. Importowane wartości są przycinane do bezpiecznych zakresów, a brakujące
+pola dostają wartości domyślne.
 
 ## Licencja
 
-MIT – możesz używać, zmieniać i rozpowszechniać ten kod, jeśli zostawisz informację o autorze. Pełna treść jest w pliku [LICENSE](LICENSE).
+[MIT](LICENSE): możesz używać, zmieniać i rozpowszechniać ten kod, jeśli zostawisz informację o autorze.
+
+Czcionki [Space Grotesk](https://github.com/floriankarsten/space-grotesk) i
+[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) są na licencji SIL Open Font License
+(pliki licencji w `Iskra/Resources/Fonts` i `windows/macfriend/assets/fonts`).
+
+---
+
+<p align="center">Zrobione przez <a href="https://smileyypk.github.io">Smileyy</a> · więcej aplikacji na <a href="https://smileyypk.github.io">smileyypk.github.io</a></p>

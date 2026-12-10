@@ -28,7 +28,7 @@ EXCLUDES = ["PySide6.QtNetwork", "PySide6.QtQml", "PySide6.QtQuick", "PySide6.Qt
 
 def version() -> str:
     ref = os.environ.get("GITHUB_REF_NAME", "")
-    return ref[1:] if ref.startswith("v") else "1.1.0"
+    return ref[1:] if ref.startswith("v") else "1.2.0"
 
 
 def run(cmd, **kwargs) -> None:
