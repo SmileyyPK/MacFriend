@@ -1,21 +1,22 @@
 import SwiftUI
 
 /// Pikselowy dymek z ogonkiem-schodkami skierowanym w dół (do głowy smoczka).
+/// Ciemny jak strona smileyy.: czarne wnętrze, jasny tekst, czerwona ramka — czytelny na każdej tapecie.
 struct SpeechBubbleView: View {
     let text: String
 
     var body: some View {
         Text(text)
-            .font(.system(size: 12, weight: .bold, design: .monospaced))
-            .foregroundStyle(.black)
+            .font(Theme.sans(12.5, .medium))
+            .foregroundStyle(Theme.text)
             .multilineTextAlignment(.center)
-            .lineSpacing(1)
-            .padding(.horizontal, 10)
-            .padding(.top, 7)
-            .padding(.bottom, 7 + BubbleShape.tailHeight)
-            .background(BubbleShape().fill(Color(red: 1, green: 0.99, blue: 0.93)))
-            .overlay(BubbleShape().stroke(.black, style: StrokeStyle(lineWidth: 2, lineCap: .square, lineJoin: .miter)))
-            .background(BubbleShape().fill(.black.opacity(0.25)).offset(x: 3, y: 3))
+            .lineSpacing(1.5)
+            .padding(.horizontal, 12)
+            .padding(.top, 8)
+            .padding(.bottom, 8 + BubbleShape.tailHeight)
+            .background(BubbleShape().fill(Theme.panel))
+            .overlay(BubbleShape().stroke(Theme.red, style: StrokeStyle(lineWidth: 2, lineCap: .square, lineJoin: .miter)))
+            .background(BubbleShape().fill(.black.opacity(0.35)).offset(x: 3, y: 3))
             .accessibilityLabel(text)
     }
 }

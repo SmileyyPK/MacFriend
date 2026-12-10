@@ -6,6 +6,11 @@ import SwiftUI
 struct IskraApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
+    init() {
+        // Czcionki strony (Space Grotesk, JetBrains Mono) — przed pierwszym oknem i dymkiem.
+        Theme.registerFonts()
+    }
+
     var body: some Scene {
         MenuBarExtra {
             MenuContent(model: AppModel.shared)
