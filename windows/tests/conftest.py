@@ -1,0 +1,26 @@
+import os
+import sys
+
+import pytest
+
+if sys.platform != "darwin":
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")  # CI na Windowsie: okna bez ekranu
+
+
+@pytest.fixture(scope="session")
+def qapp():
+    from PySide6.QtWidgets import QApplication
+
+    from macfriend import theme
+    app = QApplication.instance() or QApplication([])
+    theme.apply(app)
+    return app
+
+
+def pump(qapp, seconds: float = 0.05):
+    """Przepuszcza zdarzenia Qt (timery) przez podany czas."""
+    import time
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        qapp.processEvents()
+        time.sleep(0.005)
