@@ -8,10 +8,14 @@ if os.environ.get("SMOKE_TEST"):  # CI: czy spakowany program ma wszystkie modu≈
     from PySide6.QtGui import QImage
     from PySide6.QtWidgets import QApplication
 
-    from macfriend import __version__, theme
+    import certifi
+
+    from macfriend import __version__, theme, updates  # noqa: F401
     from macfriend.appearance import ISKRA, SeasonalExtras
     from macfriend.pixel import full_dragon
 
+    if not os.path.exists(certifi.where()):
+        sys.exit("Brak certyfikat√≥w certifi (sprawdzanie aktualizacji)")
     app = QApplication([])
     theme.apply(app)
     image = full_dragon(ISKRA, SeasonalExtras(winter_outfit=True)).convertToFormat(QImage.Format_ARGB32)

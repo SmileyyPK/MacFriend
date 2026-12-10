@@ -8,14 +8,21 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from PySide6.QtCore import QTimer
-from PySide6.QtGui import QAction, QGuiApplication
+from PySide6.QtCore import QObject, QTimer, QUrl, Signal
+from PySide6.QtGui import QAction, QDesktopServices, QGuiApplication
 from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
-from . import system, theme
+from . import APP_NAME, REPO, __version__, system, theme, updates
 from .brain import PetBrain
 from .pet import PetController
 from .store import AppearanceStore, Settings
+
+
+UPDATE_EVERY_MS = 24 * 60 * 60 * 1000  # smoczek mieszka na pulpicie całymi dniami — sprawdzamy raz na dobę
+
+
+class _UpdateSignal(QObject):
+    checked = Signal(object, object, bool)  # Release | None, błąd | None, ręcznie? (z wątku w tle)
 
 
 class MacFriendApp:
@@ -35,6 +42,13 @@ class MacFriendApp:
         self.settings_window = None
         self.tray: Optional[QSystemTrayIcon] = None
         self._size = self._dragon_size()
+        self.update_release: Optional[updates.Release] = None
+        self._update_announced = ""
+        self._update_signal = _UpdateSignal()
+        self._update_signal.checked.connect(self._update_checked)
+        self._update_timer = QTimer()
+        self._update_timer.setInterval(UPDATE_EVERY_MS)
+        self._update_timer.timeout.connect(self.check_updates)
 
         self.settings.on_change(self._inputs_changed)
         self.appearance.on_change(self._inputs_changed)
@@ -47,6 +61,9 @@ class MacFriendApp:
         self.pet.update_size(self._size)
         self.pet.show()
         self.brain.start()
+        if updates.auto_check_allowed():
+            QTimer.singleShot(8000, self.check_updates)
+            self._update_timer.start()
 
     def _dragon_size(self) -> float:
         """Rozmiar = 100 px × rozmiar z ustawień × rozmiar całości z edytora."""
@@ -76,10 +93,12 @@ class MacFriendApp:
         menu.addSeparator()
         menu.addAction("Edytor wyglądu…", self.show_editor)
         menu.addAction("Ustawienia…", self.show_settings)
+        self.menu_update = menu.addAction("", self.update_clicked)
         menu.addSeparator()
         menu.addAction("Zakończ", self.quit)
         self.tray.setContextMenu(menu)
         self.tray.activated.connect(self._tray_clicked)
+        self.tray.messageClicked.connect(self.update_clicked)
         self._menu = menu
         self._update_menu()
         self.tray.show()
@@ -101,6 +120,36 @@ class MacFriendApp:
             self.menu_hide_hour.setText("Schowaj na 1 godzinę")
             self.menu_hide_hour.setEnabled(True)
         self.menu_fact.setEnabled(self.is_visible)
+        self.menu_update.setText(f"Pobierz nową wersję {self.update_release.version}…" if self.update_release
+                                 else f"Sprawdź aktualizacje (v{__version__})…")
+
+    # ---------- aktualizacje ----------
+
+    def check_updates(self, manual: bool = False) -> None:
+        updates.check_in_background(REPO, APP_NAME, __version__,
+                                    lambda found, error: self._update_signal.checked.emit(found, error, manual))
+
+    def update_clicked(self) -> None:
+        if self.update_release:
+            QDesktopServices.openUrl(QUrl(self.update_release.download_url))
+        else:
+            self.check_updates(manual=True)
+
+    def _notify(self, title: str, text: str) -> None:
+        if self.tray is not None and QSystemTrayIcon.supportsMessages():
+            self.tray.showMessage(title, text, QSystemTrayIcon.Information, 8000)
+
+    def _update_checked(self, found: Optional[updates.Release], error: Optional[str], manual: bool) -> None:
+        if found:
+            self.update_release = found
+            self._update_menu()
+            if manual or found.version != self._update_announced:
+                self._update_announced = found.version
+                if self.is_visible:
+                    self.brain.say(f"🔥 Jest nowa wersja {found.version}!\nPobierz ją z menu w zasobniku.", duration=8)
+                self._notify(f"Nowa wersja MacFriend {found.version}", "Kliknij, żeby pobrać.")
+        elif manual:
+            self._notify("MacFriend", error or f"Masz najnowszą wersję ({__version__}).")
 
     # ---------- akcje z menu ----------
 

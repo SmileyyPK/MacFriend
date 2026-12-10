@@ -79,3 +79,14 @@ def test_settings_window(app):
     assert app.pet.size == pytest.approx(150)
     window._reset()
     assert app.settings.bubblesEnabled and app.pet.size == pytest.approx(100)
+
+
+def test_new_version_is_announced_by_dragon(app, qapp, monkeypatch):
+    from macfriend import updates
+
+    found = updates.Release("9.0.0", "https://p", "https://d")
+    monkeypatch.setattr(updates, "check_in_background",
+                        lambda repo, name, current, on_result, **kw: on_result(found, None))
+    app.check_updates()
+    assert wait_until(qapp, lambda: app.update_release is found)
+    assert "9.0.0" in (app.brain.bubble or "")
