@@ -44,7 +44,7 @@ Mały smoczek w stylu pixel art, który mieszka na dole ekranu: nad Dockiem na M
 zadań na Windowsie. Spaceruje, co kilka minut opowiada w dymku **ciekawostkę o świecie**
 („💡 Wiesz, że…”), ziewa, zasypia, gdy nic nie robisz, mruczy przy głaskaniu i cieszy się po
 podwójnym kliknięciu. Wygląd zmienisz w edytorze. Aplikacja ma tylko ikonę w pasku menu
-(macOS) albo w zasobniku obok zegara (Windows) i działa bez internetu.
+(macOS) albo w zasobniku obok zegara (Windows) i działa bez internetu. O nowej wersji powie sam smoczek.
 
 ## Spis treści
 
@@ -72,6 +72,7 @@ podwójnym kliknięciu. Wygląd zmienisz w edytorze. Aplikacja ma tylko ikonę w
 | 🖌️ | **Edytor wyglądu** | Kolory, rogi, skrzydła, ogon, dodatki, presety, import i eksport. |
 | ❄️ | **Pory roku** | Zimą szalik i czapka (i płatki śniegu), wiosną kwiatek, latem okulary, jesienią listek. |
 | 🌙 | **Tryb nocny** | Wieczorem częściej ziewa i siada, a raz na wieczór zapyta, czy nie pora spać. |
+| 🔔 | **Powiadomienie o aktualizacji** | Przy starcie i raz na dobę sprawdza na GitHubie, czy jest nowa wersja. Gdy jest, smoczek mówi o tym w dymku, a w menu pojawia się **Pobierz nową wersję**. |
 | 💻 | **macOS i Windows** | Ten sam smoczek, te same ciekawostki i ten sam edytor. Pliki smoczków działają na obu systemach. |
 
 ## 📥 Pobierz
@@ -107,7 +108,8 @@ niebieskie okno **„System Windows ochronił ten komputer”**, kliknij **Więc
 
 **Menu** (ikona płomyka 🔥 w pasku menu na Macu albo w zasobniku na Windowsie): **Pokaż/Ukryj smoczka**,
 **Schowaj na 1 godzinę**, **Przywołaj tutaj** (smoczek zjawia się przy kursorze),
-**Powiedz ciekawostkę 💡**, **Edytor wyglądu…**, **Ustawienia…**, **Zakończ**.
+**Powiedz ciekawostkę 💡**, **Edytor wyglądu…**, **Ustawienia…**, **Sprawdź aktualizacje…** (albo
+**Pobierz nową wersję**, gdy jest), **Zakończ**.
 
 Siadanie na oknach jest domyślnie wyłączone, żeby smoczek trzymał się dołu ekranu.
 Włączysz je w Ustawieniach → **Zachowanie**.
@@ -248,7 +250,7 @@ Iskra/                              // wersja na Maca (Swift)
 │   └── Effects/                    // iskierki, dym, serduszka, śnieg, dymek, „z z z”
 ├── Editor/EditorView.swift
 ├── Settings/SettingsStore.swift, SettingsView.swift
-└── Support/IdleMonitor.swift, Season.swift, Persistence.swift
+└── Support/IdleMonitor.swift, Season.swift, Persistence.swift, UpdateChecker.swift (aktualizacje z GitHuba)
 
 windows/                            // wersja na Windows (Python + PySide6)
 ├── macfriend/
@@ -263,6 +265,7 @@ windows/                            // wersja na Windows (Python + PySide6)
 │   ├── store.py                    // ustawienia, wygląd i presety w %APPDATA%\MacFriend
 │   ├── system.py                   // WinAPI: okna, bezczynność, efekty animacji, kliknięcia, autostart
 │   ├── editor.py, settings_window.py, theme.py
+│   ├── updates.py                  // sprawdzanie aktualizacji (GitHub Releases)
 │   └── funfacts.py                 // te same 92 ciekawostki
 ├── tests/                          // pytest
 └── packaging/                      // PyInstaller → MacFriend-Windows.exe
@@ -302,7 +305,9 @@ Gdy okno zniknie albo zostanie zasłonięte, smoczek spada.
 
 ## Prywatność i bezpieczeństwo
 
-- Zero połączeń sieciowych.
+- Jedyne połączenie to sprawdzenie aktualizacji: jedno zapytanie do `api.github.com` o najnowsze wydanie,
+  bez żadnych Twoich danych. Bez internetu smoczek działa normalnie. Automatyczne sprawdzanie wyłączysz
+  zmienną środowiskową `SMILEYY_NO_UPDATE_CHECK=1`.
 - Nie wymaga uprawnień **Dostępności** ani **Nagrywania ekranu** (macOS) ani uprawnień administratora (Windows).
 - Nie odczytuje tytułów ani zawartości okien innych aplikacji, tylko ich prostokąty.
 - Szanuje systemowe ograniczenie animacji: wyłącza animacje ciągłe (zostaje mruganie),
