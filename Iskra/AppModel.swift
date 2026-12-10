@@ -60,12 +60,12 @@ final class AppModel {
             } else if let release, release.version != announcedUpdate {
                 announcedUpdate = release.version
                 // Sprawdzenie w tle: mówi smoczek, a przycisk czeka w menu.
-                brain.say("🔥 Jest nowa wersja \(release.version)!\nPobierz ją z menu w pasku menu.", duration: 8)
+                brain.say(tr("🔥 Jest nowa wersja \(release.version)!\nPobierz ją z menu w pasku menu.", "🔥 Version \(release.version) is out!\nGet it from the menu bar menu."), duration: 8)
             } else if manual {
-                alert(title: "Masz najnowszą wersję", text: "MacFriend \(UpdateChecker.currentVersion) jest aktualny.")
+                alert(title: tr("Masz najnowszą wersję", "You're up to date"), text: tr("MacFriend \(UpdateChecker.currentVersion) jest aktualny.", "MacFriend \(UpdateChecker.currentVersion) is the latest version."))
             }
         } catch {
-            if manual { alert(title: "Nie udało się sprawdzić aktualizacji", text: error.localizedDescription) }
+            if manual { alert(title: tr("Nie udało się sprawdzić aktualizacji", "Couldn't check for updates"), text: error.localizedDescription) }
         }
     }
 
@@ -75,10 +75,10 @@ final class AppModel {
 
     private func askToDownload(_ release: AppRelease) {
         let alert = NSAlert()
-        alert.messageText = "Nowa wersja \(release.version)"
-        alert.informativeText = "Pobierz ją i zastąp MacFriend w folderze Aplikacje. Wygląd i ustawienia smoczka zostaną."
-        alert.addButton(withTitle: "Pobierz")
-        alert.addButton(withTitle: "Później")
+        alert.messageText = tr("Nowa wersja \(release.version)", "New version \(release.version)")
+        alert.informativeText = tr("Pobierz ją i zastąp MacFriend w folderze Aplikacje. Wygląd i ustawienia smoczka zostaną.", "Download it and replace MacFriend in your Applications folder. Your dragon's look and settings will stay.")
+        alert.addButton(withTitle: tr("Pobierz", "Download"))
+        alert.addButton(withTitle: tr("Później", "Later"))
         NSApp.activate()
         if alert.runModal() == .alertFirstButtonReturn { downloadUpdate() }
     }

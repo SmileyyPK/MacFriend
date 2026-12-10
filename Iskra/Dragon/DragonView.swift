@@ -56,7 +56,7 @@ struct DragonView: View {
         .scaleEffect(x: pose.facingLeft ? -1 : 1, y: 1)
         .task(id: animated) { await blinkLoop() }
         .accessibilityElement()
-        .accessibilityLabel("Smoczek \(appearance.name)")
+        .accessibilityLabel(tr("Smoczek \(appearance.name)", "Dragon \(appearance.name)"))
     }
 
     /// Zapas płótna wokół pola 100×100 (w krotnościach rozmiaru smoczka).

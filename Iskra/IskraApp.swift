@@ -18,7 +18,7 @@ struct IskraApp: App {
             Image(systemName: "flame.fill")
         }
 
-        Window("Edytor wyglądu", id: "editor") {
+        Window(tr("Edytor wyglądu", "Appearance editor"), id: "editor") {
             EditorView(model: AppModel.shared)
         }
         .windowResizability(.contentMinSize)
@@ -43,37 +43,39 @@ private struct MenuContent: View {
     @Environment(\.openSettings) private var openSettings
 
     var body: some View {
+        // Odczyt języka: menu przebudowuje się po jego zmianie.
+        let _ = model.settings.language
         let name = model.appearanceStore.current.name
         Text("🐉 \(name)")
         Divider()
-        Button(model.isPetVisible ? "Ukryj smoczka" : "Pokaż smoczka") {
+        Button(model.isPetVisible ? tr("Ukryj smoczka", "Hide dragon") : tr("Pokaż smoczka", "Show dragon")) {
             model.toggleVisibility()
         }
         if let until = model.hiddenUntil {
-            Text("\(name) wróci o \(until.formatted(date: .omitted, time: .shortened))")
+            Text(tr("\(name) wróci o ", "\(name) is back at ") + until.formatted(date: .omitted, time: .shortened))
         } else {
-            Button("Schowaj na 1 godzinę") { model.hideForOneHour() }
+            Button(tr("Schowaj na 1 godzinę", "Hide for 1 hour")) { model.hideForOneHour() }
         }
-        Button("Przywołaj tutaj") { model.summonHere() }
-        Button("Powiedz ciekawostkę 💡") { model.brain.tellFunFact() }
+        Button(tr("Przywołaj tutaj", "Summon here")) { model.summonHere() }
+        Button(tr("Powiedz ciekawostkę 💡", "Tell a fun fact 💡")) { model.brain.tellFunFact() }
             .disabled(!model.isPetVisible)
         Divider()
-        Button("Edytor wyglądu…") {
+        Button(tr("Edytor wyglądu…", "Appearance editor…")) {
             NSApp.activate()
             openWindow(id: "editor")
         }
-        Button("Ustawienia…") {
+        Button(tr("Ustawienia…", "Settings…")) {
             NSApp.activate()
             openSettings()
         }
         .keyboardShortcut(",")
         if let release = model.updateRelease {
-            Button("Pobierz nową wersję \(release.version)…") { model.downloadUpdate() }
+            Button(tr("Pobierz nową wersję \(release.version)…", "Download version \(release.version)…")) { model.downloadUpdate() }
         } else {
-            Button("Sprawdź aktualizacje…") { Task { await model.checkForUpdates() } }
+            Button(tr("Sprawdź aktualizacje…", "Check for updates…")) { Task { await model.checkForUpdates() } }
         }
         Divider()
-        Button("Zakończ") { NSApp.terminate(nil) }
+        Button(tr("Zakończ", "Quit")) { NSApp.terminate(nil) }
             .keyboardShortcut("q")
     }
 }

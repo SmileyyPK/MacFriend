@@ -12,11 +12,11 @@ enum UpdateError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .offline: "Brak połączenia z GitHubem. Sprawdź internet."
-        case .noRelease: "Na GitHubie nie ma jeszcze żadnego wydania."
-        case .rateLimited: "GitHub chwilowo ograniczył liczbę zapytań. Spróbuj później."
-        case .http(let code): "GitHub odpowiedział błędem \(code)."
-        case .invalid: "GitHub zwrócił wydanie bez numeru wersji."
+        case .offline: tr("Brak połączenia z GitHubem. Sprawdź internet.", "Can't reach GitHub. Check your internet connection.")
+        case .noRelease: tr("Na GitHubie nie ma jeszcze żadnego wydania.", "There are no releases on GitHub yet.")
+        case .rateLimited: tr("GitHub chwilowo ograniczył liczbę zapytań. Spróbuj później.", "GitHub is limiting requests right now. Try again later.")
+        case .http(let code): tr("GitHub odpowiedział błędem \(code).", "GitHub responded with error \(code).")
+        case .invalid: tr("GitHub zwrócił wydanie bez numeru wersji.", "GitHub returned a release without a version number.")
         }
     }
 }

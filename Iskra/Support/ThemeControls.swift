@@ -208,7 +208,7 @@ struct AccentSwitchStyle: ToggleStyle {
             .buttonStyle(.plain)
             .opacity(isEnabled ? 1 : 0.4)
             .accessibilityAddTraits(.isToggle)
-            .accessibilityValue(configuration.isOn ? "włączone" : "wyłączone")
+            .accessibilityValue(configuration.isOn ? tr("włączone", "on") : tr("wyłączone", "off"))
         }
     }
 }
@@ -234,7 +234,7 @@ struct AccentSwitchButton: View {
         .opacity(isEnabled ? 1 : 0.4)
         .accessibilityLabel(title)
         .accessibilityAddTraits(.isToggle)
-        .accessibilityValue(isOn ? "włączone" : "wyłączone")
+        .accessibilityValue(isOn ? tr("włączone", "on") : tr("wyłączone", "off"))
     }
 }
 
@@ -392,16 +392,18 @@ struct ValueStepper: View {
     @Binding var value: Int
     let range: ClosedRange<Int>
     var unit: String = ""
+    /// Krok jednego kliknięcia (np. 5 minut).
+    var step: Int = 1
 
     var body: some View {
         HStack(spacing: 0) {
-            stepButton("minus", delta: -1)
+            stepButton("minus", delta: -step)
             Text(unit.isEmpty ? "\(value)" : "\(value) \(unit)")
                 .font(Theme.mono(12, .medium))
                 .foregroundStyle(Theme.text)
                 .monospacedDigit()
                 .frame(minWidth: 54)
-            stepButton("plus", delta: 1)
+            stepButton("plus", delta: step)
         }
         .frame(height: 28)
         .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Theme.panel2))
@@ -411,8 +413,8 @@ struct ValueStepper: View {
         .accessibilityValue(unit.isEmpty ? "\(value)" : "\(value) \(unit)")
         .accessibilityAdjustableAction { direction in
             switch direction {
-            case .increment: step(1)
-            case .decrement: step(-1)
+            case .increment: change(step)
+            case .decrement: change(-step)
             @unknown default: break
             }
         }
@@ -420,7 +422,7 @@ struct ValueStepper: View {
 
     private func stepButton(_ symbol: String, delta: Int) -> some View {
         Button {
-            step(delta)
+            change(delta)
         } label: {
             Image(systemName: symbol)
                 .font(.system(size: 10, weight: .bold))
@@ -435,7 +437,7 @@ struct ValueStepper: View {
 
     private func canStep(_ delta: Int) -> Bool { range.contains(value + delta) }
 
-    private func step(_ delta: Int) {
+    private func change(_ delta: Int) {
         if canStep(delta) { value += delta }
     }
 }

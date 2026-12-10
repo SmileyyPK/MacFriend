@@ -118,7 +118,7 @@ struct PixelDragonPreview: View {
         .task(id: RenderKey(appearance: appearance, extras: extras, mood: mood)) {
             image = DragonPixelRenderer.fullDragon(appearance: appearance, extras: extras, mood: mood)
         }
-        .accessibilityLabel("Pikselowy smoczek \(appearance.name)")
+        .accessibilityLabel(tr("Pikselowy smoczek \(appearance.name)", "Pixel dragon \(appearance.name)"))
     }
 
     private struct RenderKey: Equatable {

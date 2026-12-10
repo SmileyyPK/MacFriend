@@ -62,10 +62,10 @@ enum HornStyle: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .none: "Brak"
-        case .short: "Krótkie"
-        case .curled: "Zakręcone"
-        case .unicorn: "Jednorożec"
+        case .none: tr("Brak", "None")
+        case .short: tr("Krótkie", "Short")
+        case .curled: tr("Zakręcone", "Curled")
+        case .unicorn: tr("Jednorożec", "Unicorn")
         }
     }
 }
@@ -75,10 +75,10 @@ enum TailTip: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .flame: "Płomyk"
-        case .heart: "Serduszko"
-        case .ball: "Kulka"
-        case .arrow: "Grot"
+        case .flame: tr("Płomyk", "Flame")
+        case .heart: tr("Serduszko", "Heart")
+        case .ball: tr("Kulka", "Ball")
+        case .arrow: tr("Grot", "Arrow")
         }
     }
 }
