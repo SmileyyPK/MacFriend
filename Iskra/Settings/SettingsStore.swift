@@ -136,7 +136,7 @@ final class SettingsStore {
         seasonalSummer = d.object(forKey: Keys.summer) as? Bool ?? true
         seasonalAutumn = d.object(forKey: Keys.autumn) as? Bool ?? true
         seasonMode = SeasonMode(rawValue: d.string(forKey: Keys.seasonMode) ?? "") ?? .automatic
-        language = AppLanguage(rawValue: d.string(forKey: Keys.language) ?? "") ?? .automatic
+        language = AppLanguage(stored: d.string(forKey: Keys.language))
         waterReminder = d.object(forKey: Keys.waterReminder) as? Bool ?? true
         waterEveryMinutes = d.object(forKey: Keys.waterEvery) as? Int ?? 60
         breakReminder = d.object(forKey: Keys.breakReminder) as? Bool ?? true

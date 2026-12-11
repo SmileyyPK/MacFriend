@@ -1,26 +1,33 @@
 import Foundation
 
 /// Język interfejsu i dymków wybrany w Ustawieniach.
+/// Angielski jest językiem domyślnym (także dla starszych ustawień „jak w systemie”);
+/// polski włącza się ręcznie w Ustawieniach. Języka systemu nie wykrywamy.
 enum AppLanguage: String, CaseIterable, Identifiable {
-    case automatic, polish, english
+    case english, polish
+
+    static let `default`: AppLanguage = .english
 
     var id: String { rawValue }
 
+    /// Nazwa języka zawsze w nim samym, żeby każdy znalazł swój.
     var title: String {
         switch self {
-        case .automatic: tr("Jak w systemie", "Same as system")
-        case .polish: "Polski"
         case .english: "English"
+        case .polish: "Polski"
         }
     }
 
-    /// Język po rozstrzygnięciu „jak w systemie”.
     var resolved: Lang {
         switch self {
-        case .polish: .pl
         case .english: .en
-        case .automatic: Lang.system
+        case .polish: .pl
         }
+    }
+
+    /// Wartość zapisana w ustawieniach; brak, nieznana albo stara „automatic” → angielski.
+    init(stored: String?) {
+        self = AppLanguage(rawValue: stored ?? "") ?? .default
     }
 }
 
@@ -29,17 +36,10 @@ enum Lang {
     case pl, en
 
     /// Ustawiane przez `SettingsStore` przy starcie i przy każdej zmianie języka.
-    nonisolated(unsafe) static var current: Lang = .system
-
-    /// Polski, gdy jest na liście języków systemu albo region to Polska; w pozostałych przypadkach angielski.
-    static var system: Lang {
-        let polish = Locale.preferredLanguages.contains { $0.lowercased().hasPrefix("pl") }
-            || Locale.current.region?.identifier == "PL"
-        return polish ? .pl : .en
-    }
+    nonisolated(unsafe) static var current: Lang = .en
 }
 
-/// Tekst w bieżącym języku: `tr("Zapisz", "Save")`.
+/// Tekst w bieżącym języku: `tr("Zapisz", "Save")` – polski, potem angielski.
 func tr(_ pl: String, _ en: String) -> String {
     Lang.current == .en ? en : pl
 }
