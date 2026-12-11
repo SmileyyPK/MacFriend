@@ -14,6 +14,8 @@ from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
 from . import APP_NAME, REPO, __version__, i18n, system, theme, updates
 from .brain import PetBrain
+from .hub import HubArgs
+from .hub import parse as parse_hub_args
 from .i18n import tr
 from .pet import PetController
 from .store import AppearanceStore, Settings
@@ -242,7 +244,22 @@ class MacFriendApp:
         self.qt.quit()
 
 
+HUB_LANGUAGES = {"en": "english", "pl": "polish"}
+
+
+def apply_hub_args(args: list, directory: Path) -> HubArgs:
+    """SmileyyHub uruchamia moduły z --language en|pl (zapisujemy jak wybór w Ustawieniach) i --settings."""
+    hub = parse_hub_args(args)
+    if hub.language:
+        code = HUB_LANGUAGES[hub.language]  # MacFriend zapisuje „english” / „polish” (jak wersja na Maca)
+        settings = Settings(directory)
+        if settings.language != code:
+            settings.set("language", code)
+    return hub
+
+
 def run() -> int:
+    hub = apply_hub_args(sys.argv[1:], system.data_dir())
     if not system.single_instance():
         import ctypes
         Settings(system.data_dir())  # tylko odczyt: ustawia zapisany język
@@ -257,4 +274,6 @@ def run() -> int:
     qt.setWindowIcon(theme.app_icon())
     app = MacFriendApp(qt)
     app.start()
+    if hub.settings:  # SmileyyHub: „Open full settings”
+        QTimer.singleShot(300, app.show_settings)
     return qt.exec()
