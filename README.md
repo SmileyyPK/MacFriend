@@ -1,228 +1,234 @@
 <p align="center">
-  <img src="assets/icon.svg" width="128" height="128" alt="Ikona MacFriend">
+  <img src="assets/icon.svg" width="128" height="128" alt="MacFriend icon">
 </p>
 
 <h1 align="center">MacFriend</h1>
 
 <p align="center">
-  <b>Pikselowy smoczek Iskra na pulpicie macOS i Windows.</b><br>
-  Spaceruje po dole ekranu, opowiada ciekawostki o świecie, przypomina o wodzie i przerwie, mruczy przy głaskaniu i zasypia, gdy odpoczywasz.
+  <b>Iskra, a pixel-art dragon for your macOS and Windows desktop.</b><br>
+  It strolls along the bottom of the screen, tells fun facts about the world, reminds you to drink water and take breaks, purrs when you pet it and falls asleep while you rest.
 </p>
 
 <p align="center">
-  <a href="https://github.com/SmileyyPK/MacFriend/releases/latest"><img src="https://img.shields.io/github/v/release/SmileyyPK/MacFriend?label=wydanie&color=ff2a3d" alt="Najnowsze wydanie"></a>
+  <a href="https://github.com/SmileyyPK/MacFriend/releases/latest"><img src="https://img.shields.io/github/v/release/SmileyyPK/MacFriend?label=release&color=ff2a3d" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-111?logo=apple" alt="macOS 14+">
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10 i 11">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white" alt="Swift">
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Qt-PySide6-41CD52?logo=qt&logoColor=white" alt="PySide6">
-  <img src="https://img.shields.io/badge/język-PL%20%7C%20EN-ff2a3d" alt="Polski i angielski">
-  <img src="https://img.shields.io/badge/internet-niepotrzebny-2ea043" alt="Działa offline">
-  <a href="https://github.com/SmileyyPK/MacFriend/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/MacFriend/actions/workflows/tests.yml/badge.svg" alt="Testy"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-blue" alt="Licencja MIT"></a>
+  <img src="https://img.shields.io/badge/language-EN%20%7C%20PL-ff2a3d" alt="English and Polish">
+  <img src="https://img.shields.io/badge/internet-not%20needed-2ea043" alt="Works offline">
+  <a href="https://github.com/SmileyyPK/MacFriend/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/MacFriend/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="https://smileyypk.github.io/"><b>smileyypk.github.io</b></a> · wszystkie moje aplikacje w jednym miejscu
+  <a href="https://smileyypk.github.io/"><b>smileyypk.github.io</b></a> · all my apps in one place
 </p>
 
 <p align="center">
-  <img src="assets/dragons.png" width="660" alt="Cztery smoczki w stylu pixel art: Iskra, Mięta w zimowej czapce, Jagódka z kwiatkiem i Popiołek w okularach">
+  <img src="assets/dragons.png" width="660" alt="Four pixel-art dragons: Iskra, Mięta in a winter hat, Jagódka with a flower and Popiołek in glasses">
 </p>
 
 ---
 
-## W skrócie
+## In short
 
-| Czynność | Reakcja smoczka |
+| What you do | How the dragon reacts |
 |:---:|---|
-| **nic nie robisz** | Spaceruje po dole ekranu i co kilka minut opowiada **ciekawostkę o świecie**. |
-| **głaszczesz kursorem** | Mruczy, a nad głową lecą serduszka. |
-| **podwójny klik** | Radośnie podskakuje z iskierkami i kółkami dymu. |
-| **przeciągasz i puszczasz** | Leci, odbija się od krawędzi ekranu i miękko ląduje. |
-| **pracujesz godzinę** | Podchodzi do kursora z dymkiem: **💧 pora na wodę** albo **👀 przerwa od ekranu**. |
-| **bateria poniżej 20%** | Ziewa, zwalnia i prosi o ładowarkę. |
-| **wybija północ** | Zakłada szlafmycę i idzie w piżamce do rana. |
-| **masz urodziny** | Czapeczka imprezowa, konfetti i życzenia. |
+| **nothing** | Strolls along the bottom of the screen and tells a **fun fact about the world** every few minutes. |
+| **pet it with the cursor** | Purrs, with hearts floating above its head. |
+| **double-click** | Hops happily with sparks and smoke rings. |
+| **drag and let go** | Flies, bounces off the screen edges and lands softly. |
+| **work for an hour** | Walks up to your cursor with a bubble: **💧 time for water** or **👀 screen break**. |
+| **battery below 20%** | Yawns, slows down and asks for the charger. |
+| **midnight strikes** | Puts on a nightcap and wears its pyjamas until morning. |
+| **it's your birthday** | Party hat, confetti and birthday wishes. |
 
-Mały smoczek w stylu pixel art, który mieszka na dole ekranu: nad Dockiem na Macu i nad paskiem
-zadań na Windowsie. Spaceruje, co kilka minut opowiada w dymku **ciekawostkę o świecie**
-(„💡 Wiesz, że…”), ziewa, zasypia, gdy nic nie robisz, mruczy przy głaskaniu i cieszy się po
-podwójnym kliknięciu. Przypomina o piciu wody i przerwie od ekranu, ale nie systemowym powiadomieniem:
-sam podchodzi do kursora z dymkiem. Wygląd zmienisz w edytorze. Mówi po polsku albo po angielsku.
-Aplikacja ma tylko ikonę w pasku menu (macOS) albo w zasobniku obok zegara (Windows) i działa bez
-internetu. O nowej wersji powie sam smoczek.
+A small pixel-art dragon that lives at the bottom of your screen: above the Dock on a Mac and above the
+taskbar on Windows. It walks around, tells a **fun fact about the world** in a speech bubble every few
+minutes ("💡 Did you know…"), yawns, falls asleep when you're idle, purrs when petted and celebrates a
+double-click. It reminds you to drink water and take a screen break, not with a system notification
+but by walking up to your cursor with a bubble. You can change its look in the editor. It speaks
+English by default, and Polish if you pick it in Settings. The app only has an icon in the menu bar (macOS)
+or in the tray next to the clock (Windows) and works without the internet. The dragon itself tells you
+when a new version is out.
 
-## Spis treści
+## Table of contents
 
-- [W skrócie](#w-skrócie)
-- [Co potrafi](#-co-potrafi)
-- [Pobierz](#-pobierz)
-- [Obsługa](#-obsługa)
-- [Ustawienia](#-ustawienia)
-- [Własne ciekawostki](#-własne-ciekawostki)
-- [Wersja na Windows](#-wersja-na-windows)
-- [Rozwiązywanie problemów](#rozwiązywanie-problemów)
-- [Budowanie ze źródeł](#budowanie-ze-źródeł)
-- [Architektura](#architektura)
-- [Prywatność i bezpieczeństwo](#prywatność-i-bezpieczeństwo)
-- [Wymiana smoczkami](#wymiana-smoczkami)
-- [Licencja](#licencja)
+- [In short](#in-short)
+- [Features](#-features)
+- [Download](#-download)
+- [How to use](#-how-to-use)
+- [Settings](#-settings)
+- [Your own fun facts](#-your-own-fun-facts)
+- [Windows version](#-windows-version)
+- [Troubleshooting](#troubleshooting)
+- [Build from source](#build-from-source)
+- [Architecture](#architecture)
+- [Privacy and security](#privacy-and-security)
+- [Sharing dragons](#sharing-dragons)
+- [License](#license)
 
-## ✨ Co potrafi
+## ✨ Features
 
-| | Funkcja | Opis |
+| | Feature | Description |
 |---|---|---|
-| 🎨 | **Pixel art** | Smoczek jest rysowany w niskiej rozdzielczości z twardymi pikselami, ograniczoną paletą kolorów i konturem, a animacje są „klatkowe” jak w starych grach. |
-| 🚶 | **Spacery po dole ekranu** | Chodzi w lewo i w prawo nad Dockiem albo paskiem zadań, czasem przystanie, usiądzie albo się rozejrzy. |
-| 💡 | **Ciekawostki** | 92 krótkie ciekawostki o zwierzętach, kosmosie, przyrodzie, nauce, historii i językach, po polsku i po angielsku. Nie powtarzają się, dopóki nie padną wszystkie. |
-| 📝 | **Własne ciekawostki** | Dopisz swoje w pliku `fun-facts.txt` (jedna w linii). Smoczek miesza je z wbudowanymi albo opowiada tylko Twoje. |
-| 💧 | **Przypomnienia** | O piciu wody (domyślnie co 60 min) i przerwie od ekranu (co 50 min). Smoczek podchodzi do kursora z dymkiem, bez systemowych powiadomień. Liczy się tylko czas, gdy pracujesz. |
-| 🔋 | **Słaba bateria** | Poniżej 20% na baterii smoczek jest zmęczony: ziewa, zwalnia i prosi o ładowarkę. Po podłączeniu dziękuje. |
-| 🛌 | **Piżamka o północy** | O północy zakłada szlafmycę w paski i nosi ją do rana. |
-| 🎂 | **Urodziny** | Podaj datę, a w ten dzień smoczek założy czapeczkę, sypnie konfetti i złoży życzenia. |
-| 🌍 | **Polski i angielski** | Interfejs, dymki i ciekawostki w obu językach. Domyślnie jak w systemie. |
-| 🖐️ | **Interakcje** | Przeciąganie, rzucanie, głaskanie, gonienie kursora, sen i budzenie. |
-| 🪟 | **Siadanie na oknach** | Po włączeniu w Ustawieniach wskakuje na górne krawędzie okien i „jedzie” razem z nimi. |
-| 🖌️ | **Edytor wyglądu** | Kolory, rogi, skrzydła, ogon, dodatki, presety, import i eksport. |
-| ❄️ | **Pory roku** | Zimą szalik i czapka (i płatki śniegu), wiosną kwiatek, latem okulary, jesienią listek. |
-| 🌙 | **Tryb nocny** | Wieczorem częściej ziewa i siada, a raz na wieczór zapyta, czy nie pora spać. |
-| 🔔 | **Powiadomienie o aktualizacji** | Przy starcie i raz na dobę sprawdza na GitHubie, czy jest nowa wersja. Gdy jest, smoczek mówi o tym w dymku, a w menu pojawia się **Pobierz nową wersję**. |
-| 💻 | **macOS i Windows** | Ten sam smoczek, te same ciekawostki i ten sam edytor. Pliki smoczków działają na obu systemach. |
+| 🎨 | **Pixel art** | The dragon is drawn at low resolution with hard pixels, a limited colour palette and an outline, and its animations are frame-by-frame like in old games. |
+| 🚶 | **Walks along the bottom of the screen** | Walks left and right above the Dock or the taskbar, sometimes stops, sits down or looks around. |
+| 💡 | **Fun facts** | 92 short fun facts about animals, space, nature, science, history and languages, in English and Polish. None repeats until all have been told. |
+| 📝 | **Your own fun facts** | Add your own to `fun-facts.txt` (one per line). The dragon mixes them with the built-in ones or tells only yours. |
+| 💧 | **Reminders** | To drink water (every 60 min by default) and take a screen break (every 50 min). The dragon walks up to your cursor with a bubble, no system notifications. Only the time you're actually working counts. |
+| 🔋 | **Low battery** | Below 20% on battery the dragon gets tired: it yawns, slows down and asks for the charger. Once plugged in, it says thanks. |
+| 🛌 | **Pyjamas at midnight** | At midnight it puts on a striped nightcap and wears it until morning. |
+| 🎂 | **Birthday** | Enter your date, and on that day the dragon puts on a party hat, throws confetti and wishes you a happy birthday. |
+| 🌍 | **English and Polish** | Interface, speech bubbles and fun facts in both languages. English by default; switch to Polish in Settings → **Language and system**. |
+| 🖐️ | **Interactions** | Dragging, throwing, petting, chasing the cursor, sleeping and waking up. |
+| 🪟 | **Sitting on windows** | Once enabled in Settings, it jumps onto the top edges of windows and "rides" along with them. |
+| 🖌️ | **Appearance editor** | Colours, horns, wings, tail, accessories, presets, import and export. |
+| ❄️ | **Seasons** | A scarf and hat (and snowflakes) in winter, a flower in spring, sunglasses in summer, a leaf in autumn. |
+| 🌙 | **Night mode** | In the evening it yawns and sits more often, and once an evening it asks whether it's time for bed. |
+| 🔔 | **Update notice** | At launch and once a day it checks GitHub for a new version. If there is one, the dragon says so in a bubble and the menu shows **Download version …**. |
+| 💻 | **macOS and Windows** | The same dragon, the same fun facts and the same editor. Dragon files work on both systems. |
 
-## 📥 Pobierz
+## 📥 Download
 
-Gotowe wersje, bez instalowania Pythona ani Xcode, są w
-[Releases](https://github.com/SmileyyPK/MacFriend/releases/latest) i na stronie
+Ready-made builds, no Python or Xcode required, are in
+[Releases](https://github.com/SmileyyPK/MacFriend/releases/latest) and on
 [smileyypk.github.io](https://smileyypk.github.io):
 
-| System | Plik |
+| System | File |
 |---|---|
-| macOS 14 Sonoma lub nowszy (Apple Silicon i Intel) | [MacFriend-macOS.zip](https://github.com/SmileyyPK/MacFriend/releases/latest/download/MacFriend-macOS.zip) |
-| Windows 10 i 11 (64-bit) | [MacFriend-Windows.exe](https://github.com/SmileyyPK/MacFriend/releases/latest/download/MacFriend-Windows.exe) |
+| macOS 14 Sonoma or later (Apple Silicon and Intel) | [MacFriend-macOS.zip](https://github.com/SmileyyPK/MacFriend/releases/latest/download/MacFriend-macOS.zip) |
+| Windows 10 and 11 (64-bit) | [MacFriend-Windows.exe](https://github.com/SmileyyPK/MacFriend/releases/latest/download/MacFriend-Windows.exe) |
 
-**macOS:** rozpakuj, przeciągnij `MacFriend.app` do **Aplikacji** i uruchom. Aplikacja nie jest
-podpisana płatnym certyfikatem Apple, więc za pierwszym razem wybierz
-**Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to**.
+**macOS:** unzip, drag `MacFriend.app` to **Applications** and open it. The app isn't signed with a paid
+Apple certificate, so the first time choose
+**System Settings → Privacy & Security → Open Anyway**.
 
-**Windows:** pobierz `MacFriend-Windows.exe` i uruchom. To jeden plik, bez instalatora. Jeśli pojawi się
-niebieskie okno **„System Windows ochronił ten komputer”**, kliknij **Więcej informacji → Uruchom mimo to**.
+**Windows:** download `MacFriend-Windows.exe` and run it. It's a single file, no installer. If a blue
+**"Windows protected your PC"** window appears, click **More info → Run anyway**.
 
-## 🖐️ Obsługa
+## 🖐️ How to use
 
-| Czynność | Reakcja smoczka |
+| What you do | How the dragon reacts |
 |---|---|
-| Nic nie rób | spaceruje po dole ekranu i co kilka minut opowiada ciekawostkę |
-| Przeciągnij myszką | macha nóżkami, po puszczeniu spada z grawitacją i miękko ląduje |
-| Rzut (przeciągnij i puść w ruchu) | leci, odbija się od krawędzi ekranu |
-| Powolne ruchy kursorem nad smoczkiem | mruczy, lecą serduszka |
-| Podwójne kliknięcie | radosne podskoki z iskierkami i kółkami dymu |
-| Szybkie kręcenie kursorem obok | goni kursor (maks. 10 s, potem się „męczy” i siada) |
-| Kliknięcie śpiącego | budzi się i ziewa |
-| Brak aktywności przez X minut | zasypia („z z z”), budzi się, gdy wrócisz |
+| Do nothing | walks along the bottom of the screen and tells a fun fact every few minutes |
+| Drag it with the mouse | kicks its legs; when released it falls with gravity and lands softly |
+| Throw (drag and let go while moving) | flies and bounces off the screen edges |
+| Slow cursor moves over the dragon | purrs, hearts float up |
+| Double-click | happy hops with sparks and smoke rings |
+| Quick circles with the cursor nearby | chases the cursor (max. 10 s, then it "gets tired" and sits down) |
+| Click it while it sleeps | wakes up and yawns |
+| No activity for X minutes | falls asleep ("z z z") and wakes up when you're back |
 
-**Menu** (ikona płomyka 🔥 w pasku menu na Macu albo w zasobniku na Windowsie): **Pokaż/Ukryj smoczka**,
-**Schowaj na 1 godzinę**, **Przywołaj tutaj** (smoczek zjawia się przy kursorze),
-**Powiedz ciekawostkę 💡**, **Edytor wyglądu…**, **Ustawienia…**, **Sprawdź aktualizacje…** (albo
-**Pobierz nową wersję**, gdy jest), **Zakończ**.
+**Menu** (the flame icon 🔥 in the menu bar on a Mac or in the tray on Windows): **Show/Hide dragon**,
+**Hide for 1 hour**, **Summon here** (the dragon appears next to the cursor),
+**Tell a fun fact 💡**, **Appearance editor…**, **Settings…**, **Check for updates…** (or
+**Download version …** when there is one), **Quit**.
 
-Siadanie na oknach jest domyślnie wyłączone, żeby smoczek trzymał się dołu ekranu.
-Włączysz je w Ustawieniach → **Zachowanie**.
+Sitting on windows is off by default, so the dragon sticks to the bottom of the screen.
+Turn it on in Settings → **Behaviour**.
 
-## ⚙️ Ustawienia
+## ⚙️ Settings
 
-Menu płomyka → **Ustawienia…** (na Macu także **⌘,**). Zmiany zapisują się od razu.
+Flame menu → **Settings…** (on a Mac also **⌘,**). Changes are saved right away.
 
-| Sekcja | Co ustawisz |
+| Section | What you can set |
 |---|---|
-| **Ruch** | szybkość chodzenia, jak często się przemieszcza, rozmiar smoczka |
-| **Sen i noc** | po ilu minutach bezczynności zasypia, godziny trybu nocnego, piżamka od północy |
-| **Zachowanie** | siadanie na oknach, gonienie kursora |
-| **Przypomnienia** | woda i przerwa od ekranu: włącz/wyłącz i co ile minut (15–240) |
-| **Wydarzenia** | zmęczenie przy słabej baterii, data Twoich urodzin |
-| **Dymki** | dymki, częstotliwość, ciekawostki, **Moje ciekawostki → Otwórz plik**, tylko moje ciekawostki |
-| **Pory roku** | pora automatycznie albo na sztywno, dodatki sezonowe |
-| **Język i system** | polski / angielski / jak w systemie, autostart, przywracanie domyślnych |
+| **Movement** | walking speed, how often it moves, dragon size |
+| **Sleep and night** | after how many idle minutes it falls asleep, night mode hours, pyjamas from midnight |
+| **Behaviour** | sitting on windows, chasing the cursor |
+| **Reminders** | water and screen break: on/off and every how many minutes (15–240) |
+| **Events** | tired when the battery is low, your birthday |
+| **Bubbles** | speech bubbles, frequency, fun facts, **My fun facts → Open file**, only my fun facts |
+| **Seasons** | season automatic or fixed, seasonal extras |
+| **Language and system** | **Language: English / Polski**, open at login, restore defaults |
 
-**Przypomnienia** liczą tylko czas, gdy dotykasz myszy albo klawiatury. Po 5 minutach z dala od
-komputera licznik przerwy zaczyna od nowa (przerwa już była). Gdy smoczek siedzi na oknie albo kursor jest
-na innym monitorze, mówi przypomnienie tam, gdzie jest.
+**Language** is English until you choose Polski. The choice is saved with the other settings and applies
+immediately: windows and the menu are rebuilt, and new bubbles use the new language. The language
+of your operating system is not taken into account.
 
-**Piżamka** obowiązuje od północy do końca trybu nocnego (domyślnie do 6:00). Urodziny 29 lutego
-smoczek obchodzi 28 lutego w latach nieprzestępnych. **Przywróć ustawienia domyślne** nie rusza języka
-ani daty urodzin.
+**Reminders** only count the time you touch the mouse or keyboard. After 5 minutes away from the
+computer the break timer starts over (you've had your break). When the dragon sits on a window or the
+cursor is on another display, it gives the reminder where it is.
 
-## 📝 Własne ciekawostki
+**Pyjamas** are worn from midnight until night mode ends (6:00 by default). A 29 February birthday is
+celebrated on 28 February in non-leap years. **Restore defaults** leaves the language and your birthday
+untouched.
 
-Ustawienia → **Dymki** → **Moje ciekawostki** → **Otwórz plik**. Za pierwszym razem aplikacja tworzy plik
-z krótką instrukcją i otwiera go w edytorze tekstu:
+## 📝 Your own fun facts
 
-| System | Plik |
+Settings → **Bubbles** → **My fun facts** → **Open file**. The first time, the app creates the file with
+short instructions and opens it in a text editor:
+
+| System | File |
 |---|---|
 | macOS | `~/Library/Application Support/Iskra/fun-facts.txt` |
 | Windows | `%APPDATA%\MacFriend\fun-facts.txt` |
 
 ```text
-# Linie od # są pomijane.
-Mój kot ma na imię Pixel i boi się odkurzacza.
-Pierwszy komputer w naszym domu miał 4 MB RAM-u.
+# Lines starting with # are ignored.
+My cat is called Pixel and is afraid of the vacuum cleaner.
+Our first home computer had 4 MB of RAM.
 ```
 
-Jedna ciekawostka w linii (do 300 znaków), kodowanie UTF-8. Po zapisaniu pliku smoczek sam wczyta zmiany.
-Własne ciekawostki trafiają do tego samego „worka” co wbudowane; przełącznik **Tylko moje ciekawostki**
-zostawia wyłącznie Twoje (gdy plik jest pusty, smoczek wraca do wbudowanych).
+One fun fact per line (up to 300 characters), UTF-8 encoding. Once you save the file, the dragon picks
+up the changes by itself. Your fun facts go into the same "bag" as the built-in ones; the **Only my fun
+facts** switch keeps just yours (if the file is empty, the dragon falls back to the built-in ones).
 
-## 🪟 Wersja na Windows
+## 🪟 Windows version
 
-Ta sama aplikacja, napisana w Pythonie z Qt (folder [`windows/`](windows)). Rysunek smoczka to
-**dokładnie te same kształty i liczby** co w Swifcie, przepisane na `QPainterPath`, a pixel art
-powstaje tym samym algorytmem. Dlatego smoczek wygląda identycznie na obu systemach.
+The same app, written in Python with Qt (the [`windows/`](windows) folder). The dragon drawing uses
+**exactly the same shapes and numbers** as the Swift version, rewritten with `QPainterPath`, and the pixel
+art is made by the same algorithm. That's why the dragon looks identical on both systems.
 
 | | macOS | Windows |
 |---|---|---|
-| Gdzie chodzi | nad Dockiem | nad paskiem zadań |
-| Ikona z menu | pasek menu | zasobnik obok zegara (dwuklik = **Przywołaj tutaj**) |
-| Siadanie na oknach | `CGWindowList` | `EnumWindows` + ramki z DWM |
-| Bezczynność | `CGEventSource` | `GetLastInputInfo` |
-| Bateria | IOKit (`IOPSCopyPowerSourcesInfo`) | `GetSystemPowerStatus` |
-| Język „jak w systemie” | polski, gdy jest na liście języków albo region to Polska | język interfejsu Windows |
-| „Ogranicz ruch” | Ustawienia systemowe → Dostępność | Ułatwienia dostępu → Efekty wizualne → **Efekty animacji** |
-| Autostart | Elementy logowania | klucz `Run` w rejestrze użytkownika |
-| Dane | `UserDefaults` i `~/Library/Application Support/Iskra` | `%APPDATA%\MacFriend` |
+| Where it walks | above the Dock | above the taskbar |
+| Menu icon | menu bar | tray next to the clock (double-click = **Summon here**) |
+| Sitting on windows | `CGWindowList` | `EnumWindows` + frames from DWM |
+| Idle time | `CGEventSource` | `GetLastInputInfo` |
+| Battery | IOKit (`IOPSCopyPowerSourcesInfo`) | `GetSystemPowerStatus` |
+| Language | English by default, Polish in Settings | English by default, Polish in Settings |
+| "Reduce motion" | System Settings → Accessibility | Accessibility → Visual effects → **Animation effects** |
+| Open at login | Login Items | `Run` key in the user's registry |
+| Data | `UserDefaults` and `~/Library/Application Support/Iskra` | `%APPDATA%\MacFriend` |
 
-Na obu systemach smoczek nie potrzebuje żadnych uprawnień, a kliknięcia poza jego sylwetką trafiają
-do programów pod spodem. Można uruchomić tylko jedną kopię programu naraz.
+On both systems the dragon needs no permissions, and clicks outside its silhouette go to the programs
+underneath. Only one copy of the program can run at a time.
 
-## Rozwiązywanie problemów
+## Troubleshooting
 
-- **Nie widać smoczka:** sprawdź menu płomyka → **Pokaż smoczka** albo **Przywołaj tutaj**.
-- **Przypomnienia przychodzą za często albo wcale:** Ustawienia → **Przypomnienia** → co ile minut.
-  Licznik stoi, gdy nie dotykasz komputera, a przy wyłączonym smoczku (Ukryj / Schowaj na 1 godzinę)
-  przypomnień nie ma.
-- **Smoczek mówi w złym języku:** Ustawienia → **Język i system** → Język.
-- **Własne ciekawostki się nie pojawiają:** sprawdź, czy linie nie zaczynają się od `#` i czy plik jest
-  zapisany jako UTF-8. Licznik obok **Otwórz plik** pokazuje, ile ciekawostek smoczek widzi.
-- **Za dużo albo za mało ciekawostek:** Ustawienia → **Dymki** → Częstotliwość
-  (Rzadko / Czasami / Często) albo przełącznik **Opowiadaj ciekawostki o świecie**.
-  Ciekawostkę na życzenie wywołasz z menu: **Powiedz ciekawostkę 💡**.
-- **Windows: nie widać ikony w zasobniku:** kliknij strzałkę **^** obok zegara. Ikonę możesz przeciągnąć
-  na pasek, żeby była zawsze widoczna.
-- **Windows: smoczek nie goni kursora:** w Windowsie są wyłączone **Efekty animacji** (Ułatwienia dostępu →
-  Efekty wizualne). Wtedy smoczek ma mniej animacji, tak samo jak przy „Ogranicz ruch” na Macu.
-- **macOS: „resource fork, Finder information, or similar detritus not allowed”** przy budowaniu:
-  folder projektu leży w iCloud Drive (Biurko lub Dokumenty), a `-derivedDataPath` wskazuje do środka
-  projektu. Użyj domyślnego DerivedData albo `./scripts/install.sh`, który buduje w folderze tymczasowym.
-- **macOS: „xcodebuild: error: tool 'xcodebuild' requires Xcode”:** wykonaj
+- **The dragon isn't visible:** check the flame menu → **Show dragon** or **Summon here**.
+- **Reminders come too often or not at all:** Settings → **Reminders** → every how many minutes.
+  The timer pauses when you're not using the computer, and there are no reminders while the dragon is
+  hidden (Hide / Hide for 1 hour).
+- **The dragon speaks the wrong language:** Settings → **Language and system** → Language.
+- **Your own fun facts don't show up:** check that the lines don't start with `#` and that the file is
+  saved as UTF-8. The counter next to **Open file** shows how many fun facts the dragon sees.
+- **Too many or too few fun facts:** Settings → **Bubbles** → Frequency
+  (Rarely / Sometimes / Often) or the **Tell fun facts about the world** switch.
+  For a fun fact on demand use the menu: **Tell a fun fact 💡**.
+- **Windows: no icon in the tray:** click the **^** arrow next to the clock. You can drag the icon onto
+  the taskbar to keep it always visible.
+- **Windows: the dragon doesn't chase the cursor:** **Animation effects** are turned off in Windows
+  (Accessibility → Visual effects). The dragon then uses fewer animations, just like with "Reduce motion"
+  on a Mac.
+- **macOS: "resource fork, Finder information, or similar detritus not allowed"** when building:
+  the project folder is in iCloud Drive (Desktop or Documents) and `-derivedDataPath` points inside the
+  project. Use the default DerivedData or `./scripts/install.sh`, which builds in a temporary folder.
+- **macOS: "xcodebuild: error: tool 'xcodebuild' requires Xcode":** run
   `sudo xcode-select -s /Applications/Xcode.app`.
-- **macOS: aplikacja przekazana komuś jako plik .app się nie otwiera:** jest podpisana lokalnie (ad hoc).
-  Najprościej, żeby ta osoba pobrała ją z Releases albo zbudowała sama.
+- **macOS: a .app passed to someone as a file won't open:** it's signed locally (ad hoc).
+  The easiest fix is for that person to download it from Releases or build it themselves.
 
-## Budowanie ze źródeł
+## Build from source
 
 ### macOS
 
-**Wymagania:** macOS 14 (Sonoma) lub nowszy, **Xcode 15** lub nowszy (projekt testowany na Xcode 26.1).
-Bez zewnętrznych zależności i kont deweloperskich.
+**Requirements:** macOS 14 (Sonoma) or later, **Xcode 15** or later (tested with Xcode 26.1).
+No external dependencies or developer accounts.
 
 ```bash
 git clone https://github.com/SmileyyPK/MacFriend.git
@@ -230,185 +236,189 @@ cd MacFriend
 ./scripts/install.sh
 ```
 
-Skrypt zbuduje wersję Release, skopiuje `MacFriend.app` do folderu **Aplikacje** (albo do
-`~/Applications`, jeśli brak uprawnień) i ją uruchomi.
+The script builds the Release version, copies `MacFriend.app` to **Applications** (or to
+`~/Applications` without permission) and launches it.
 
-**W Xcode:** otwórz `MacFriend.xcodeproj`, wybierz schemat **MacFriend** i naciśnij **⌘R**.
+**In Xcode:** open `MacFriend.xcodeproj`, pick the **MacFriend** scheme and press **⌘R**.
 
-**Z terminala:**
+**From the terminal:**
 
 ```bash
 xcodebuild -project MacFriend.xcodeproj -scheme MacFriend -configuration Release build
 open ~/Library/Developer/Xcode/DerivedData/MacFriend-*/Build/Products/Release/MacFriend.app
 ```
 
-Plik `MacFriend.xcodeproj` powstał z `project.yml` narzędziem
-[XcodeGen](https://github.com/yonaskolb/XcodeGen). Po dodaniu nowych plików: `xcodegen generate`.
+`MacFriend.xcodeproj` was originally generated from `project.yml` with
+[XcodeGen](https://github.com/yonaskolb/XcodeGen), but it is now maintained by hand: add new Swift files
+directly to the project (don't regenerate it).
 
 ### Windows
 
-**Wymagania:** Python 3.12.
+**Requirements:** Python 3.12.
 
 ```powershell
 cd windows
 py -3.12 -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements-dev.txt
-python -m macfriend          # uruchomienie
-python -m pytest             # testy
+python -m macfriend          # run
+python -m pytest             # tests
 pip install pyinstaller
 python packaging\build.py    # dist\upload\MacFriend-Windows.exe
 ```
 
-Testy (81) sprawdzają: geometrię smoczka zgodną ze Swiftem, rysowanie każdej kombinacji różków, ogona
-i dodatków, pixel art (tylko pełne albo przezroczyste piksele, ograniczone kolory, kontur), wczytywanie
-plików smoczków z Maca, fizykę (odbicie, lądowanie na podłodze i oknach, skok po paraboli), zasłonięte
-fragmenty okien, ustawienia, tryb nocny i pory roku, maszynę stanów (głaskanie, sen, radość, gonienie
-kursora), przypomnienia (liczenie tylko czasu pracy, podejście do kursora), słabą baterię, piżamkę,
-urodziny (także 29 lutego), własne ciekawostki z pliku, wersję angielską oraz edytor i Ustawienia. Budowanie `.exe` kończy się testem spakowanego programu: rysuje
-smoczka i sprawdza czcionki.
+The tests (93) check: dragon geometry matching the Swift version, drawing every combination of horns,
+tail and accessories, pixel art (only fully opaque or transparent pixels, limited colours, outline),
+loading dragon files from a Mac, physics (bouncing, landing on the floor and on windows, parabolic
+jumps), covered parts of windows, settings, night mode and seasons, the state machine (petting, sleep,
+joy, chasing the cursor), reminders (counting only working time, walking up to the cursor), low battery,
+pyjamas, birthdays (including 29 February), your own fun facts from a file, the editor and Settings, and
+languages: English by default, switching to Polish and saving the choice, and that every text in the
+Python and Swift code has both an English and a Polish version with the same placeholders. Building the
+`.exe` ends with a test of the packaged program: it draws the dragon and checks the fonts.
 
-### Wydawanie nowej wersji
+### Releasing a new version
 
-Workflow [`release.yml`](.github/workflows/release.yml) buduje uniwersalną aplikację na Maca
-(Apple Silicon + Intel) oraz `.exe` na Windowsa i publikuje `MacFriend-macOS.zip`
-i `MacFriend-Windows.exe` w Releases:
+The [`release.yml`](.github/workflows/release.yml) workflow builds a universal Mac app
+(Apple Silicon + Intel) and the Windows `.exe`, and publishes `MacFriend-macOS.zip`
+and `MacFriend-Windows.exe` in Releases:
 
 ```bash
-git tag v1.2.1
+git tag v1.5.0
 git push --tags
 ```
 
-Uruchomienie ręczne (**Actions → release → Run workflow**) tylko buduje, bez publikowania.
+A manual run (**Actions → release → Run workflow**) only builds, without publishing.
 
-### Odinstalowanie
+### Uninstall
 
-**macOS:** menu płomyka → **Zakończ**, usuń `MacFriend.app` z Aplikacji, a ustawienia i wygląd smoczka
-usuniesz poleceniami:
+**macOS:** flame menu → **Quit**, delete `MacFriend.app` from Applications, and remove the settings and
+the dragon's look with:
 
 ```bash
 defaults delete pl.macfriend.Iskra
 rm -rf ~/Library/Application\ Support/Iskra
 ```
 
-**Windows:** w Ustawieniach wyłącz autostart, potem ikona w zasobniku → **Zakończ**, usuń
-`MacFriend-Windows.exe` i folder `%APPDATA%\MacFriend` (wpisz to w pasku adresu Eksploratora).
+**Windows:** turn off open at login in Settings, then tray icon → **Quit**, delete
+`MacFriend-Windows.exe` and the `%APPDATA%\MacFriend` folder (type it into the File Explorer address bar).
 
-## Architektura
+## Architecture
 
 ```
-Iskra/                              // wersja na Maca (Swift)
-├── IskraApp.swift                  // @main, MenuBarExtra, okna Edytora i Ustawień
-├── AppModel.swift                  // wspólny stan: ustawienia, wygląd, mózg, okno
+Iskra/                              // Mac version (Swift)
+├── IskraApp.swift                  // @main, MenuBarExtra, Editor and Settings windows
+├── AppModel.swift                  // shared state: settings, appearance, brain, window
 ├── Pet/
-│   ├── PetWindowController.swift   // NSPanel, pętla ruchu, mysz, hit-testing, siadanie na oknach
-│   ├── PetBrain.swift              // maszyna stanów, decyzje z wagami, timery, dymki
-│   ├── PetPhysics.swift            // grawitacja, podłoga, ściany, lądowanie na oknach
-│   ├── PetRootView.swift           // SwiftUI nad smoczkiem: dymek i cząsteczki
-│   ├── FunFacts.swift              // ciekawostki PL/EN + własne z pliku, losowanie bez powtórek
-│   ├── Reminders.swift             // liczniki przypomnień i teksty zdarzeń
-│   └── WindowScanner.swift         // CGWindowList + przeliczanie współrzędnych
+│   ├── PetWindowController.swift   // NSPanel, movement loop, mouse, hit-testing, sitting on windows
+│   ├── PetBrain.swift              // state machine, weighted decisions, timers, bubbles
+│   ├── PetPhysics.swift            // gravity, floor, walls, landing on windows
+│   ├── PetRootView.swift           // SwiftUI above the dragon: bubble and particles
+│   ├── FunFacts.swift              // EN/PL fun facts + your own from a file, drawn without repeats
+│   ├── Reminders.swift             // reminder timers and event texts
+│   └── WindowScanner.swift         // CGWindowList + coordinate conversion
 ├── Dragon/
-│   ├── DragonAppearance.swift      // model Codable + presety + losowanie
-│   ├── AppearanceStore.swift       // zapis wyglądu i własnych presetów, import/eksport
-│   ├── DragonView.swift            // smoczek w SwiftUI (edytor, miniaturki)
-│   ├── DragonPuppet.swift          // smoczek na pulpicie: warstwy Core Animation
-│   ├── PixelArt.swift              // zamiana rysunku w pixel art + podgląd w edytorze
-│   ├── Parts/                      // Body, Head, Eyes, Horns, Wings, Tail, Accessories + geometria
-│   └── Effects/                    // iskierki, dym, serduszka, śnieg, dymek, „z z z”
+│   ├── DragonAppearance.swift      // Codable model + presets + randomising
+│   ├── AppearanceStore.swift       // saving the look and custom presets, import/export
+│   ├── DragonView.swift            // the dragon in SwiftUI (editor, thumbnails)
+│   ├── DragonPuppet.swift          // the desktop dragon: Core Animation layers
+│   ├── PixelArt.swift              // turning the drawing into pixel art + editor preview
+│   ├── Parts/                      // Body, Head, Eyes, Horns, Wings, Tail, Accessories + geometry
+│   └── Effects/                    // sparks, smoke, hearts, snow, bubble, "z z z"
 ├── Editor/EditorView.swift
 ├── Settings/SettingsStore.swift, SettingsView.swift
-└── Support/IdleMonitor.swift, Season.swift, Persistence.swift, UpdateChecker.swift (aktualizacje z GitHuba),
-            Localization.swift (tr("pl", "en")), PowerMonitor.swift (bateria)
+└── Support/IdleMonitor.swift, Season.swift, Persistence.swift, UpdateChecker.swift (updates from GitHub),
+            Localization.swift (language, tr("pl", "en")), PowerMonitor.swift (battery)
 
-windows/                            // wersja na Windows (Python + PySide6)
+windows/                            // Windows version (Python + PySide6)
 ├── macfriend/
-│   ├── app.py                      // start, ikona w zasobniku, menu, ukrywanie i przywoływanie
-│   ├── pet.py                      // przezroczyste okno, pętla ruchu, mysz, siadanie na oknach
-│   ├── brain.py                    // ta sama maszyna stanów, wagi i dymki co PetBrain.swift
-│   ├── physics.py                  // grawitacja, podłoga, ściany, lądowanie na oknach
-│   ├── drawing.py                  // wszystkie części smoczka (QPainterPath) i gładki rysunek
-│   ├── pixel.py                    // pixel art (numpy) i smoczek z warstw z animacjami „klatkowymi”
-│   ├── effects.py                  // iskierki, dym, serduszka, śnieg, pikselowy dymek
-│   ├── appearance.py               // model wyglądu zgodny z JSON-em z Maca, presety, losowanie
-│   ├── store.py                    // ustawienia, wygląd i presety w %APPDATA%\MacFriend
-│   ├── system.py                   // WinAPI: okna, bezczynność, bateria, efekty animacji, kliknięcia, autostart
-│   ├── reminders.py                // liczniki przypomnień i teksty zdarzeń
-│   ├── i18n.py                     // język: tr("pl", "en")
+│   ├── app.py                      // startup, tray icon, menu, hiding and summoning
+│   ├── pet.py                      // transparent window, movement loop, mouse, sitting on windows
+│   ├── brain.py                    // the same state machine, weights and bubbles as PetBrain.swift
+│   ├── physics.py                  // gravity, floor, walls, landing on windows
+│   ├── drawing.py                  // all dragon parts (QPainterPath) and the smooth drawing
+│   ├── pixel.py                    // pixel art (numpy) and the layered dragon with frame-by-frame animations
+│   ├── effects.py                  // sparks, smoke, hearts, snow, pixel bubble
+│   ├── appearance.py               // appearance model compatible with the Mac JSON, presets, randomising
+│   ├── store.py                    // settings, appearance and presets in %APPDATA%\MacFriend
+│   ├── system.py                   // WinAPI: windows, idle time, battery, animation effects, clicks, login item
+│   ├── reminders.py                // reminder timers and event texts
+│   ├── i18n.py                     // language: tr("pl", "en")
 │   ├── editor.py, settings_window.py, theme.py
-│   ├── updates.py                  // sprawdzanie aktualizacji (GitHub Releases)
-│   └── funfacts.py                 // te same 92 ciekawostki (PL i EN) + własne z pliku
+│   ├── updates.py                  // update check (GitHub Releases)
+│   └── funfacts.py                 // the same 92 fun facts (EN and PL) + your own from a file
 ├── tests/                          // pytest
 └── packaging/                      // PyInstaller → MacFriend-Windows.exe
 ```
 
-**Rysunek.** Każda część smoczka to ścieżka w przestrzeni projektowej 100×100. Nie ma żadnych plików
-graficznych. Ten sam kod rysuje smoczka w edytorze (gładko, z płynnymi animacjami) i na pulpicie
-(każda część osobno, w małej rozdzielczości, jako pixel art).
+**Drawing.** Every part of the dragon is a path in a 100×100 design space. There are no image files.
+The same code draws the dragon in the editor (smooth, with fluid animations) and on the desktop
+(each part separately, at low resolution, as pixel art).
 
-**Pixel art.** Każda część jest rysowana w płótnie o szerokości 52 pikseli i „czyszczona”: piksel jest albo
-pełny, albo przezroczysty (próg alfy), kolory są ograniczone do 8 poziomów na kanał, a wokół kształtu
-powstaje kontur z przyciemnionego koloru sąsiada. Po powiększeniu bez wygładzania piksele są ostre.
-Animacje to dwie klatki na zmianę, a krok i przesunięcia nóżek są zaokrąglane do całych pikseli.
+**Pixel art.** Each part is drawn on a canvas 52 pixels wide and "cleaned up": a pixel is either fully
+opaque or transparent (alpha threshold), colours are limited to 8 levels per channel, and an outline
+in a darkened neighbouring colour is added around the shape. Scaled up without smoothing, the pixels
+stay sharp. Animations alternate two frames, and steps and leg offsets are rounded to whole pixels.
 
-**Ciekawostki.** Lista jest losowana „z worka” (bez powtórek). Pętla dymków co kilka minut wybiera
-ciekawostkę (ok. 75%) albo zwykłe zdanie. Czas wyświetlania zależy od długości tekstu (6–14 s).
+**Fun facts.** They are drawn "from a bag" (no repeats). Every few minutes the bubble loop picks a
+fun fact (about 75%) or an ordinary phrase. How long a bubble stays depends on the text length (6–14 s).
 
-**Okno.** Przezroczyste okno bez ramki, zawsze na wierzchu, tylko trochę większe od smoczka.
-Kliknięcia w przezroczyste miejsca przechodzą do programu pod spodem, dopóki kursor nie znajdzie się
-nad sylwetką smoczka (elipsa głowy i tułowia). Na Macu to `ignoresMouseEvents`, na Windowsie
-styl okna `WS_EX_TRANSPARENT`.
+**Window.** A transparent, borderless, always-on-top window only slightly larger than the dragon.
+Clicks on transparent areas pass through to the program underneath until the cursor is over the
+dragon's silhouette (an ellipse of the head and body). On a Mac that's `ignoresMouseEvents`, on Windows
+the `WS_EX_TRANSPARENT` window style.
 
-**Ruch.** Pozycja smoczka to punkt między stopami. Pętla 60 kl./s działa **tylko** podczas chodzenia,
-gonienia, skoku i spadania. Podłoga to dolna krawędź obszaru roboczego ekranu (nad Dockiem albo paskiem
-zadań). Smoczek przenosi się na monitor, na którym jest kursor.
+**Movement.** The dragon's position is the point between its feet. The 60 fps loop runs **only** while
+walking, chasing, jumping and falling. The floor is the bottom edge of the screen's work area (above the
+Dock or the taskbar). The dragon moves to the display the cursor is on.
 
-**Siadanie na oknach.** Aplikacja czyta wyłącznie prostokąty zwykłych okien (na Windowsie: widocznych,
-niezminimalizowanych i nie z innego pulpitu wirtualnego) i odejmuje fragmenty krawędzi zasłonięte przez
-okna wyżej w stosie. Nigdy nie czyta tytułów ani zawartości okien. Siedząc na oknie, smoczek co sekundę
-sprawdza, czy okno nadal tam jest. Gdy okno się rusza, sprawdza częściej i „jedzie” razem z nim.
-Gdy okno zniknie albo zostanie zasłonięte, smoczek spada.
+**Sitting on windows.** The app reads only the rectangles of regular windows (on Windows: visible,
+not minimised and not on another virtual desktop) and subtracts edge segments covered by windows higher
+in the stack. It never reads window titles or contents. While sitting on a window, the dragon checks
+every second that the window is still there. When the window moves, it checks more often and "rides"
+along with it. When the window disappears or gets covered, the dragon falls.
 
-**Zachowanie.** Maszyna stanów: `idle`, `walking`, `sitting`, `sittingOnWindow`, `chasingCursor`,
-`sleepy`, `sleeping`, `held`, `falling`, `celebrating`, `petted`. Przejścia są losowane z wagami
-(w dzień z `idle`: 65% chodzenie, 15% siadanie, 8% skok na okno (gdy włączony), 5% ziewnięcie,
-7% rozglądanie się; wieczorem i przy słabej baterii więcej siadania i ziewania). Co 5 s smoczek sprawdza
-bezczynność użytkownika, liczniki przypomnień, piżamkę i urodziny, a co 30 s baterię.
+**Behaviour.** State machine: `idle`, `walking`, `sitting`, `sittingOnWindow`, `chasingCursor`,
+`sleepy`, `sleeping`, `held`, `falling`, `celebrating`, `petted`. Transitions are drawn with weights
+(during the day from `idle`: 65% walking, 15% sitting, 8% jumping onto a window (when enabled), 5% yawning,
+7% looking around; in the evening and on low battery more sitting and yawning). Every 5 s the dragon
+checks user idle time, reminder timers, pyjamas and birthday, and every 30 s the battery.
 
-**Przypomnienie.** Gdy licznik dojdzie do celu, a smoczek odpoczywa albo spaceruje, idzie (1,8× szybciej)
-na podłogę obok kursora, od swojej strony, odwraca się do niego i mówi przypomnienie przez 9 s. Złapany,
-w locie albo w trakcie gonitwy czeka na lepszą chwilę.
+**Reminders.** When a timer reaches its target and the dragon is resting or walking, it goes (1.8× faster)
+to the floor next to the cursor, from its own side, turns to face it and shows the reminder for 9 s. If it's
+being held, flying or chasing, it waits for a better moment.
 
-**Języki.** Każdy tekst jest zapisany parą `tr("po polsku", "in English")`. Zmiana języka w Ustawieniach
-od razu przebudowuje okna i menu, a nowe dymki są już w nowym języku.
+**Languages.** Every text is written as a pair `tr("po polsku", "in English")`. The language comes only from
+Settings (English when nothing is saved). Changing it rebuilds the windows and the menu at once, and new
+bubbles are already in the new language.
 
-## Prywatność i bezpieczeństwo
+## Privacy and security
 
-- Jedyne połączenie to sprawdzenie aktualizacji: jedno zapytanie do `api.github.com` o najnowsze wydanie,
-  bez żadnych Twoich danych. Bez internetu smoczek działa normalnie. Automatyczne sprawdzanie wyłączysz
-  zmienną środowiskową `SMILEYY_NO_UPDATE_CHECK=1`.
-- Nie wymaga uprawnień **Dostępności** ani **Nagrywania ekranu** (macOS) ani uprawnień administratora (Windows).
-- Nie odczytuje tytułów ani zawartości okien innych aplikacji, tylko ich prostokąty.
-- Data urodzin, poziom baterii i własne ciekawostki zostają na komputerze: nic z tego nie jest nigdzie
-  wysyłane. Stan baterii jest odczytywany bez żadnych uprawnień.
-- Szanuje systemowe ograniczenie animacji: wyłącza animacje ciągłe (zostaje mruganie),
-  rzadziej chodzi i nie goni kursora.
+- The only connection is the update check: a single request to `api.github.com` for the latest release,
+  with none of your data. Without the internet the dragon works normally. You can turn off the automatic
+  check with the environment variable `SMILEYY_NO_UPDATE_CHECK=1`.
+- It needs no **Accessibility** or **Screen Recording** permissions (macOS) and no administrator rights (Windows).
+- It doesn't read the titles or contents of other apps' windows, only their rectangles.
+- Your birthday, battery level and own fun facts stay on your computer: none of it is sent anywhere.
+  The battery state is read without any permissions.
+- It respects the system's reduce-motion setting: continuous animations are turned off (blinking stays),
+  it walks less often and doesn't chase the cursor.
 
-## Wymiana smoczkami
+## Sharing dragons
 
-W edytorze: **Eksportuj do pliku…** zapisuje smoczka jako `.json`, a **Importuj z pliku…** wczytuje go
-i dodaje do presetów. Plik ma ten sam format na Macu i na Windowsie, więc smoczka zrobionego na jednym
-systemie wczytasz na drugim. Importowane wartości są przycinane do bezpiecznych zakresów, a brakujące
-pola dostają wartości domyślne.
+In the editor, **Export to file…** saves the dragon as a `.json` file, and **Import from file…** loads one
+and adds it to your presets. The file format is the same on Mac and Windows, so a dragon made on one
+system loads on the other. Imported values are clamped to safe ranges, and missing fields get default
+values.
 
-## Licencja
+## License
 
-[MIT](LICENSE): możesz używać, zmieniać i rozpowszechniać ten kod, jeśli zostawisz informację o autorze.
+[MIT](LICENSE): you may use, modify and distribute this code as long as you keep the copyright notice.
 
-Czcionki [Space Grotesk](https://github.com/floriankarsten/space-grotesk) i
-[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) są na licencji SIL Open Font License
-(pliki licencji w `Iskra/Resources/Fonts` i `windows/macfriend/assets/fonts`).
+The [Space Grotesk](https://github.com/floriankarsten/space-grotesk) and
+[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) fonts are licensed under the SIL Open Font
+License (license files in `Iskra/Resources/Fonts` and `windows/macfriend/assets/fonts`).
 
 ---
 
-<p align="center">Zrobione przez <a href="https://smileyypk.github.io">Smileyy</a> · więcej aplikacji na <a href="https://smileyypk.github.io">smileyypk.github.io</a></p>
+<p align="center">Made by <a href="https://smileyypk.github.io">Smileyy</a> · more apps at <a href="https://smileyypk.github.io">smileyypk.github.io</a></p>
