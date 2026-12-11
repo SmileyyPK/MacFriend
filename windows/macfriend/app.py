@@ -245,9 +245,9 @@ class MacFriendApp:
 def run() -> int:
     if not system.single_instance():
         import ctypes
-        from .i18n import system_language
-        text = ("MacFriend już działa. Ikona smoczka jest w zasobniku obok zegara." if system_language() == "pl"
-                else "MacFriend is already running. The dragon icon is in the tray next to the clock.")
+        Settings(system.data_dir())  # tylko odczyt: ustawia zapisany język
+        text = tr("MacFriend już działa. Ikona smoczka jest w zasobniku obok zegara.",
+                  "MacFriend is already running. The dragon icon is in the tray next to the clock.")
         ctypes.windll.user32.MessageBoxW(None, text, "MacFriend", 0x40)
         return 0
     qt = QApplication(sys.argv)

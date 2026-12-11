@@ -1,37 +1,24 @@
-"""Język interfejsu i dymków: polski albo angielski (odpowiednik Localization.swift).
+"""Język interfejsu i dymków: angielski (domyślny) albo polski (odpowiednik Localization.swift).
 
-Teksty są zapisane parami w kodzie: `tr("Zapisz", "Save")`.
+Teksty są zapisane parami w kodzie: `tr("Zapisz", "Save")` – polski, potem angielski.
+Języka systemu nie wykrywamy: bez zapisanego wyboru aplikacja mówi po angielsku.
 """
 
 from __future__ import annotations
 
-import locale
-import os
-import sys
+# Nazwa języka zawsze w nim samym, żeby każdy znalazł swój. Kolejność = kolejność w menu.
+LANGUAGES = {"english": ("English", "English"), "polish": ("Polski", "Polski")}
+DEFAULT_LANGUAGE = "english"
 
-LANGUAGES = {"automatic": ("Jak w systemie", "Same as system"), "polish": ("Polski", "Polski"),
-             "english": ("English", "English")}
-
-_current = "pl"
+_current = "en"
 
 
-def system_language() -> str:
-    """Polski, gdy system albo region jest polski; w pozostałych przypadkach angielski."""
-    if sys.platform == "win32":
-        import ctypes
-        k = ctypes.windll.kernel32
-        lang_ids = (k.GetUserDefaultUILanguage(), k.GetUserDefaultLangID())
-        return "pl" if any(lid & 0x3FF == 0x15 for lid in lang_ids) else "en"  # 0x15 = LANG_POLISH
-    names = [os.environ.get(v, "") for v in ("LC_ALL", "LC_MESSAGES", "LANG")]
-    names.append(locale.getlocale()[0] or "")
-    return "pl" if any(n.lower().startswith("pl") for n in names) else "en"
+def resolve(choice: object) -> str:
+    """Kod języka dla zapisanego wyboru; brak, nieznany albo stary „automatic” → angielski."""
+    return "pl" if choice == "polish" else "en"
 
 
-def resolve(choice: str) -> str:
-    return {"polish": "pl", "english": "en"}.get(choice) or system_language()
-
-
-def set_language(choice: str) -> None:
+def set_language(choice: object) -> None:
     global _current
     _current = resolve(choice)
 

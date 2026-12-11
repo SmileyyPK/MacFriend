@@ -44,7 +44,7 @@ DEFAULTS: dict[str, Any] = {
     "seasonalSummer": True,
     "seasonalAutumn": True,
     "seasonMode": "automatic",
-    "language": "automatic",
+    "language": i18n.DEFAULT_LANGUAGE,
     "waterReminder": True,
     "waterEveryMinutes": 60,
     "breakReminder": True,
