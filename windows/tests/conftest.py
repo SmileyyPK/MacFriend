@@ -38,8 +38,11 @@ def wait_until(qapp, condition, timeout: float = 6.0) -> bool:
 
 
 @pytest.fixture(autouse=True)
-def polish_system(monkeypatch):
-    """Testy zakładają polski system (CI na Windowsie jest po angielsku)."""
-    from macfriend import i18n
-    monkeypatch.setattr(i18n, "system_language", lambda: "pl")
-    i18n.set_language("automatic")
+def polish_ui(monkeypatch):
+    """Większość testów sprawdza polskie teksty, więc nowe ustawienia w testach są po polsku.
+    Prawdziwy domyślny angielski sprawdza test_i18n.py."""
+    from macfriend import i18n, store
+    monkeypatch.setitem(store.DEFAULTS, "language", "polish")
+    i18n.set_language("polish")
+    yield
+    i18n.set_language(i18n.DEFAULT_LANGUAGE)
