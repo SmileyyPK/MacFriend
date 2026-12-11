@@ -24,15 +24,66 @@ struct IskraApp: App {
         .windowResizability(.contentMinSize)
         .defaultSize(width: 940, height: 700)
 
-        Settings {
-            SettingsView(model: AppModel.shared)
-        }
     }
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
+        let hub = HubArguments(CommandLine.arguments.dropFirst())
+        if let language = hub.language {
+            AppModel.shared.settings.language = language  // zapis jak wybór w Ustawieniach
+        }
         AppModel.shared.start()
+        if hub.settings {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { SettingsWindow.shared.show() }
+        }
+    }
+}
+
+/// Argumenty, z którymi SmileyyHub uruchamia moduły: `--settings` (od razu Ustawienia)
+/// i `--language en|pl` (język interfejsu, zapisywany). Nieznany język jest pomijany.
+struct HubArguments {
+    var settings = false
+    var language: AppLanguage?
+
+    init<S: Sequence>(_ arguments: S) where S.Element == String {
+        var iterator = arguments.makeIterator()
+        while let argument = iterator.next() {
+            var value: String?
+            if argument == "--settings" {
+                settings = true
+            } else if argument == "--language" {
+                value = iterator.next()
+            } else if argument.hasPrefix("--language=") {
+                value = String(argument.dropFirst("--language=".count))
+            }
+            switch value?.lowercased() {
+            case "en": language = .english
+            case "pl": language = .polish
+            default: break
+            }
+        }
+    }
+}
+
+/// Okno Ustawień. Otwieramy je sami (menu i SmileyyHub), bo scena `Settings` w SwiftUI
+/// od macOS 14 nie daje się otworzyć spoza widoku w menu.
+@MainActor
+final class SettingsWindow {
+    static let shared = SettingsWindow()
+    private var window: NSWindow?
+
+    func show() {
+        if window == nil {
+            let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(model: AppModel.shared)))
+            window.styleMask = [.titled, .closable, .miniaturizable]
+            window.isReleasedWhenClosed = false
+            window.center()
+            self.window = window
+        }
+        window?.title = tr("Ustawienia MacFriend", "MacFriend Settings")
+        NSApp.activate()
+        window?.makeKeyAndOrderFront(nil)
     }
 }
 
@@ -40,7 +91,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 private struct MenuContent: View {
     let model: AppModel
     @Environment(\.openWindow) private var openWindow
-    @Environment(\.openSettings) private var openSettings
 
     var body: some View {
         // Odczyt języka: menu przebudowuje się po jego zmianie.
@@ -65,8 +115,7 @@ private struct MenuContent: View {
             openWindow(id: "editor")
         }
         Button(tr("Ustawienia…", "Settings…")) {
-            NSApp.activate()
-            openSettings()
+            SettingsWindow.shared.show()
         }
         .keyboardShortcut(",")
         if let release = model.updateRelease {
