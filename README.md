@@ -157,6 +157,10 @@ cursor is on another display, it gives the reminder where it is.
 celebrated on 28 February in non-leap years. **Restore defaults** leaves the language and your birthday
 untouched.
 
+**Started from [SmileyyHub](https://github.com/SmileyyPK/SmileyyHub).** The hub passes `--language en|pl`
+(saved like **Language** in Settings) and, for **Open full settings**, `--settings`: the dragon appears and the
+Settings window opens right away. The same on macOS and Windows.
+
 ## 📝 Your own fun facts
 
 Settings → **Bubbles** → **My fun facts** → **Open file**. The first time, the app creates the file with
