@@ -5,7 +5,7 @@
 <h1 align="center">MacFriend</h1>
 
 <p align="center">
-  <b>Iskra, a pixel-art dragon for your macOS and Windows desktop.</b><br>
+  <b>Spark, a pixel-art dragon for your macOS and Windows desktop.</b><br>
   It strolls along the bottom of the screen, tells fun facts about the world, reminds you to drink water and take breaks, purrs when you pet it and falls asleep while you rest.
 </p>
 
@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/dragons.png" width="660" alt="Four pixel-art dragons: Iskra, Mięta in a winter hat, Jagódka with a flower and Popiołek in glasses">
+  <img src="assets/dragons.png" width="660" alt="Four pixel-art dragons: Spark, Mint in a winter hat, Berry with a flower and Ash in glasses">
 </p>
 
 ---
@@ -168,7 +168,7 @@ short instructions and opens it in a text editor:
 
 | System | File |
 |---|---|
-| macOS | `~/Library/Application Support/Iskra/fun-facts.txt` |
+| macOS | `~/Library/Application Support/MacFriend/fun-facts.txt` |
 | Windows | `%APPDATA%\MacFriend\fun-facts.txt` |
 
 ```text
@@ -197,12 +197,17 @@ art is made by the same algorithm. That's why the dragon looks identical on both
 | Language | English by default, Polish in Settings | English by default, Polish in Settings |
 | "Reduce motion" | System Settings → Accessibility | Accessibility → Visual effects → **Animation effects** |
 | Open at login | Login Items | `Run` key in the user's registry |
-| Data | `UserDefaults` and `~/Library/Application Support/Iskra` | `%APPDATA%\MacFriend` |
+| Data | `UserDefaults` and `~/Library/Application Support/MacFriend` | `%APPDATA%\MacFriend` |
 
 On both systems the dragon needs no permissions, and clicks outside its silhouette go to the programs
 underneath. Only one copy of the program can run at a time.
 
 ## Troubleshooting
+
+**The dragons have new names.** Version 1.8.0 renamed the built-in dragons: Iskra → **Spark**, Mięta → **Mint**,
+Jagódka → **Berry**, Popiołek → **Ash**. A saved dragon with one of the old names gets the new one on first start,
+and on the Mac the data folder moves from `Application Support/Iskra` to `Application Support/MacFriend`.
+Your own names and presets stay as they are.
 
 - **The dragon isn't visible:** check the flame menu → **Show dragon** or **Summon here**.
 - **Reminders come too often or not at all:** Settings → **Reminders** → every how many minutes.
@@ -301,7 +306,7 @@ the dragon's look with:
 
 ```bash
 defaults delete pl.macfriend.Iskra
-rm -rf ~/Library/Application\ Support/Iskra
+rm -rf ~/Library/Application\ Support/MacFriend
 ```
 
 **Windows:** turn off open at login in Settings, then tray icon → **Quit**, delete
