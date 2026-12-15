@@ -12,7 +12,7 @@ from PySide6.QtCore import QObject, QTimer, QUrl, Signal
 from PySide6.QtGui import QAction, QDesktopServices, QGuiApplication
 from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
-from . import APP_NAME, REPO, __version__, i18n, system, theme, updates
+from . import APP_NAME, REPO, __version__, i18n, selfupdate, system, theme, updates
 from .brain import PetBrain
 from .hub import HubArgs
 from .hub import parse as parse_hub_args
@@ -26,6 +26,7 @@ UPDATE_EVERY_MS = 24 * 60 * 60 * 1000  # smoczek mieszka na pulpicie całymi dni
 
 class _UpdateSignal(QObject):
     checked = Signal(object, object, bool)  # Release | None, błąd | None, ręcznie? (z wątku w tle)
+    self_update = Signal(str, str)  # "status" / "failed" / "quit", tekst (z wątku aktualizacji)
 
 
 class MacFriendApp:
@@ -50,6 +51,9 @@ class MacFriendApp:
         self._update_announced = ""
         self._update_signal = _UpdateSignal()
         self._update_signal.checked.connect(self._update_checked)
+        self._update_signal.self_update.connect(self._self_update_event)
+        self._update_busy = ""
+        selfupdate.language = i18n.current
         self._update_timer = QTimer()
         self._update_timer.setInterval(UPDATE_EVERY_MS)
         self._update_timer.timeout.connect(self.check_updates)
@@ -140,9 +144,10 @@ class MacFriendApp:
         self.menu_editor.setText(tr("Edytor wyglądu…", "Appearance editor…"))
         self.menu_settings.setText(tr("Ustawienia…", "Settings…"))
         self.menu_quit.setText(tr("Zakończ", "Quit"))
-        if self.update_release:
-            v = self.update_release.version
-            self.menu_update.setText(tr(f"Pobierz nową wersję {v}…", f"Download version {v}…"))
+        if self._update_busy:
+            self.menu_update.setText(self._update_busy)
+        elif self.update_release:
+            self.menu_update.setText(selfupdate.t("install_version", version=self.update_release.version))
         else:
             self.menu_update.setText(tr(f"Sprawdź aktualizacje (v{__version__})…", f"Check for updates (v{__version__})…"))
 
@@ -153,10 +158,25 @@ class MacFriendApp:
                                     lambda found, error: self._update_signal.checked.emit(found, error, manual))
 
     def update_clicked(self) -> None:
-        if self.update_release:
-            QDesktopServices.openUrl(QUrl(self.update_release.download_url))
-        else:
+        """Pobiera nową wersję, podmienia aplikację i uruchamia ją ponownie (bez możliwości: przeglądarka)."""
+        if not self.update_release:
             self.check_updates(manual=True)
+            return
+        emit = self._update_signal.self_update.emit
+        if selfupdate.update_or_open(self.update_release, lambda url: QDesktopServices.openUrl(QUrl(url)),
+                                     lambda text: emit("status", text), lambda: emit("quit", ""),
+                                     on_failed=lambda text: emit("failed", text)):
+            self.menu_update.setEnabled(False)
+
+    def _self_update_event(self, kind: str, text: str) -> None:
+        if kind == "quit":
+            self.quit()
+            return
+        self._update_busy = "" if kind == "failed" else text
+        if kind == "failed":
+            self.menu_update.setEnabled(True)
+            self._notify("MacFriend", text)
+        self._update_menu()
 
     def _notify(self, title: str, text: str) -> None:
         if self.tray is not None and QSystemTrayIcon.supportsMessages():

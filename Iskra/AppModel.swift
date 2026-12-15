@@ -16,6 +16,7 @@ final class AppModel {
 
     /// Nowsze wydanie z GitHuba (wtedy menu ma pozycję „Pobierz nową wersję”).
     private(set) var updateRelease: AppRelease?
+    private(set) var updateStatus = ""   // postęp aktualizacji jednym kliknięciem (pusty, gdy nic się nie dzieje)
     @ObservationIgnored private var announcedUpdate = ""
 
     private init() {
@@ -60,7 +61,7 @@ final class AppModel {
             } else if let release, release.version != announcedUpdate {
                 announcedUpdate = release.version
                 // Sprawdzenie w tle: mówi smoczek, a przycisk czeka w menu.
-                brain.say(tr("🔥 Jest nowa wersja \(release.version)!\nPobierz ją z menu w pasku menu.", "🔥 Version \(release.version) is out!\nGet it from the menu bar menu."), duration: 8)
+                brain.say(tr("🔥 Jest nowa wersja \(release.version)!\nZaktualizuj ją z menu w pasku menu.", "🔥 Version \(release.version) is out!\nUpdate from the menu bar menu."), duration: 8)
             } else if manual {
                 alert(title: tr("Masz najnowszą wersję", "You're up to date"), text: tr("MacFriend \(UpdateChecker.currentVersion) jest aktualny.", "MacFriend \(UpdateChecker.currentVersion) is the latest version."))
             }
@@ -69,15 +70,20 @@ final class AppModel {
         }
     }
 
+    /// Pobiera nową wersję, podmienia aplikację i uruchamia ją ponownie (bez możliwości: przeglądarka).
     func downloadUpdate() {
-        if let release = updateRelease { NSWorkspace.shared.open(release.downloadURL) }
+        guard let release = updateRelease else { return }
+        SelfUpdater.updateOrOpen(release, status: { [weak self] in self?.updateStatus = $0 }, failed: { [weak self] text in
+            self?.updateStatus = ""
+            self?.alert(title: tr("Nie udało się zaktualizować", "Couldn't update"), text: text)
+        })
     }
 
     private func askToDownload(_ release: AppRelease) {
         let alert = NSAlert()
         alert.messageText = tr("Nowa wersja \(release.version)", "New version \(release.version)")
-        alert.informativeText = tr("Pobierz ją i zastąp MacFriend w folderze Aplikacje. Wygląd i ustawienia smoczka zostaną.", "Download it and replace MacFriend in your Applications folder. Your dragon's look and settings will stay.")
-        alert.addButton(withTitle: tr("Pobierz", "Download"))
+        alert.informativeText = tr("MacFriend pobierze ją, podmieni się i uruchomi ponownie. Wygląd i ustawienia smoczka zostaną.", "MacFriend will download it, replace itself and start again. Your dragon's look and settings will stay.")
+        alert.addButton(withTitle: SelfUpdater.installTitle)
         alert.addButton(withTitle: tr("Później", "Later"))
         NSApp.activate()
         if alert.runModal() == .alertFirstButtonReturn { downloadUpdate() }

@@ -118,8 +118,10 @@ private struct MenuContent: View {
             SettingsWindow.shared.show()
         }
         .keyboardShortcut(",")
-        if let release = model.updateRelease {
-            Button(tr("Pobierz nową wersję \(release.version)…", "Download version \(release.version)…")) { model.downloadUpdate() }
+        if !model.updateStatus.isEmpty {
+            Button(model.updateStatus) {}.disabled(true)
+        } else if let release = model.updateRelease {
+            Button(SelfUpdater.installTitle(version: release.version)) { model.downloadUpdate() }
         } else {
             Button(tr("Sprawdź aktualizacje…", "Check for updates…")) { Task { await model.checkForUpdates() } }
         }
