@@ -87,9 +87,9 @@ enum TailTip: String, Codable, CaseIterable, Identifiable {
 
 /// Pełny opis wyglądu smoczka. Jedna struktura, zapisywana jako JSON
 /// w `~/Library/Application Support/Iskra/` i wymieniana przez eksport/import.
-/// Domyślne wartości = smoczek „Iskra”.
+/// Domyślne wartości = smoczek „Spark”.
 struct DragonAppearance: Codable, Equatable {
-    var name: String = "Iskra"
+    var name: String = "Spark"
 
     // Kolory
     var bodyColor = RGBA(hex: 0xF4A259)
@@ -146,7 +146,7 @@ struct DragonAppearance: Codable, Equatable {
         }
         var a = self
         a.name = String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(24))
-        if a.name.isEmpty { a.name = "Smoczek" }
+        if a.name.isEmpty { a.name = "Dragon" }
         a.size = clamp(size, Self.sizeRange)
         a.plumpness = clamp(plumpness, Self.plumpnessRange)
         a.headSize = clamp(headSize, Self.headSizeRange)
@@ -212,12 +212,12 @@ extension DragonAppearance {
 
 extension DragonAppearance {
     /// Iskra — bursztynowy smoczek-niemowlak (domyślny).
-    static let iskra = DragonAppearance()
+    static let spark = DragonAppearance()
 
-    /// Mięta — miętowy, z okrągłymi różkami i błękitnym płomykiem.
-    static let mieta: DragonAppearance = {
+    /// Mint — miętowy, z okrągłymi różkami i błękitnym płomykiem.
+    static let mint: DragonAppearance = {
         var a = DragonAppearance()
-        a.name = "Mięta"
+        a.name = "Mint"
         a.bodyColor = RGBA(hex: 0x8ED8B5)
         a.bellyColor = RGBA(hex: 0xEAFBF2)
         a.wingColor = RGBA(hex: 0xBDEBD6)
@@ -231,10 +231,10 @@ extension DragonAppearance {
         return a
     }()
 
-    /// Jagódka — fioletowa, z serduszkiem na ogonie i kokardką.
-    static let jagodka: DragonAppearance = {
+    /// Berry — fioletowa, z serduszkiem na ogonie i kokardką.
+    static let berry: DragonAppearance = {
         var a = DragonAppearance()
-        a.name = "Jagódka"
+        a.name = "Berry"
         a.bodyColor = RGBA(hex: 0x9F86D6)
         a.bellyColor = RGBA(hex: 0xF0E8FF)
         a.wingColor = RGBA(hex: 0xC9B6F0)
@@ -249,10 +249,10 @@ extension DragonAppearance {
         return a
     }()
 
-    /// Popiołek — szary, z zakręconymi różkami, grotem na ogonie i szalikiem.
-    static let popiolek: DragonAppearance = {
+    /// Ash — szary, z zakręconymi różkami, grotem na ogonie i szalikiem.
+    static let ash: DragonAppearance = {
         var a = DragonAppearance()
-        a.name = "Popiołek"
+        a.name = "Ash"
         a.bodyColor = RGBA(hex: 0x9EA3AB)
         a.bellyColor = RGBA(hex: 0xE7E9EC)
         a.wingColor = RGBA(hex: 0xC5C9CF)
@@ -270,7 +270,7 @@ extension DragonAppearance {
         return a
     }()
 
-    static let builtInPresets: [DragonAppearance] = [.iskra, .mieta, .jagodka, .popiolek]
+    static let builtInPresets: [DragonAppearance] = [.spark, .mint, .berry, .ash]
 }
 
 // MARK: - Losowanie
@@ -330,5 +330,20 @@ extension DragonAppearance {
             roll -= weight
         }
         return items[items.count - 1].0
+    }
+}
+
+// MARK: - Dawne imiona
+
+extension DragonAppearance {
+    /// Polskie imiona wbudowanych smoczków sprzed wersji 1.8.0 i ich angielskie odpowiedniki.
+    static let legacyNames = ["Iskra": "Spark", "Mięta": "Mint", "Jagódka": "Berry", "Popiołek": "Ash"]
+
+    /// Kopia z angielskim imieniem, gdy zapisany smoczek nosi jeszcze dawne imię wbudowanego presetu.
+    func withEnglishName() -> DragonAppearance {
+        guard let english = Self.legacyNames[name] else { return self }
+        var a = self
+        a.name = english
+        return a
     }
 }

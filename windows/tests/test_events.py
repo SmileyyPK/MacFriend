@@ -5,7 +5,7 @@ import datetime as dt
 import pytest
 
 from macfriend import i18n
-from macfriend.appearance import ISKRA, SeasonalExtras
+from macfriend.appearance import SPARK, SeasonalExtras
 from macfriend.brain import PetBrain
 from macfriend.funfacts import ENGLISH, POLISH, FunFacts, parse
 from macfriend.reminders import ReminderClock
@@ -154,7 +154,7 @@ def test_event_hats_render(qapp):
         img = QImage(100, 100, QImage.Format_ARGB32_Premultiplied)
         img.fill(0)
         qp = QPainter(img)
-        draw_dragon(qp, ISKRA, Pose(), extras, IdleMotion(), False)
+        draw_dragon(qp, SPARK, Pose(), extras, IdleMotion(), False)
         qp.end()
         return img
     plain = render(SeasonalExtras())

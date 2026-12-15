@@ -19,7 +19,7 @@ final class AppearanceStore {
     private(set) var customPresets: [SavedPreset]
 
     init() {
-        current = Persistence.load(DragonAppearance.self, from: Self.appearanceFile)?.sanitized() ?? .iskra
+        current = Persistence.load(DragonAppearance.self, from: Self.appearanceFile)?.sanitized().withEnglishName() ?? .spark
         customPresets = Persistence.load([SavedPreset].self, from: Self.presetsFile) ?? []
     }
 

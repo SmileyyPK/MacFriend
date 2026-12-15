@@ -83,8 +83,8 @@ BOOL_FIELDS = ("blush", "freckles", "bellyStripes", "fangs", "scarf", "hat", "bo
 
 @dataclass(frozen=True)
 class DragonAppearance:
-    """Domyślne wartości = smoczek „Iskra”."""
-    name: str = "Iskra"
+    """Domyślne wartości = smoczek „Spark”."""
+    name: str = "Spark"
 
     bodyColor: RGBA = RGBA.hex(0xF4A259)
     bellyColor: RGBA = RGBA.hex(0xFCE8C8)
@@ -127,7 +127,7 @@ class DragonAppearance:
         """Kopia z wartościami w bezpiecznych zakresach (np. po imporcie z pliku)."""
         changes: dict[str, Any] = {}
         name = str(self.name).strip()[:24]
-        changes["name"] = name or "Smoczek"
+        changes["name"] = name or "Dragon"
         for key, (low, high) in RANGES.items():
             x = getattr(self, key)
             changes[key] = min(max(float(x), low), high) if isinstance(x, (int, float)) and math.isfinite(x) else 1.0
@@ -219,25 +219,25 @@ class DragonAppearance:
 
 # ---------- presety ----------
 
-ISKRA = DragonAppearance()
+SPARK = DragonAppearance()
 
-MIETA = DragonAppearance(
-    name="Mięta", bodyColor=RGBA.hex(0x8ED8B5), bellyColor=RGBA.hex(0xEAFBF2), wingColor=RGBA.hex(0xBDEBD6),
+MINT = DragonAppearance(
+    name="Mint", bodyColor=RGBA.hex(0x8ED8B5), bellyColor=RGBA.hex(0xEAFBF2), wingColor=RGBA.hex(0xBDEBD6),
     hornColor=RGBA.hex(0xFFFBEA), eyeColor=RGBA.hex(0x23413A), flameColor=RGBA.hex(0x5EC4F0),
     hornStyle="short", hornLength=0.65, plumpness=1.12, freckles=False)
 
-JAGODKA = DragonAppearance(
-    name="Jagódka", bodyColor=RGBA.hex(0x9F86D6), bellyColor=RGBA.hex(0xF0E8FF), wingColor=RGBA.hex(0xC9B6F0),
+BERRY = DragonAppearance(
+    name="Berry", bodyColor=RGBA.hex(0x9F86D6), bellyColor=RGBA.hex(0xF0E8FF), wingColor=RGBA.hex(0xC9B6F0),
     hornColor=RGBA.hex(0xFFF0F6), eyeColor=RGBA.hex(0x2A1D3C), flameColor=RGBA.hex(0xFF6FA8),
     tailTip="heart", hornLength=0.9, eyeSize=1.12, bow=True, bowColor=RGBA.hex(0xFF8DBF))
 
-POPIOLEK = DragonAppearance(
-    name="Popiołek", bodyColor=RGBA.hex(0x9EA3AB), bellyColor=RGBA.hex(0xE7E9EC), wingColor=RGBA.hex(0xC5C9CF),
+ASH = DragonAppearance(
+    name="Ash", bodyColor=RGBA.hex(0x9EA3AB), bellyColor=RGBA.hex(0xE7E9EC), wingColor=RGBA.hex(0xC5C9CF),
     hornColor=RGBA.hex(0xEFE6D2), eyeColor=RGBA.hex(0x1F2329), flameColor=RGBA.hex(0xFFB13B),
     hornStyle="curled", tailTip="arrow", headSize=0.95, plumpness=0.95, freckles=False, fangs=True,
     scarf=True, scarfColor=RGBA.hex(0x5B7DB1))
 
-BUILT_IN_PRESETS = [ISKRA, MIETA, JAGODKA, POPIOLEK]
+BUILT_IN_PRESETS = [SPARK, MINT, BERRY, ASH]
 
 
 @dataclass(frozen=True)
@@ -256,3 +256,13 @@ class SeasonalExtras:
 
 
 NO_EXTRAS = SeasonalExtras()
+
+
+# Polskie imiona wbudowanych smoczków sprzed wersji 1.8.0 i ich angielskie odpowiedniki.
+LEGACY_NAMES = {"Iskra": "Spark", "Mięta": "Mint", "Jagódka": "Berry", "Popiołek": "Ash"}
+
+
+def with_english_name(appearance: DragonAppearance) -> DragonAppearance:
+    """Kopia z angielskim imieniem, gdy zapisany smoczek nosi jeszcze dawne imię wbudowanego presetu."""
+    english = LEGACY_NAMES.get(appearance.name)
+    return appearance.with_(name=english) if english else appearance

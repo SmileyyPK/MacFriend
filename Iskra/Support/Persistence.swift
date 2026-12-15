@@ -1,14 +1,27 @@
 import Foundation
 
-/// Zapis i odczyt plików JSON w `~/Library/Application Support/Iskra/`.
+/// Zapis i odczyt plików JSON w `~/Library/Application Support/MacFriend/`.
 enum Persistence {
     /// Katalog danych aplikacji (tworzony przy pierwszym użyciu).
     static var directory: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
-        let dir = base.appendingPathComponent("Iskra", isDirectory: true)
+        let dir = base.appendingPathComponent("MacFriend", isDirectory: true)
+        moveLegacyFolder(from: base.appendingPathComponent(legacyFolder, isDirectory: true), to: dir)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
+    }
+
+    /// Dawna nazwa folderu danych (do wersji 1.7: imię smoczka „Iskra”).
+    static let legacyFolder = "Iskra"
+
+    /// Przenosi stary folder danych, jeśli nowego jeszcze nie ma. Zwraca `true`, gdy coś przeniesiono.
+    @discardableResult
+    static func moveLegacyFolder(from old: URL, to new: URL, fileManager: FileManager = .default) -> Bool {
+        var isDir: ObjCBool = false
+        guard !fileManager.fileExists(atPath: new.path),
+              fileManager.fileExists(atPath: old.path, isDirectory: &isDir), isDir.boolValue else { return false }
+        return (try? fileManager.moveItem(at: old, to: new)) != nil
     }
 
     static func url(_ name: String) -> URL {
@@ -32,7 +45,7 @@ enum Persistence {
             let data = try encoder.encode(value)
             try data.write(to: url(name), options: .atomic)
         } catch {
-            NSLog("Iskra: nie udało się zapisać \(name): \(error.localizedDescription)")
+            NSLog("MacFriend: nie udało się zapisać \(name): \(error.localizedDescription)")
         }
     }
 }

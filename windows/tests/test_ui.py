@@ -2,7 +2,7 @@
 
 import pytest
 
-from macfriend.appearance import BUILT_IN_PRESETS, ISKRA
+from macfriend.appearance import BUILT_IN_PRESETS, SPARK
 from tests.conftest import pump, wait_until
 
 
@@ -63,11 +63,11 @@ def test_editor_changes_and_saves(app, qapp):
         editor._set_mode(mode)
         pump(qapp, 0.05)
     editor._save()
-    assert app.appearance.current.name == "Mięta" and app.appearance.current.crown
+    assert app.appearance.current.name == "Mint" and app.appearance.current.crown
     assert not editor.save_button.isEnabled()
     editor._add_preset()
     assert len(app.appearance.custom_presets) == 1
-    editor._load(ISKRA)
+    editor._load(SPARK)
 
 
 def test_settings_window(app):

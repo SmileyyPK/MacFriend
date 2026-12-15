@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// MacFriend — smoczek Iskra mieszkający na pulpicie.
+/// MacFriend — smoczek Spark mieszkający na pulpicie.
 /// Aplikacja działa tylko w pasku menu (`LSUIElement = YES`).
 @main
 struct IskraApp: App {

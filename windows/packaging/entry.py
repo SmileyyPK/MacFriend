@@ -11,14 +11,14 @@ if os.environ.get("SMOKE_TEST"):  # CI: czy spakowany program ma wszystkie modu�
     import certifi
 
     from macfriend import __version__, theme, updates  # noqa: F401
-    from macfriend.appearance import ISKRA, SeasonalExtras
+    from macfriend.appearance import SPARK, SeasonalExtras
     from macfriend.pixel import full_dragon
 
     if not os.path.exists(certifi.where()):
         sys.exit("Brak certyfikatów certifi (sprawdzanie aktualizacji)")
     app = QApplication([])
     theme.apply(app)
-    image = full_dragon(ISKRA, SeasonalExtras(winter_outfit=True)).convertToFormat(QImage.Format_ARGB32)
+    image = full_dragon(SPARK, SeasonalExtras(winter_outfit=True)).convertToFormat(QImage.Format_ARGB32)
     alpha = np.frombuffer(image.constBits(), dtype=np.uint8)[3::4]
     if (alpha > 0).sum() < 600:
         sys.exit("Smoczek się nie narysował")

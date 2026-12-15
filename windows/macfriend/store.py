@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 from . import i18n
-from .appearance import ISKRA, DragonAppearance, SeasonalExtras
+from .appearance import SPARK, DragonAppearance, SeasonalExtras, with_english_name
 
 BUBBLE_FREQUENCIES = {  # tytuł (pl, en), odstęp między dymkami w sekundach
     "rare": (("Rzadko", "Rarely"), (900, 1800)),
@@ -248,9 +248,9 @@ class AppearanceStore:
         self._listeners: list[Callable[[], None]] = []
         data = _read_json(directory / "appearance.json")
         try:
-            self.current = DragonAppearance.from_json(data).sanitized() if data else ISKRA
+            self.current = with_english_name(DragonAppearance.from_json(data).sanitized()) if data else SPARK
         except ValueError:
-            self.current = ISKRA
+            self.current = SPARK
         self.custom_presets: list[SavedPreset] = []
         for item in _read_json(directory / "presets.json") or []:
             try:

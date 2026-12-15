@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (QColorDialog, QFileDialog, QFrame, QGridLayout, Q
 
 from . import theme
 from .i18n import tr
-from .appearance import (BUILT_IN_PRESETS, HORN_STYLES, ISKRA, NO_EXTRAS, RANGES, RGBA, TAIL_TIPS,
+from .appearance import (BUILT_IN_PRESETS, HORN_STYLES, SPARK, NO_EXTRAS, RANGES, RGBA, TAIL_TIPS,
                          DragonAppearance, SeasonalExtras)
 from .drawing import Geometry, IdleMotion, Pose, draw_dragon
 from .effects import ParticleEmitter
@@ -330,14 +330,14 @@ class EditorWindow(QWidget):
         col.setContentsMargins(32, 14, 32, 32)
         col.setSpacing(30)
         col.addWidget(theme.brand_bar("MacFriend", tr("Edytor · Windows", "Editor · Windows")))
-        col.addWidget(theme.page_title(tr("Edytor Iskry", "Iskra editor"), tr(
+        col.addWidget(theme.page_title(tr("Edytor Sparka", "Spark editor"), tr(
             "Kolory, kształt i dodatki. Podgląd zmienia się od razu, a po zapisaniu przebiera się też smoczek na pulpicie.",
             "Colours, shape and accessories. The preview updates right away, and once you save, the dragon on your "
             "desktop changes too.")))
         col.addWidget(self._presets_section())
 
         s = Section("02", tr("Imię smoczka", "Dragon's name"))
-        self.name_field = theme.text_field(self.draft.name, tr("np. Iskra", "e.g. Iskra"), lambda v: self._change(name=v))
+        self.name_field = theme.text_field(self.draft.name, tr("np. Spark", "e.g. Spark"), lambda v: self._change(name=v))
         self.name_field.setMaxLength(24)
         s.add(theme.padded(self.name_field))
         col.addWidget(s)
@@ -594,7 +594,7 @@ class EditorWindow(QWidget):
     def _bottom_bar(self) -> QWidget:
         bar, lay = theme.footer_bar()
         lay.addWidget(theme.ghost_button(tr("🎲 Losuj", "🎲 Randomise"), lambda: self._load(DragonAppearance.random(self.draft.name))))
-        lay.addWidget(theme.ghost_button(tr("Przywróć Iskrę", "Restore Iskra"), lambda: self._load(ISKRA)))
+        lay.addWidget(theme.ghost_button(tr("Przywróć Sparka", "Restore Spark"), lambda: self._load(SPARK)))
         self.message = QLabel()
         self.message.setFont(theme.sans(12.5))
         self.message.setStyleSheet(f"color: {MUTED};")

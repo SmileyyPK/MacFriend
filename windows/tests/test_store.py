@@ -1,7 +1,7 @@
 import datetime as dt
 import json
 
-from macfriend.appearance import BUILT_IN_PRESETS, ISKRA
+from macfriend.appearance import BUILT_IN_PRESETS, SPARK
 from macfriend.funfacts import ENGLISH, POLISH, FunFacts, reading_time
 from macfriend.store import AppearanceStore, Settings
 
@@ -49,15 +49,15 @@ def test_seasons(tmp_path):
 
 def test_appearance_store(tmp_path):
     store = AppearanceStore(tmp_path)
-    assert store.current == ISKRA
+    assert store.current == SPARK
     store.save(BUILT_IN_PRESETS[2])
-    store.add_preset(BUILT_IN_PRESETS[1], "  Moja mięta  ")
+    store.add_preset(BUILT_IN_PRESETS[1], "  My mint  ")
     store.add_preset(BUILT_IN_PRESETS[3], "")
     again = AppearanceStore(tmp_path)
     assert again.current == BUILT_IN_PRESETS[2]
-    assert [p.title for p in again.custom_presets] == ["Moja mięta", "Popiołek"]
+    assert [p.title for p in again.custom_presets] == ["My mint", "Ash"]
     again.delete_preset(again.custom_presets[0].id)
-    assert [p.title for p in AppearanceStore(tmp_path).custom_presets] == ["Popiołek"]
+    assert [p.title for p in AppearanceStore(tmp_path).custom_presets] == ["Ash"]
 
 
 def test_export_import(tmp_path):

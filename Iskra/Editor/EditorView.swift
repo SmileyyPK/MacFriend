@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 /// Edytor wyglądu: po lewej żywy podgląd, po prawej panel z sekcjami.
 struct EditorView: View {
     let model: AppModel
-    @State private var draft = DragonAppearance.iskra
+    @State private var draft = DragonAppearance.spark
     @State private var loaded = false
     @State private var previewMode: PreviewMode = .idle
     @State private var showSeasonal = true
@@ -52,7 +52,7 @@ struct EditorView: View {
                 Label(tr("Losuj", "Randomise"), systemImage: "dice")
             }
             .buttonStyle(.ghost)
-            Button(tr("Przywróć Iskrę", "Restore Iskra")) { draft = .iskra }
+            Button(tr("Przywróć Sparka", "Restore Spark")) { draft = .spark }
                 .buttonStyle(.ghost)
             if let message {
                 Text(message)
@@ -266,14 +266,14 @@ private struct AppearanceForm: View {
             VStack(alignment: .leading, spacing: 30) {
                 VStack(alignment: .leading, spacing: 22) {
                     BrandBar()
-                    PageTitle(title: tr("Edytor Iskry", "Iskra editor"),
+                    PageTitle(title: tr("Edytor Sparka", "Spark editor"),
                               subtitle: tr("Kolory, kształt i dodatki. Podgląd zmienia się od razu, a po zapisaniu przebiera się też smoczek na pulpicie.", "Colours, shape and accessories. The preview updates right away, and once you save, the dragon on your desktop changes too."))
                 }
 
                 presetsSection
 
                 ThemedSection(number: "02", title: tr("Imię smoczka", "Dragon's name")) {
-                    ThemedTextField(title: tr("Imię", "Name"), text: $draft.name, placeholder: tr("np. Iskra", "e.g. Iskra"))
+                    ThemedTextField(title: tr("Imię", "Name"), text: $draft.name, placeholder: tr("np. Spark", "e.g. Spark"))
                         .padding(.vertical, 12)
                 }
 
