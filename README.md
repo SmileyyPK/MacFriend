@@ -88,7 +88,7 @@ when a new version is out.
 | 🖌️ | **Appearance editor** | Colours, horns, wings, tail, accessories, presets, import and export. |
 | ❄️ | **Seasons** | A scarf and hat (and snowflakes) in winter, a flower in spring, sunglasses in summer, a leaf in autumn. |
 | 🌙 | **Night mode** | In the evening it yawns and sits more often, and once an evening it asks whether it's time for bed. |
-| 🔔 | **Update notice** | At launch and once a day it checks GitHub for a new version. If there is one, the dragon says so in a bubble and the menu shows **Download version …**. |
+| 🔔 | **Update notice** | At launch and once a day it checks GitHub for a new version. If there is one, the dragon says so in a bubble and the menu shows **Update to … now**: MacFriend downloads it, checks it, replaces itself and opens again. |
 | 💻 | **macOS and Windows** | The same dragon, the same fun facts and the same editor. Dragon files work on both systems. |
 
 ## 📥 Download
@@ -350,6 +350,7 @@ windows/                            // Windows version (Python + PySide6)
 │   ├── i18n.py                     // language: tr("pl", "en")
 │   ├── editor.py, settings_window.py, theme.py
 │   ├── updates.py                  // update check (GitHub Releases)
+│   ├── selfupdate.py               // one-click update: verified download, swap after quitting, restart
 │   └── funfacts.py                 // the same 92 fun facts (EN and PL) + your own from a file
 ├── tests/                          // pytest
 └── packaging/                      // PyInstaller → MacFriend-Windows.exe
